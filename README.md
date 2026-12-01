@@ -70,7 +70,7 @@ Complete instructions for creating your own games, syntax rules, sections (`[SET
 ### 📄 License
 
 **TAGE — Text Adventure Game Engine**  
-Copyright © 2026 *[awesome]*
+Copyright © 2026 *[awe-s0me]*
 
 1. **Engine License (Freeware):** The `TAGE.exe` executable and accompanying documentation are provided as freeware. You are permitted to download, use, copy, and redistribute the unmodified TAGE package free of charge. You may not sell the TAGE engine itself, modify the executable, or reverse-engineer its binaries.
 2. **Games Created with TAGE:** All games, scripts (`.tagesrc` / `.tage`), artwork, and audio created by users remain the sole intellectual property of their respective authors. Authors are explicitly permitted to distribute or sell their games commercially and bundle the unmodified `TAGE.exe` runtime royalty-free.
@@ -144,7 +144,7 @@ Kompletní návod pro tvorbu vlastních her, popis všech příkazů, sekcí (`[
 ### 📄 Licence
 
 **TAGE — Text Adventure Game Engine**  
-Copyright © 2026 *[awesome]*
+Copyright © 2026 *[awe-s0me]*
 
 1. **Engine (Freeware):** Spustitelný soubor `TAGE.exe` a přiložená dokumentace jsou poskytovány zdarma jako freeware. Můžete je volně stahovat, používat a šířit v nezměněné podobě. Není povoleno samotný engine prodávat, upravovat jeho spustitelný soubor ani jej zpětně dekompilovat.
 2. **Hry vytvořené v TAGE:** Veškeré hry, skripty (`.tagesrc` / `.tage`), grafika a zvuky vytvořené uživateli zůstávají výhradním duševním vlastnictvím jejich autorů. Autoři mohou své hry distribuovat zdarma i **komerčně prodávat** a přibalit k nim nezměněný `TAGE.exe` bez jakýchkoli poplatků.
