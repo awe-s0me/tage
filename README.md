@@ -62,6 +62,7 @@ Complete instructions for creating your own games, syntax rules, sections (`[SET
 
 ### 📖 Other
 
+* **Author: awesome**
 * **Web & Repository:** [https://github.com/awe-s0me/tage](https://github.com/awe-s0me/tage)
 * **Bug Reports & Issues:** [https://github.com/awe-s0me/tage/issues](https://github.com/awe-s0me/tage/issues)
 * **Download (Releases):** [https://github.com/awe-s0me/tage/releases](https://github.com/awe-s0me/tage/releases)
@@ -75,6 +76,11 @@ Copyright © 2026 *[Your Name or Nickname]*
 1. **Engine License (Freeware):** The `TAGE.exe` executable and accompanying documentation are provided as freeware. You are permitted to download, use, copy, and redistribute the unmodified TAGE package free of charge. You may not sell the TAGE engine itself, modify the executable, or reverse-engineer its binaries.
 2. **Games Created with TAGE:** All games, scripts (`.tagesrc` / `.tage`), artwork, and audio created by users remain the sole intellectual property of their respective authors. Authors are explicitly permitted to distribute or sell their games commercially and bundle the unmodified `TAGE.exe` runtime royalty-free.
 3. **Disclaimer of Warranty:** THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED.
+
+---
+
+*Powered by [Godot Engine](https://godotengine.org) (MIT License).*
+
 
 ---
 
@@ -136,6 +142,7 @@ Kompletní návod pro tvorbu vlastních her, popis všech příkazů, sekcí (`[
 
 ### 📖 Další
 
+* **Autor: awesome**
 * **Web & Repozitář:** [https://github.com/awe-s0me/tage](https://github.com/awe-s0me/tage)
 * **Hlášení chyb & Dotazy (Issues):** [https://github.com/awe-s0me/tage/issues](https://github.com/awe-s0me/tage/issues)
 * **Stažení (Releases):** [https://github.com/awe-s0me/tage/releases](https://github.com/awe-s0me/tage/releases)
