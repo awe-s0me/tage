@@ -1,13 +1,13 @@
-> **[???? English Manual](TAGE_MANUAL_EN.md)** | **[???? Èeský manuál](TAGE_MANUAL_CZ.md)** | **[?? Back to README](README.md)**
+> **[???? English Manual](TAGE_MANUAL_EN.md)** | **[???? ÃˆeskÃ½ manuÃ¡l](TAGE_MANUAL_CZ.md)** | **[?? Back to README](README.md)**
 
-# TAGE ENGINE — USER & AUTHORING MANUAL (v0.1.0)
+# TAGE ENGINE â€” USER & AUTHORING MANUAL (v0.1.0)
 **Text Adventure Game Engine (LucasArts Edition)**
 
 ---
 
-## CHAPTER 1: Introduction — What is TAGE and How Does It Think?
+## CHAPTER 1: Introduction â€” What is TAGE and How Does It Think?
 
-Welcome to the world of text adventures. If you remember the classic games of the 1980s and 1990s — from early text adventures on 8-bit ZX Spectrum computers to the legendary graphic adventures by LucasArts (*Monkey Island*, *Indiana Jones*, *Maniac Mansion*) — you will feel right at home.
+Welcome to the world of text adventures. If you remember the classic games of the 1980s and 1990s â€” from early text adventures on 8-bit ZX Spectrum computers to the legendary graphic adventures by LucasArts (*Monkey Island*, *Indiana Jones*, *Maniac Mansion*) â€” you will feel right at home.
 
 **TAGE (Text Adventure Game Engine)** is a game engine built on a single core idea: **the game author writes a story, not program code.** Your entire game, its rules, visual layout, colors, fonts, music, cinematic cutscenes, and puzzle logic are stored in a single human-readable text file with the **`.tagesrc`** extension.
 
@@ -24,10 +24,10 @@ Welcome to the world of text adventures. If you remember the classic games of th
 Command structure and nesting in **TAGE** are governed by **relative indentation using exclusively the Tab character (`\t`)**:
 
 * **Tabs only, never spaces:** Always use the **Tab (`\t`)** key to indent blocks at the beginning of a line. Space-based indentation is not recognized by the engine as a block-level change (the built-in Script Editor in TAGE inserts tabs automatically).
-* **Relative indentation depth (`0..X`):** It does not matter whether a top-level section element (e.g., an object in `[OBJECTS]` or a command in `[COMMANDS]`) is written with `0`, `1`, or `2` tabs — what matters is the **difference relative to its parent line**:
+* **Relative indentation depth (`0..X`):** It does not matter whether a top-level section element (e.g., an object in `[OBJECTS]` or a command in `[COMMANDS]`) is written with `0`, `1`, or `2` tabs â€” what matters is the **difference relative to its parent line**:
   * Every line indented **1 tab deeper** than its parent belongs to that parent's block.
   * As soon as indentation returns to the same or a shallower level, the parent block closes.
-* **Nested cascades:** The exact same relative-tab principle applies across the entire language — for object properties in `[OBJECTS]`, for nested `IF:` / `ELSE:` conditions in `[COMMANDS]`, and for `SUBS:` and `ROLL:` blocks in cutscenes:
+* **Nested cascades:** The exact same relative-tab principle applies across the entire language â€” for object properties in `[OBJECTS]`, for nested `IF:` / `ELSE:` conditions in `[COMMANDS]`, and for `SUBS:` and `ROLL:` blocks in cutscenes:
 
 ```text
 [COMMANDS]
@@ -63,7 +63,7 @@ A game script is read from top to bottom and divided into clear **sections** enc
 
 2. **`[SETTINGS]` (Game Control Center)**
    Configures window dimensions, colors, fonts, typewriter speed, and localized UI strings. The only **mandatory entry** is `START_ROOM` (the room where the game begins).
-   * `MENU_NPC_INK: "#hex"` — Global color for NPC names (objects with the `npc_` prefix) in the right-hand panel as well as when rendering `[NPC Name]` links in story text (default `#ff79c6`).
+   * `MENU_NPC_INK: "#hex"` â€” Global color for NPC names (objects with the `npc_` prefix) in the right-hand panel as well as when rendering `[NPC Name]` links in story text (default `#ff79c6`).
 
 3. **`[ACTIONS]` (Verbs and Character Switcher in the LucasArts Menu)**
    Defines buttons in the bottom-left area of the screen. Each verb can be assigned its own color (`ink=`) and style (`style="bold"`, `"inverse"`, or `"inverse bold"`). The special action **`PLAYER: ""`** displays the active character's name and color and opens character switching when clicked:
@@ -113,8 +113,8 @@ A game script is read from top to bottom and divided into clear **sections** enc
 
 6. **`[ROOM: room_id]` (Individual Game Locations)**
    Each room has an optional human-readable title **`TITLE:`** (displayed in the Save/Load window instead of the technical ID) and two subsections:
-   * **`[DESCRIPTION]`** — executed every time the player enters the room.
-   * **`[COMMANDS]`** — responses when the player clicks verbs, items, and exits.
+   * **`[DESCRIPTION]`** â€” executed every time the player enters the room.
+   * **`[COMMANDS]`** â€” responses when the player clicks verbs, items, and exits.
 
 7. **`[ALL]` (Global Responses Across the Entire Game)**
    Works just like `[COMMANDS]`, except commands in this section apply **in every room** (ideal for actions like *"Examine torch"* that the player always carries).
@@ -125,33 +125,33 @@ A game script is read from top to bottom and divided into clear **sections** enc
 In classic BASIC, you had to declare and track variables in advance. In **TAGE**, game memory (`herni_pamet`) works like a live, open notebook.
 
 ### 1. Variables Do Not Need to Be Pre-Declared!
-Whenever you use a new variable in your script — whether inside an `IF:` condition or a `SET:` command — the engine **automatically creates it**:
+Whenever you use a new variable in your script â€” whether inside an `IF:` condition or a `SET:` command â€” the engine **automatically creates it**:
 * If you check an unknown variable in a condition (e.g., `IF: "door_unlocked == true"`), the engine immediately creates it with a default value of **`"false"`**.
-* You never have to list dozens of boolean flags at the top of your script — simply use them directly.
+* You never have to list dozens of boolean flags at the top of your script â€” simply use them directly.
 
 ### 2. Built-in System Variables
 When starting a new game, the engine automatically initializes two handy counters that you can read, modify via `SET:`, and print in text at any time:
-* **`step_counter`** — player step or turn counter (default `0`).
-* **`gold_counter`** — currency, gold coins, or score counter (default `0`).
+* **`step_counter`** â€” player step or turn counter (default `0`).
+* **`gold_counter`** â€” currency, gold coins, or score counter (default `0`).
 
 ### 3. Math, Random Numbers, and Built-in Functions (`SET:`)
 The `SET:` command evaluates expressions using Godot's built-in expression engine, allowing you to use standard operators (`+=`, `-=`, `*=`, `/=`) alongside a wide range of built-in functions:
 
 * **Random numbers:**
-  * `randi_range(from, to)` — random integer inclusive of both endpoints (e.g., a six-sided die roll `randi_range(1, 6)`).
-  * `randf_range(from, to)` — random floating-point number within the range (e.g., `randf_range(0.0, 1.0)`).
+  * `randi_range(from, to)` â€” random integer inclusive of both endpoints (e.g., a six-sided die roll `randi_range(1, 6)`).
+  * `randf_range(from, to)` â€” random floating-point number within the range (e.g., `randf_range(0.0, 1.0)`).
 * **Clamping and comparing values (RPG stats):**
-  * `clamp(value, min, max)` — keeps a number within allowed bounds (e.g., health `0` to `100`).
-  * `min(a, b)` / `max(a, b)` — returns the smaller or larger of two numbers.
-  * `abs(x)` — absolute value (removes a minus sign).
+  * `clamp(value, min, max)` â€” keeps a number within allowed bounds (e.g., health `0` to `100`).
+  * `min(a, b)` / `max(a, b)` â€” returns the smaller or larger of two numbers.
+  * `abs(x)` â€” absolute value (removes a minus sign).
 * **Rounding and powers:**
-  * `round(x)` — rounds to the nearest integer.
-  * `floor(x)` — always rounds down to an integer (useful for discounts).
-  * `ceil(x)` — always rounds up to an integer.
-  * `sqrt(x)` / `pow(base, exponent)` — square root and power.
+  * `round(x)` â€” rounds to the nearest integer.
+  * `floor(x)` â€” always rounds down to an integer (useful for discounts).
+  * `ceil(x)` â€” always rounds up to an integer.
+  * `sqrt(x)` / `pow(base, exponent)` â€” square root and power.
 * **Strings and type conversion:**
-  * `str(value)`, `int(value)`, `float(value)` — converts between string, integer, and float.
-  * `len(text)` — returns the number of characters in a string.
+  * `str(value)`, `int(value)`, `float(value)` â€” converts between string, integer, and float.
+  * `len(text)` â€” returns the number of characters in a string.
 
 **Practical script examples:**
 ```text
@@ -167,7 +167,7 @@ SET: "dice_roll = randi_range(1, 6)"
 
 ### 4. Displaying Items, Characters, and Variables in Text (`[...]`)
 Whenever you enclose a word in **square brackets `[...]`** inside story text (`"..."`), the engine performs one of two actions:
-* **If it matches an object in `[OBJECTS]`** (you can write its ID `[bluntaxe]`, base name `[blunt axe]`, or an inflected form `[guards]` — the engine matches the first 3 characters without diacritics):
+* **If it matches an object in `[OBJECTS]`** (you can write its ID `[bluntaxe]`, base name `[blunt axe]`, or plural/variant forms like `[guards]` â€” the engine matches the first 3 characters of each word):
   * The engine removes the brackets and **automatically colors the name using the item color (`MENU_PREDMETY_INK`), NPC color (`MENU_NPC_INK`), or character color**!
 * **If it matches a variable in RAM** (e.g., `[gold_counter]` or `[dice_roll]`):
   * The engine replaces the brackets with the **current value** of that variable (e.g., `"You carry [gold_counter] gold coins."` renders as *"You carry 10 gold coins."*).
@@ -175,13 +175,13 @@ Whenever you enclose a word in **square brackets `[...]`** inside story text (`"
 ### 5. Dynamic Character and Inventory Changes via `SET:`
 Using dot notation, you can modify character states as well as inventory capacities and labels during gameplay:
 * **Unlocking and switching characters:**
-  * `SET: "player_thief = enabled"` (or `disabled`, `unknown`) — when another character is unlocked, the active character button in the menu **gently pulses** until the player opens it.
-  * `SET: "PLAYER_ACTIVE = player_rat"` — immediately hands control over to another character from the script (e.g., mid-dialogue).
-  * `SET: "player_prisoner.inventory = \"pocket\", \"belt\", \"backpack\""` — changes a character's containers at runtime.
+  * `SET: "player_thief = enabled"` (or `disabled`, `unknown`) â€” when another character is unlocked, the active character button in the menu **gently pulses** until the player opens it.
+  * `SET: "PLAYER_ACTIVE = player_rat"` â€” immediately hands control over to another character from the script (e.g., mid-dialogue).
+  * `SET: "player_prisoner.inventory = \"pocket\", \"belt\", \"backpack\""` â€” changes a character's containers at runtime.
 * **Inventory capacity and state (tearing and mending a backpack):**
-  * `SET: "backpack.size = 0"` — reduces capacity to `0` (all excess items **automatically drop to the floor** in the current room; subtracting with `-=` never goes below `0`).
-  * `SET: "backpack.size = infinite"` — sets unlimited capacity.
-  * `SET: "backpack.name = \"Torn backpack\""`, `SET: "backpack.empty = \"...\""`, `SET: "backpack.full = \"...\""` — dynamically updates the container's title and messages.
+  * `SET: "backpack.size = 0"` â€” reduces capacity to `0` (all excess items **automatically drop to the floor** in the current room; subtracting with `-=` never goes below `0`).
+  * `SET: "backpack.size = infinite"` â€” sets unlimited capacity.
+  * `SET: "backpack.name = \"Torn backpack\""`, `SET: "backpack.empty = \"...\""`, `SET: "backpack.full = \"...\""` â€” dynamically updates the container's title and messages.
 ---
 
 ## CHAPTER 4: How Fuzzy Search and Word Matching Work in `[COMMANDS]`
@@ -202,10 +202,10 @@ One of **TAGE**'s biggest strengths is that it never forces you to write robotic
   *How it works during play:* When the player clicks **Use** and then **whetstone**, the engine detects that a longer phrase starting with *"Use whetstone..."* exists in the room's script. It displays `> Use whetstone on ...` on the command bar and waits for the player to click the second item (**blunt axe**).
 
 ### 2. 3-Character Word Stems and Preposition Filtering
-Even when an item's name in `[OBJECTS]` differs slightly from its form in a sentence (plurals or inflected forms in languages like Czech), the engine matches them automatically:
-1. Strips diacritics and converts words to lowercase.
-2. Compares the **first 3 characters of each word stem**, reliably linking inflected forms.
-3. Ignores common prepositions and articles (`on`, `to`, `with`, `in`, `into`, `at`, `from`, `for`, `the`, `a`, `an`, as well as Czech prepositions `na`, `do`, `s`, `se`, `k`, `ke`, `o`, `v`, `ve`, `z`, `ze`, `u`, `pro`, `pod`, `nad`, `pøed`, `za`).
+Even when an item's name in `[OBJECTS]` differs slightly from its form in a sentence (such as singular vs. plural forms or capitalization), the engine matches them automatically:
+1. Normalizes characters and converts words to lowercase.
+2. Compares the **first 3 characters of each word stem**, reliably linking singular and plural forms.
+3. Ignores common prepositions and articles (`on`, `to`, `with`, `in`, `into`, `at`, `from`, `for`, `the`, `a`, `an`).
 4. When a player clicks an item, the engine automatically adopts the phrased form directly from your script for the command bar.
 
 ### 3. Exits and Movement (`GO`)
@@ -241,8 +241,8 @@ Inside any story text (`"..."` or `""" ... """`), you can mix basic HTML tags (a
 * **Text alignment:** `[center]centered text[/center]`, `[right]right-aligned text[/right]`
 
 #### 4. Dynamic Objects and Variables (`[...]`)
-* **Object reference from `[OBJECTS]`:** `[object_id]` or `[golden coin]` — the engine removes the brackets and automatically colors the name using the item, NPC, or character color.
-* **Memory variable output:** `[gold_counter]` — replaced with the variable's current value.
+* **Object reference from `[OBJECTS]`:** `[object_id]` or `[golden coin]` â€” the engine removes the brackets and automatically colors the name using the item, NPC, or character color.
+* **Memory variable output:** `[gold_counter]` â€” replaced with the variable's current value.
 
 ```text
 """
@@ -256,10 +256,10 @@ Carved into the stone slab is an <b>[color=#e5c07b]ancient inscription[/color]</
 ### 1. Typewriter Modes (`TEXT_WRITE_MODE` and `TEXT_WRITE_SPEED`)
 Text in quotes `"..."` prints into the story console. Two settings control its pacing and style:
 * **`TEXT_WRITE_MODE`:**
-  * `"characters"` — prints letter by letter.
-  * `"words"` — prints smoothly word by word *(default)*.
-  * `"sentences"` — prints sentence by sentence (ending in `.`, `?`, `!`).
-  * `"pages"` — displays the entire paragraph at once without delay.
+  * `"characters"` â€” prints letter by letter.
+  * `"words"` â€” prints smoothly word by word *(default)*.
+  * `"sentences"` â€” prints sentence by sentence (ending in `.`, `?`, `!`).
+  * `"pages"` â€” displays the entire paragraph at once without delay.
 * **`TEXT_WRITE_SPEED`:** Delay in seconds between steps (recommended range **`0.0` to `1.0`**; `0.0` prints immediately).
 
 * **Player controls during animation:**
@@ -284,21 +284,21 @@ To start a chapter or room description with a large ornamental first letter span
 ### 3. Images and Screen Layouts (`LAYOUT`, `IMAGE`, `IMAGE_MODE`)
 * **`LAYOUT: "<mode> [scrollbar]"`** Controls where room artwork is displayed and how the story console's vertical scrollbar behaves:
   * **Layout modes:**
-    * `"txt"` — pure text adventure without artwork *(default)*.
-    * `"side_r"` — text on the left (65%), image on the right (35%).
-    * `"side_l"` — image on the left (35%), text on the right (65%).
-    * `"top"` — image in the top third of the screen (33%), text below.
-    * `"bg"` — full-width background image across the upper scene behind the story text.
-    * `"full"` — full-window background image extending beneath the semi-transparent bottom menu.
+    * `"txt"` â€” pure text adventure without artwork *(default)*.
+    * `"side_r"` â€” text on the left (65%), image on the right (35%).
+    * `"side_l"` â€” image on the left (35%), text on the right (65%).
+    * `"top"` â€” image in the top third of the screen (33%), text below.
+    * `"bg"` â€” full-width background image across the upper scene behind the story text.
+    * `"full"` â€” full-window background image extending beneath the semi-transparent bottom menu.
   * **Optional scrollbar parameter (space-separated):**
-    * *(default when omitted)* — scrollbar space is permanently reserved (`always`), preventing line-wrap reflows while text prints (especially important with drop caps).
-    * `"auto"` — scrollbar appears only when text exceeds window height (e.g., `LAYOUT: "txt auto"`).
-    * `"noscroll"` — scrollbar is completely hidden (e.g., `LAYOUT: "bg noscroll"`; text can still be scrolled with the mouse wheel).
-* **`IMAGE: "path/to/image.png"`** — Loads artwork into the active layout (or cutscene background). Writing `IMAGE: ""` clears the image from the scene.
+    * *(default when omitted)* â€” scrollbar space is permanently reserved (`always`), preventing line-wrap reflows while text prints (especially important with drop caps).
+    * `"auto"` â€” scrollbar appears only when text exceeds window height (e.g., `LAYOUT: "txt auto"`).
+    * `"noscroll"` â€” scrollbar is completely hidden (e.g., `LAYOUT: "bg noscroll"`; text can still be scrolled with the mouse wheel).
+* **`IMAGE: "path/to/image.png"`** â€” Loads artwork into the active layout (or cutscene background). Writing `IMAGE: ""` clears the image from the scene.
 * **`IMAGE_MODE:`** `"scale"` (stretch), `"fit"` (preserve aspect ratio), `"crop"` (fill with crop), `"center"` (1:1 centered).
 
 ### 4. Smooth Fades (`FADE_OUT` and `FADE_IN`)
-The engine provides **two independent transition overlays** — one for the story text console (`okno_historie`) and one for the entire window including the menu (`full`):
+The engine provides **two independent transition overlays** â€” one for the story text console (`okno_historie`) and one for the entire window including the menu (`full`):
 * **Syntax:** `FADE_OUT: <seconds> ["#hex_color"] [full] [async]` (and identically for `FADE_IN:`)
 * **Default color from `PAPER` and automatic cutscene carryover:** If no custom color is given (such as `"#000000"` or `"#ffffff"` for a white flash), the engine automatically uses the current **`PAPER`** background color. If a cutscene ends with a different `PAPER` color than the target room, the engine smoothly carries that color over to the transition overlay (and the first `FADE_IN` without an explicit color adopts it) for a flicker-free transition.
 * **`full` parameter:** Fades **the entire window including the menu** (without `full`, only the story console fades).
@@ -397,19 +397,19 @@ The **`ROLL: <speed_px_s> [width_px|width%]`** command smoothly scrolls text fro
 
 #### 1. `PLAY_MUSIC: "<path>" [optional parameters]`
 Starts background music. Optional parameters follow the path separated by spaces:
-* **`<seconds>`** — smooth *fade-in* duration in seconds (e.g., `2.0` fades in over 2 seconds; starts immediately if omitted).
-* **`loop` / `noloop`** — specifies whether the track loops continuously (`loop` is default) or plays once (`noloop`).
-* **`vol=<number>`** (or `-10dB` / `80%`) — adjusts track volume (e.g., `vol=-6` attenuates music by 6 dB).
+* **`<seconds>`** â€” smooth *fade-in* duration in seconds (e.g., `2.0` fades in over 2 seconds; starts immediately if omitted).
+* **`loop` / `noloop`** â€” specifies whether the track loops continuously (`loop` is default) or plays once (`noloop`).
+* **`vol=<number>`** (or `-10dB` / `80%`) â€” adjusts track volume (e.g., `vol=-6` attenuates music by 6 dB).
 
 #### 2. `STOP_MUSIC: [optional parameters]`
 Stops currently playing background music:
-* **`<seconds>`** — smooth *fade-out* duration in seconds (e.g., `STOP_MUSIC: 1.5`). Stops immediately if omitted.
-* **`async`** — the script does not wait for the fade-out to finish and immediately executes subsequent commands (such as printing room text).
+* **`<seconds>`** â€” smooth *fade-out* duration in seconds (e.g., `STOP_MUSIC: 1.5`). Stops immediately if omitted.
+* **`async`** â€” the script does not wait for the fade-out to finish and immediately executes subsequent commands (such as printing room text).
 
 #### 3. `PLAY_SOUND: "<path>" [optional parameters]`
 Plays a one-shot sound effect concurrently with background music without interrupting it:
-* **`vol=<number>`** — adjusts effect volume (e.g., `vol=-3`).
-* **`wait`** — pauses script execution until the sound effect finishes playing (by default, sound effects play asynchronously while text prints immediately).
+* **`vol=<number>`** â€” adjusts effect volume (e.g., `vol=-3`).
+* **`wait`** â€” pauses script execution until the sound effect finishes playing (by default, sound effects play asynchronously while text prints immediately).
 
 ```text
 [ROOM: mysterious_forest]
@@ -438,12 +438,12 @@ Plays a one-shot sound effect concurrently with background music without interru
 
 | Key | Description and Allowed Values | Default Value |
 | :--- | :--- | :--- |
-| **`START_ROOM`** | **MANDATORY.** ID of the room where the game starts. | *(none — required)* |
+| **`START_ROOM`** | **MANDATORY.** ID of the room where the game starts. | *(none â€” required)* |
 | **`WINDOW_SCREEN`** | Window size and behavior: `"width height mode"` (`fixed`, `resizible`, `full`). | `"1280 720 fixed"` |
 | **`WINDOW_TITLE`** | Game title displayed in the top window title bar. | `"TAGE - Text Adventure Game Engine"` |
 | **`WINDOW_ICON`** | Path to window icon (`.png`, `.ico`, `.webp`). | `"icon.png"` |
 | **`GAME_VERSION`** | Game version (verified when loading `.tagesav` save files). | `"1.0.0"` |
-| **`GAME_ENCRYPTED`** | `"on"` / `"off"` — Encrypts save files and locks the F12 Editor for release. | `"off"` |
+| **`GAME_ENCRYPTED`** | `"on"` / `"off"` â€” Encrypts save files and locks the F12 Editor for release. | `"off"` |
 | **`LAYOUT`** | Stage layout: `"txt"`, `"bg"`, `"full"`, `"top"`, `"side_r"`, `"side_l"`. | `"txt"` |
 | **`IMAGE_MODE`** | Image scaling mode: `"scale"`, `"fit"`, `"crop"`, `"center"`. | `"scale"` |
 | **`INK`** | Story font color (hex `#RRGGBB` or color name). | `"#e0e0e0"` |
@@ -457,16 +457,16 @@ Plays a one-shot sound effect concurrently with background music without interru
 | **`MENU_BORDER_INK`** | Border color for menu buttons. | *(button color)* |
 | **`MENU_HOVER_INK`** | Button highlight color on mouse hover. | `"#ffff00"` |
 | **`MENU_HOVER`** | Button hover mode: `"fixed"`, `"lighter"`, `"darker"`, `"player complementary"`. | `"fixed"` |
-| **`CMD_INK_OVERRIDE`** | `"on #hex"` / `"off"` — Overrides multi-colored command lines with one color. | `"off"` |
-| **`FONT_SLOT_1..9`** | Registers a font into slot `1`–`9`: `"path/font.ttf [size]"`. | *(system font)* |
+| **`CMD_INK_OVERRIDE`** | `"on #hex"` / `"off"` â€” Overrides multi-colored command lines with one color. | `"off"` |
+| **`FONT_SLOT_1..9`** | Registers a font into slot `1`â€“`9`: `"path/font.ttf [size]"`. | *(system font)* |
 | **`FONT`** | Active font slot for story text (`1` to `9`). | `"1"` |
 | **`MENU_FONT`** | Active font slot for the bottom LucasArts menu (`1` to `9`). | `"1"` |
 | **`MENU_FONT_SIZE`** | Menu button font size in pixels (`10` to `32`). | `"16"` |
 | **`MENU_SLOVESA_COLUMNS`** | Number of verb columns on the left side of the menu (`1` to `6`). | `"3"` |
 | **`TEXT_WRITE_MODE`** | Typewriter mode: `"characters"`, `"words"`, `"sentences"`, `"pages"`. | `"words"` |
 | **`TEXT_WRITE_SPEED`** | Typewriter step delay in seconds (`0.0` to `1.0+`). | `"0.02"` |
-| **`CZECH_QUOTES`** | `"on"` / `"off"` — Converts single quotes `'word'` into Czech typographic quotes `„word“`. | `"on"` |
-| **`TYPO_BIND_WORDS`** | List of single-letter prepositions bound with non-breaking spaces (or `"off"`). | `"v s z k o u a i..."` |
+| **`CZECH_QUOTES`** | `"on"` / `"off"` â€” Converts single quotes `'word'` into typographic quotes `â€žwordâ€œ` (central European style). | `"on"` |
+| **`TYPO_BIND_WORDS`** | List of short prepositions/conjunctions bound with non-breaking spaces to prevent single-letter line wraps (or "off"). | `"v s z k o u a i..."` |
 | **`TEXT_MSG_SAVED`** | Save confirmation message (supports `{slot}` placeholder). | `"Game saved successfully. [{slot}]"` |
 | **`TEXT_MSG_LOADED`** | Load confirmation message (supports `{slot}` placeholder). | `"Game loaded successfully. [{slot}]"` |
 | **`TEXT_MSG_QUICKSAVED`** | Quick save (`F5`) message (supports `{slot}` placeholder). | `"Quick save completed: [{slot}]"` |
@@ -480,20 +480,20 @@ Plays a one-shot sound effect concurrently with background music without interru
 
 ### B. Flow and Control Commands (`[DESCRIPTION]`, `[COMMANDS]`, `[ALL]`, `[CUTSCENE]`)
 
-* **`GOTO: "room_id"`** — Moves the active character to the target room and immediately prints its description (works both inside `[COMMANDS]` responses and at the end of intro sequences inside `[DESCRIPTION]`, e.g., transitioning automatically from `start_room` into the first playable location).
-* **`SET: "expression"`** — Sets a variable (`SET: "key_found = true"`), moves an item (`SET: "old_key = pocket"` or `hidden`), modifies character/inventory properties (`backpack.size = 0`, `PLAYER_ACTIVE = player_rat`), or evaluates math (`+=`, `-=`, `*=`, `/=`, `randi_range(1, 6)`).
-* **`IF: "condition"` / `ELIF: "condition"` / `ELSE:`** — Indented conditional branching (`==`, `!=`, `<`, `>`, `<=`, `>=`, `AND`, `OR`, `NOT`, parentheses).
-* **`WAIT: <seconds> [skip]`** — Pauses script execution. **`WAIT: 0`** waits for a mouse click or `Space`; adding `skip` allows the player to skip a timed pause.
-* **`CLS`** — Clears existing text from the story console (inside a `SUBS:` block, hides the current subtitle).
-* **`RESTART`** — Opens the confirmation dialog to restart the entire game.
-* **`INITIAL: <2..6> [slot] ["#hex"] [b|i|bi]`** — Creates a decorative drop cap for the following paragraph.
-* **`IMAGE: "path" [width_in_roll]`** — Sets the room illustration, cutscene background, or logo inside `ROLL:`.
-* **`FADE_OUT: <sec> ["#hex"] [full] [async]`** — Smoothly fades out the story window (or the whole screen with `full`).
-* **`FADE_IN: <sec> ["#hex"] [full] [async]`** — Smoothly fades the scene back in.
-* **`CUTSCENE_WINDOW: "scene_id" | "hide"`** — Launches or closes a full-stage cutscene.
-* **`SUBS: "low|mid" [fade_sec]`** — Indented cinematic subtitle block inside a cutscene.
-* **`ROLL: <speed_px_s> [width_px|width%]`** — Indented scrolling credits block inside a cutscene.
-* **`PLAY_MUSIC: "path"` / `STOP_MUSIC` / `PLAY_SOUND: "path"`** — Controls background music (with crossfades) and sound effects.
+* **`GOTO: "room_id"`** â€” Moves the active character to the target room and immediately prints its description (works both inside `[COMMANDS]` responses and at the end of intro sequences inside `[DESCRIPTION]`, e.g., transitioning automatically from `start_room` into the first playable location).
+* **`SET: "expression"`** â€” Sets a variable (`SET: "key_found = true"`), moves an item (`SET: "old_key = pocket"` or `hidden`), modifies character/inventory properties (`backpack.size = 0`, `PLAYER_ACTIVE = player_rat`), or evaluates math (`+=`, `-=`, `*=`, `/=`, `randi_range(1, 6)`).
+* **`IF: "condition"` / `ELIF: "condition"` / `ELSE:`** â€” Indented conditional branching (`==`, `!=`, `<`, `>`, `<=`, `>=`, `AND`, `OR`, `NOT`, parentheses).
+* **`WAIT: <seconds> [skip]`** â€” Pauses script execution. **`WAIT: 0`** waits for a mouse click or `Space`; adding `skip` allows the player to skip a timed pause.
+* **`CLS`** â€” Clears existing text from the story console (inside a `SUBS:` block, hides the current subtitle).
+* **`RESTART`** â€” Opens the confirmation dialog to restart the entire game.
+* **`INITIAL: <2..6> [slot] ["#hex"] [b|i|bi]`** â€” Creates a decorative drop cap for the following paragraph.
+* **`IMAGE: "path" [width_in_roll]`** â€” Sets the room illustration, cutscene background, or logo inside `ROLL:`.
+* **`FADE_OUT: <sec> ["#hex"] [full] [async]`** â€” Smoothly fades out the story window (or the whole screen with `full`).
+* **`FADE_IN: <sec> ["#hex"] [full] [async]`** â€” Smoothly fades the scene back in.
+* **`CUTSCENE_WINDOW: "scene_id" | "hide"`** â€” Launches or closes a full-stage cutscene.
+* **`SUBS: "low|mid" [fade_sec]`** â€” Indented cinematic subtitle block inside a cutscene.
+* **`ROLL: <speed_px_s> [width_px|width%]`** â€” Indented scrolling credits block inside a cutscene.
+* **`PLAY_MUSIC: "path"` / `STOP_MUSIC` / `PLAY_SOUND: "path"`** â€” Controls background music (with crossfades) and sound effects.
 ---
 
 ## CHAPTER 8: Saving Progress (`.tagesav`), Packaging (`.tage`), and Keyboard Shortcuts
@@ -512,13 +512,13 @@ Plays a one-shot sound effect concurrently with background music without interru
 * Players of the release build cannot open the Editor or Inspector, and their `.tagesav` save files are encrypted.
 
 ### 3. Keyboard Shortcuts Overview
-* **`F5`** — Quick save (`saves/quicksave.tagesav`) *(active once the typewriter finishes printing)*.
-* **`F6`** — Quick load (`saves/quicksave.tagesav`).
-* **`Space` / Left Mouse Button** — Immediately finish printing the current paragraph or advance past `WAIT: 0`.
-* **`Ctrl + F11`** — Toggle **Live Inspector** (real-time RAM variables, object locations, and settings).
-* **`Ctrl + F12`** — Toggle **Authoring Script Editor** (live script editing and instant scene preview).
-* **`Ctrl + Space`** — Trigger **context-aware code completion** in the Editor (displays syntax, default values, and a color picker).
-* **`ESC`** — Close an open dialog or the Editor; if no dialog is open, prompts to quit the game.
+* **`F5`** â€” Quick save (`saves/quicksave.tagesav`) *(active once the typewriter finishes printing)*.
+* **`F6`** â€” Quick load (`saves/quicksave.tagesav`).
+* **`Space` / Left Mouse Button** â€” Immediately finish printing the current paragraph or advance past `WAIT: 0`.
+* **`Ctrl + F11`** â€” Toggle **Live Inspector** (real-time RAM variables, object locations, and settings).
+* **`Ctrl + F12`** â€” Toggle **Authoring Script Editor** (live script editing and instant scene preview).
+* **`Ctrl + Space`** â€” Trigger **context-aware code completion** in the Editor (displays syntax, default values, and a color picker).
+* **`ESC`** â€” Close an open dialog or the Editor; if no dialog is open, prompts to quit the game.
 ---
 
 ## CHAPTER 9: Practical Use Cases and Best Practices
@@ -563,7 +563,7 @@ When you assign a capacity (`size`) to an inventory, the engine monitors the num
 ### Use Case 2: Multi-Character Cooperation and Handing Off Control in Dialogue
 In **TAGE**, you can combine two multi-character playstyles:
 1. **Free player switching** (via `PLAYER: ""` in `[ACTIONS]`): As soon as you unlock a hidden (`unknown`) or locked (`disabled`) character with `SET: "player_thief = enabled"`, the active character button gently pulses in the menu.
-2. **Narrative control handoff** (*Indiana Jones and the Fate of Atlantis* style): Characters pass control directly during dialogue via `SET: "PLAYER_ACTIVE = ..."` — which works even if you omit `PLAYER: ""` from `[ACTIONS]` altogether.
+2. **Narrative control handoff** (*Indiana Jones and the Fate of Atlantis* style): Characters pass control directly during dialogue via `SET: "PLAYER_ACTIVE = ..."` â€” which works even if you omit `PLAYER: ""` from `[ACTIONS]` altogether.
 
 ```text
 [OBJECTS]
@@ -590,7 +590,7 @@ In **TAGE**, you can combine two multi-character playstyles:
 	Examine bars
 		IF: "player_thief == disabled"
 			SET: "player_thief = enabled"
-			"Through the bars you spot the Thief in the corridor — you can now switch to her!"
+			"Through the bars you spot the Thief in the corridor â€” you can now switch to her!"
 
 	# Immediate control handoff during conversation:
 	Talk Rat Spirit
@@ -612,9 +612,9 @@ In **TAGE**, you can transfer items in bulk in two ways:
    ```
 
 2. **Bulk transfer of contents between inventories and rooms (`SET: "source = target"`):**
-   * `SET: "satchel = belt"` — moves all items from `satchel` into `belt`.
-   * `SET: "backpack = AKTUALNI_MISTNOST"` — dumps the entire contents of `backpack` onto the floor in the current room (or `"hidden"` to hide them).
-   * `SET: "AKTUALNI_MISTNOST = backpack"` (or `"starting_cell = backpack"`) — gathers all loose items in the room into `backpack`.
+   * `SET: "satchel = belt"` â€” moves all items from `satchel` into `belt`.
+   * `SET: "backpack = AKTUALNI_MISTNOST"` â€” dumps the entire contents of `backpack` onto the floor in the current room (or `"hidden"` to hide them).
+   * `SET: "AKTUALNI_MISTNOST = backpack"` (or `"starting_cell = backpack"`) â€” gathers all loose items in the room into `backpack`.
 
    **Bulk transfer rules:**
    * **What moves and what stays:** Only regular items are moved. Playable characters (`player_*`) and NPCs (`npc_*`) are never moved by `AKTUALNI_MISTNOST = backpack`.
@@ -624,18 +624,18 @@ In **TAGE**, you can transfer items in bulk in two ways:
 
 ### Use Case 4: Common Authoring Mistakes and How to Avoid Them
 * **Using `res://` in asset paths:** Never write `res://images/pic.png` in a game script; always use relative paths like `"images/pic.png"` so your game works properly after packaging into `.tage`.
-* **Forgetting `PAPER` carryover after a cutscene:** If a cutscene changes `PAPER` (background color), use `FADE_IN: 1.5 async` upon returning to the room — the engine automatically carries the cutscene's background color into the fade overlay for a seamless transition.
-* **Forced phrasing in brackets:** You do not need to write stiff phrasing in story text — natural forms inside `[...]` are matched and colored automatically by the 3-character fuzzy matcher.
+* **Forgetting `PAPER` carryover after a cutscene:** If a cutscene changes `PAPER` (background color), use `FADE_IN: 1.5 async` upon returning to the room â€” the engine automatically carries the cutscene's background color into the fade overlay for a seamless transition.
+* **Forced phrasing in brackets:** You do not need to write stiff phrasing in story text â€” natural forms inside `[...]` are matched and colored automatically by the 3-character fuzzy matcher.
 ---
 
 ### Use Case 5: Random Numbers, Dice Rolls, and Math in `SET:`
 The engine evaluates the right-hand side of `SET:` using Godot's built-in mathematical expression parser (`Expression`), giving you direct access to randomization, rounding, and clamping functions:
 
-* **`randi_range(min, max)`** — random integer between `min` and `max` inclusive (e.g., a six-sided die roll `randi_range(1, 6)`).
-* **`randi() % N`** — random integer from `0` to `N - 1` (e.g., `randi() % 100` for percentages `0..99`).
-* **`randf()`** — random float between `0.0` and `1.0`.
-* **`clamp(value, min, max)`** — clamps the result to an allowed range (great for health `0..100`).
-* **`min(a, b)`, `max(a, b)`, `abs(x)`, `round(x)`, `floor(x)`, `ceil(x)`** — standard math operations.
+* **`randi_range(min, max)`** â€” random integer between `min` and `max` inclusive (e.g., a six-sided die roll `randi_range(1, 6)`).
+* **`randi() % N`** â€” random integer from `0` to `N - 1` (e.g., `randi() % 100` for percentages `0..99`).
+* **`randf()`** â€” random float between `0.0` and `1.0`.
+* **`clamp(value, min, max)`** â€” clamps the result to an allowed range (great for health `0..100`).
+* **`min(a, b)`, `max(a, b)`, `abs(x)`, `round(x)`, `floor(x)`, `ceil(x)`** â€” standard math operations.
 
 ```text
 # 1. Rolling a six-sided die at the tavern:
@@ -648,7 +648,7 @@ Roll die
 	ELSE:
 		"No luck this time."
 
-# 2. Percentage chance of success (e.g., lockpicking — 40% chance):
+# 2. Percentage chance of success (e.g., lockpicking â€” 40% chance):
 Use lockpick on chest
 	SET: "chance = randi_range(1, 100)"
 	IF: "chance <= 40"
@@ -668,8 +668,8 @@ Drink healing potion
 ### Use Case 6: Cinematic Cutscenes, Subtitles (`SUBS:`), and Scrolling Credits (`ROLL:`)
 `[CUTSCENE: _name]` sections are designed for automated narrative sequences, intros, or end credits. Players can speed up or skip animations at any time by clicking or pressing Space.
 
-* **`SUBS: "<position>" <opacity>`** — displays a semi-transparent subtitle bar over the cutscene artwork or background. Position can be `"low"` or `"mid"` (e.g., `SUBS: "mid" 0.4`).
-* **`ROLL: <speed_px_s> <width_%>`** — smoothly scrolls text from bottom to top (e.g., `ROLL: 60 60%` scrolls at 60 pixels per second inside a column spanning 60% of the window width). Supports BBCode (`<b>`, `<i>`), drop caps (`INITIAL:`), images (`IMAGE:`), and `[...]` variables/items.
+* **`SUBS: "<position>" <opacity>`** â€” displays a semi-transparent subtitle bar over the cutscene artwork or background. Position can be `"low"` or `"mid"` (e.g., `SUBS: "mid" 0.4`).
+* **`ROLL: <speed_px_s> <width_%>`** â€” smoothly scrolls text from bottom to top (e.g., `ROLL: 60 60%` scrolls at 60 pixels per second inside a column spanning 60% of the window width). Supports BBCode (`<b>`, `<i>`), drop caps (`INITIAL:`), images (`IMAGE:`), and `[...]` variables/items.
 * **Local style overrides:** `PAPER:`, `INK:`, `BG:`, and `FONT:` inside a cutscene apply only to that cutscene; when it ends, the engine automatically carries its background color into the transition overlay for a smooth return to gameplay.
 
 ```text
@@ -718,9 +718,9 @@ Drink healing potion
 For a classic book-style presentation on chapter or room introductions, **TAGE** provides native drop-cap support with automatic text wrapping:
 
 * **Syntax:** `INITIAL: <line_count> <size_multiplier> "<hex_color>"`
-  * **`<line_count>`** — number of lines the drop cap spans (e.g., `3` lines; after the 3rd line, the remaining paragraph wraps back to full width beneath the drop cap).
-  * **`<size_multiplier>`** — scale multiplier for the initial letter relative to body text (e.g., `3` = triple size).
-  * **`"<hex_color>"`** — drop-cap color (optional; defaults to current `INK` if omitted).
+  * **`<line_count>`** â€” number of lines the drop cap spans (e.g., `3` lines; after the 3rd line, the remaining paragraph wraps back to full width beneath the drop cap).
+  * **`<size_multiplier>`** â€” scale multiplier for the initial letter relative to body text (e.g., `3` = triple size).
+  * **`"<hex_color>"`** â€” drop-cap color (optional; defaults to current `INK` if omitted).
   * *(Note: `INITIAL:` always applies once to the **immediately following paragraph** in quotes.)*
 
 * **Combining with object coloring (`[...]`):**
@@ -728,7 +728,7 @@ For a classic book-style presentation on chapter or room introductions, **TAGE**
     * **Items** in `MENU_PREDMETY_INK`
     * **NPCs (`npc_*`)** in `MENU_NPC_INK`
     * **Playable characters (`player_*`)** in their personal `color` defined in `[OBJECTS]`
-  * Colored object links work cleanly even along the wrap boundary beneath a drop cap — an item name will never split awkwardly mid-phrase.
+  * Colored object links work cleanly even along the wrap boundary beneath a drop cap â€” an item name will never split awkwardly mid-phrase.
 
 ```text
 [ROOM: throne_room]
@@ -810,9 +810,9 @@ When building a forest, desert, underground maze, or multi-story building, you d
 The engine includes native disorientation simulation (for alcohol, stunning spells, or poison effects).
 
 * **System variables:**
-  * **`drunk_steps`** — remaining turns/steps the effect lasts (automatically decrements by `1` on each move).
-  * **`drunk_chance`** — percentage chance (`0` to `100`) that the character stumbles in an unintended direction when attempting to move.
-  * **`drunk_mode`** — effect behavior (`"random"` = random direction, `"reverse"` = opposite direction).
+  * **`drunk_steps`** â€” remaining turns/steps the effect lasts (automatically decrements by `1` on each move).
+  * **`drunk_chance`** â€” percentage chance (`0` to `100`) that the character stumbles in an unintended direction when attempting to move.
+  * **`drunk_mode`** â€” effect behavior (`"random"` = random direction, `"reverse"` = opposite direction).
 * **Localization key in `[SETTINGS]`:**
   * `TEXT_MSG_DIZZY: "Your head spins and you stagger off in a completely different direction..."`
 
@@ -850,7 +850,7 @@ If you are creating a classic adventure for a single protagonist, omit `PLAYER: 
 	TEXT_EMPTY_ROOM: "nothing of interest"
 
 [ACTIONS]
-	# Without PLAYER: "" — no character switcher appears in the menu
+	# Without PLAYER: "" â€” no character switcher appears in the menu
 	GO: "Go"
 	LOOK: "Examine"
 	TAKE: "Take"
@@ -995,7 +995,7 @@ This template demonstrates a complete mini-game in which two characters cooperat
 		Examine small barred window
 			IF: "player_alchemist == disabled"
 				SET: "player_alchemist = enabled"
-				"Through the grate you spot the Alchemist in the next laboratory! The character button in the menu is now pulsing — you can switch to her."
+				"Through the grate you spot the Alchemist in the next laboratory! The character button in the menu is now pulsing â€” you can switch to her."
 			ELSE:
 				"You look into the adjacent laboratory."
 
@@ -1004,7 +1004,7 @@ This template demonstrates a complete mini-game in which two characters cooperat
 				SET: "door_unlocked = true"
 				"You unlock the [oak door] with the golden key!"
 			ELSE:
-				"You don't have the key — the Alchemist still has it in the next room."
+				"You don't have the key â€” the Alchemist still has it in the next room."
 
 		Go east
 			IF: "door_unlocked == true"
@@ -1030,7 +1030,7 @@ This template demonstrates a complete mini-game in which two characters cooperat
 				"You don't have the key with you."
 
 		Talk Knight
-			"\"Now switch back to me — I'll unlock the door and we're out of here!\""
+			"\"Now switch back to me â€” I'll unlock the door and we're out of here!\""
 			SET: "PLAYER_ACTIVE = player_knight"
 
 [ROOM: freedom]
@@ -1040,5 +1040,5 @@ This template demonstrates a complete mini-game in which two characters cooperat
 ```
 
 ---
-**TAGE — Text Adventure Game Engine (v0.1.0)**  
+**TAGE â€” Text Adventure Game Engine (v0.1.0)**  
 Author: **awe-s0me** | Web & Releases: [https://github.com](https://github.com) | Issues: [https://github.com/issues](https://github.com/issues)
