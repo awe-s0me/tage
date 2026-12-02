@@ -185,6 +185,9 @@ Using dot notation, you can modify character states as well as inventory capacit
   * `SET: "backpack.size = 0"` — reduces capacity to `0` (all excess items **automatically drop to the floor** in the current room; subtracting with `-=` never goes below `0`).
   * `SET: "backpack.size = infinite"` — sets unlimited capacity.
   * `SET: "backpack.name = \"Torn backpack\""`, `SET: "backpack.empty = \"...\""`, `SET: "backpack.full = \"...\""` — dynamically updates the container's title and messages.
+
+> **Important naming rule:** Dot notation (`.`) in TAGE is reserved **exclusively** for the built-in container and character properties listed above (`size`, `name`, `empty`, `full`, `inventory`). For your own custom variables and character stats (such as health, strength, or reputation), always use an **underscore** (e.g., `player_hero_hp = 100`) so that math expressions (`+=`, `clamp(...)`) and `IF:` conditions evaluate properly.
+
 ---
 
 ## CHAPTER 4: How Fuzzy Search and Word Matching Work in `[COMMANDS]`
