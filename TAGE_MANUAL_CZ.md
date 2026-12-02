@@ -63,6 +63,7 @@ Herní skript se čte shora dolů a je rozdělen do přehledných **sekcí** uza
    	AUTHOR: "Jan Novák"
    	WEB: "https://example.com"
    	CONTACT: "jan@novak.cz"
+   ```
 
 2. **`[SETTINGS]` (Řídicí centrum hry)**
    Zde nastavujete rozměry okna, barvy, písma, rychlost psacího stroje a české texty rozhraní. Jedinou **povinnou položkou** je `START_ROOM` (místnost, ve které hra začíná).
