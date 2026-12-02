@@ -444,7 +444,7 @@ Plays a one-shot sound effect concurrently with background music without interru
 | **`START_ROOM`** | **MANDATORY.** ID of the room where the game starts. | *(none — required)* |
 | **`WINDOW_SCREEN`** | Window size and behavior: `"width height mode"` (`fixed`, `resizible`, `full`). | `"1280 720 fixed"` |
 | **`WINDOW_TITLE`** | Game title displayed in the top window title bar. | `"TAGE - Text Adventure Game Engine"` |
-| **`WINDOW_ICON`** | Path to window icon (`.png`, `.ico`, `.webp`). | `"icon.png"` |
+| **`WINDOW_ICON`** | Relative path to a custom game icon inside the game folder (`.png`, `.ico`, `.webp`) — overrides the default TAGE engine icon in the title bar and taskbar (also used as the game thumbnail in the Launcher). | *(default TAGE icon)* |
 | **`GAME_VERSION`** | Game version — recommended inside [ABOUT], also supported in [SETTINGS] (verified when loading `.tagesav` save files). | `"1.0"` |
 | **`GAME_ENCRYPTED`** | `"on"` / `"off"` — Encrypts save files and locks the F12 Editor for release. | `"off"` |
 | **`LAYOUT`** | Stage layout: `"txt"`, `"bg"`, `"full"`, `"top"`, `"side_r"`, `"side_l"`. | `"txt"` |
