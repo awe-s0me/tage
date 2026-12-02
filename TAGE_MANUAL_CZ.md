@@ -55,12 +55,14 @@ Herní skript se čte shora dolů a je rozdělen do přehledných **sekcí** uza
 ### Přehled všech sekcí v souboru:
 
 1. **`[ABOUT]` (Volitelná vizitka hry)**
-   Umísťuje se na samý začátek souboru. Slouží pro Launcher a archivaci:
+   Umísťuje se na úplný začátek souboru. Využívá ji Launcher a systémové menu (`Esc`), kde se `WEB` a `CONTACT` zobrazí jako klikací odkazy:
    ```text
    [ABOUT]
    	NAME: "Útěk z pevnosti"
+   	GAME_VERSION: "1.0.0"
    	AUTHOR: "Jan Novák"
-   ```
+   	WEB: "https://example.com"
+   	CONTACT: "jan@novak.cz"
 
 2. **`[SETTINGS]` (Řídicí centrum hry)**
    Zde nastavujete rozměry okna, barvy, písma, rychlost psacího stroje a české texty rozhraní. Jedinou **povinnou položkou** je `START_ROOM` (místnost, ve které hra začíná).
@@ -450,7 +452,7 @@ Přehraje jednorázový zvukový efekt souběžně s hudbou na pozadí, aniž by
 | **`WINDOW_SCREEN`** | Rozměry a chování okna: `"šířka výška režim"` (`fixed`, `resizible`, `full`). | `"1280 720 fixed"` |
 | **`WINDOW_TITLE`** | Název hry zobrazený v horní liště okna. | `"TAGE - Text Adventure Game Engine"` |
 | **`WINDOW_ICON`** | Cesta k ikoně okna (`.png`, `.ico`, `.webp`). | `"icon.png"` |
-| **`GAME_VERSION`** | Verze hry (ověřuje se při načítání uložených pozic `.tagesav`). | `"1.0.0"` |
+| **`GAME_VERSION`** | Verze hry — doporučuje se zadávat přímo v sekci [ABOUT], ale funguje i v [SETTINGS] (ověřuje se při načítání savů `.tagesav`). | `"1.0.0"` |
 | **`GAME_ENCRYPTED`** | `"on"` / `"off"` — Šifruje uložené pozice a uzamkne F12 Editor pro vydání. | `"off"` |
 | **`LAYOUT`** | Rozložení scény: `"txt"`, `"bg"`, `"full"`, `"top"`, `"side_r"`, `"side_l"`. | `"txt"` |
 | **`IMAGE_MODE`** | Škálování obrázku: `"scale"`, `"fit"`, `"crop"`, `"center"`. | `"scale"` |
