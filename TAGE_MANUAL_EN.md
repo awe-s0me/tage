@@ -456,7 +456,7 @@ Plays a one-shot sound effect concurrently with background music without interru
 | **`MENU_SYSTEM_INK`** | Color for system buttons (*Save, Load, Restart, Quit*) and exits. | `"#81c784"` |
 | **`MENU_BORDER_INK`** | Border color for menu buttons. | *(button color)* |
 | **`MENU_HOVER_INK`** | Button highlight color on mouse hover. | `"#ffff00"` |
-| **`MENU_HOVER`** | Button hover mode: `"fixed"`, `"lighter"`, `"darker"`, `"player complementary"`. | `"fixed"` |
+| **`MENU_HOVER`** | Button highlight color on mouse hover: `"<#hex|player> [complementary|analogic]"` (overrides `MENU_HOVER_INK`). | *(uses `MENU_HOVER_INK`)* |
 | **`CMD_INK_OVERRIDE`** | `"on #hex"` / `"off"` — Overrides multi-colored command lines with one color. | `"off"` |
 | **`FONT_SLOT_1..9`** | Registers a font into slot `1`–`9`: `"path/font.ttf [size]"`. | *(system font)* |
 | **`FONT`** | Active font slot for story text (`1` to `9`). | `"1"` |
@@ -475,6 +475,19 @@ Plays a one-shot sound effect concurrently with background music without interru
 | **`PLAYER_ACTIVE`** | ID of the default active character from `[OBJECTS]` (e.g., `"player_prisoner"`). | *(first `player_*`)* |
 
 *(Additional localization keys in `[SETTINGS]`: `TEXT_DEFAULT_PROMPT`, `TEXT_TAB_ROOM`, `TEXT_TAB_INVENTORY`, `TEXT_TAB_EXITS`, `TEXT_TAB_PLAYERS`, `TEXT_SYS_SAVE`, `TEXT_SYS_LOAD`, `TEXT_SYS_RESTART`, `TEXT_SYS_QUIT`, `TEXT_CONFIRM_RESTART_TITLE`, `TEXT_CONFIRM_RESTART_BODY`, `TEXT_CONFIRM_RESTART_OK`, `TEXT_CONFIRM_RESTART_CANCEL`, `TEXT_CONFIRM_QUIT_TITLE`, `TEXT_CONFIRM_QUIT_BODY`, `TEXT_CONFIRM_QUIT_OK`, `TEXT_CONFIRM_QUIT_CANCEL`, `TEXT_NO_DESCRIPTION`, `TEXT_DEFAULT_NOTHING`, `TEXT_EMPTY_INVENTORY`, `TEXT_EMPTY_ROOM`, `TEXT_EMPTY_EXITS`.)*
+
+#### How `MENU_HOVER` and `MENU_HOVER_INK` Work (Including Character Switching)
+
+* **`MENU_HOVER`** uses the syntax **`"<#hex|player> [complementary|analogic]"`** to control how clickable buttons in the bottom menu highlight on mouse hover (and can also be changed mid-game).
+* If **`MENU_HOVER`** is omitted, the engine falls back to **`MENU_HOVER_INK`** (default `"#ffff00"`). Whenever `MENU_HOVER` is set, it overrides `MENU_HOVER_INK`:
+
+| `MENU_HOVER` Value | Base Color Source | Effect of Switching Active Character (`PLAYER_ACTIVE`) |
+| :--- | :--- | :--- |
+| **`"#ffff00"`** *(hex only, or omitted → uses `MENU_HOVER_INK`)* | From the specified **`#hex`** (or **`MENU_HOVER_INK`**) | **None** — all buttons always highlight in this fixed color regardless of which character is active. |
+| **`"#4fc3f7 complementary"`** / **`"#4fc3f7 analogic"`** | From the specified **`#hex`** + hue shift of `+180°` (`complementary`) or `+30°` (`analogic`) | **None** — the hover color is calculated from the fixed hex code. |
+| **`"player"`** | Directly from the **active character's `color`** (`player_*` in `[OBJECTS]`) | **Immediate** — buttons highlight in the exact color of the currently controlled character. |
+| **`"player complementary"`** | From the **active character's `color`** + `+180°` hue shift | **Immediate** — calculates the opposite (high-contrast) color from the current character (e.g., blue character → orange hover; pink character → green hover). |
+| **`"player analogic"`** | From the **active character's `color`** + `+30°` hue shift | **Immediate** — calculates an adjacent (harmonious) hue from the current character (e.g., blue character → cyan hover; pink character → purple hover). |
 
 ---
 
