@@ -1,6 +1,6 @@
 > **[🇬🇧 English Manual](TAGE_MANUAL_EN.md)** | **[🇨🇿 Český manuál](TAGE_MANUAL_CZ.md)** | **[⬅️ Back to README](README.md)**
 
-# TAGE ENGINE — USER & AUTHORING MANUAL (v0.1.0)
+# TAGE ENGINE — USER & AUTHORING MANUAL (v1.0)
 **Text Adventure Game Engine (LucasArts Edition)**
 
 ---
