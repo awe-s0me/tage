@@ -464,7 +464,7 @@ Přehraje jednorázový zvukový efekt souběžně s hudbou na pozadí, aniž by
 | **`MENU_SYSTEM_INK`** | Barva systémových tlačítek (*Save, Load, Restart, Quit*) a východů. | `"#81c784"` |
 | **`MENU_BORDER_INK`** | Barva rámečků tlačítek v menu. | *(barva tlačítka)* |
 | **`MENU_HOVER_INK`** | Barva zvýraznění tlačítka po najetí myší. | `"#ffff00"` |
-| **`MENU_HOVER`** | Barva zvýraznění tlačítka při najetí myší: `"<#hex|player> [complementary|analogic]"` (přepíše `MENU_HOVER_INK`). | *(bere `MENU_HOVER_INK`)* |
+| **`MENU_HOVER`** | Barva zvýraznění tlačítka při najetí myší: `"<#hex|player> [complementary|analogous]"` (přepíše `MENU_HOVER_INK`). | *(bere `MENU_HOVER_INK`)* |
 | **`CMD_INK_OVERRIDE`** | `"on #hex"` / `"off"` — Přebije vícebarevný skládaný příkaz jednou barvou. | `"off"` |
 | **`FONT_SLOT_1..9`** | Registrace písma do slotu `1` až `9`: `"cesta/pismo.ttf [velikost]"`. | *(systémové písmo)* |
 | **`FONT`** | Aktivní slot písma pro text příběhu (`1` až `9`). | `"1"` |
@@ -486,16 +486,16 @@ Přehraje jednorázový zvukový efekt souběžně s hudbou na pozadí, aniž by
 
 #### Jak fungují `MENU_HOVER` a `MENU_HOVER_INK` (včetně vlivu přepínání postav)
 
-* **`MENU_HOVER`** má syntaxi **`"<#hex|player> [complementary|analogic]"`** a určuje barvu zvýraznění tlačítek v dolním menu při najetí myší (lze jej měnit i za běhu hry).
+* **`MENU_HOVER`** má syntaxi **`"<#hex|player> [complementary|analogous]"`** a určuje barvu zvýraznění tlačítek v dolním menu při najetí myší (lze jej měnit i za běhu hry).
 * Pokud **`MENU_HOVER`** neuvedeš, engine použije pevnou barvu z **`MENU_HOVER_INK`** (výchozí `"#ffff00"`). Jakmile je `MENU_HOVER` nastavený, má přednost před `MENU_HOVER_INK`:
 
 | Zápis `MENU_HOVER` | Odkud bere základní barvu | Vliv přepnutí aktivní postavy (`PLAYER_ACTIVE`) |
 | :--- | :--- | :--- |
 | **`"#ffff00"`** *(jen hex barva, nebo neuvedeno → bere `MENU_HOVER_INK`)* | Z zadaného **`#hex`** (nebo z **`MENU_HOVER_INK`**) | **Žádný** — všechna tlačítka svítí při najetí vždy touto pevnou barvou bez ohledu na aktivní postavu. |
-| **`"#4fc3f7 complementary"`** / **`"#4fc3f7 analogic"`** | Ze zadaného **`#hex`** + otočení odstínu o `+180°` (`complementary`) nebo `+30°` (`analogic`) | **Žádný** — výsledná barva najetí je pevně spočítaná ze zadaného hex kódu. |
+| **`"#4fc3f7 complementary"`** / **`"#4fc3f7 analogous"`** | Ze zadaného **`#hex`** + otočení odstínu o `+180°` (`complementary`) nebo `+30°` (`analogous`) | **Žádný** — výsledná barva najetí je pevně spočítaná ze zadaného hex kódu. |
 | **`"player"`** | Přímo z **`color` aktivní postavy** (`player_*` v `[OBJECTS]`) | **Okamžitý** — tlačítka při najetí svítí přesně barvou aktuálně ovládané postavy. |
 | **`"player complementary"`** | Z **`color` aktivní postavy** + otočení odstínu o `+180°` | **Okamžitý** — spočítá opačnou (vysoce kontrastní) barvu k aktuální postavě (např. modrý hráč → oranžový hover; růžový hráč → zelený hover). |
-| **`"player analogic"`** | Z **`color` aktivní postavy** + otočení odstínu o `+30°` | **Okamžitý** — spočítá sousední (harmonický) odstín k aktuální postavě (např. modrý hráč → tyrkysový hover; růžový hráč → fialový hover). |
+| **`"player analogous"`** | Z **`color` aktivní postavy** + otočení odstínu o `+30°` | **Okamžitý** — spočítá sousední (harmonický) odstín k aktuální postavě (např. modrý hráč → tyrkysový hover; růžový hráč → fialový hover). |
 
 ---
 
