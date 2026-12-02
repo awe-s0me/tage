@@ -1059,5 +1059,5 @@ This template demonstrates a complete mini-game in which two characters cooperat
 ```
 
 ---
-**TAGE — Text Adventure Game Engine (v0.1.0)**  
+**TAGE — Text Adventure Game Engine (v1.0)**  
 Author: **awe-s0me** | Web & Releases: [https://github.com](https://github.com) | Issues: [https://github.com/issues](https://github.com/issues)
