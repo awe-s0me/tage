@@ -190,6 +190,8 @@ Pomocí tečkové notace můžete za běhu hry měnit stav postav i kapacitu a t
   * `SET: "batoh.size = infinite"` — nastaví neomezenou kapacitu.
   * `SET: "batoh.name = \"Děravý batoh\""`, `SET: "batoh.empty = \"...\""`, `SET: "batoh.full = \"...\""` — dynamická změna názvu a hlášek kontejneru.
 
+> **Důležité pravidlo pro názvy proměnných:** Tečka (`.`) je v TAGE vyhrazená **pouze** pro výše uvedené vestavěné vlastnosti inventářů a postav (`size`, `name`, `empty`, `full`, `inventory`). Pro vlastní herní proměnné a statistiky (např. zdraví, síla, reputace) používej vždy **podtržítko** (např. `player_hero_hp = 100`), aby bezchybně fungovaly matematické výpočty (`+=`, `clamp(...)`) i podmínky `IF:`.
+
 ---
 
 ## KAPITOLA 4: Jak funguje Fuzzy Search a skloňování v `[COMMANDS]`
