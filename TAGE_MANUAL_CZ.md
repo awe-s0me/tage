@@ -452,7 +452,7 @@ Přehraje jednorázový zvukový efekt souběžně s hudbou na pozadí, aniž by
 | **`START_ROOM`** | **POVINNÉ.** ID místnosti, ve které hra začíná. | *(žádná — povinné)* |
 | **`WINDOW_SCREEN`** | Rozměry a chování okna: `"šířka výška režim"` (`fixed`, `resizible`, `full`). | `"1280 720 fixed"` |
 | **`WINDOW_TITLE`** | Název hry zobrazený v horní liště okna. | `"TAGE - Text Adventure Game Engine"` |
-| **`WINDOW_ICON`** | Cesta k ikoně okna (`.png`, `.ico`, `.webp`). | `"icon.png"` |
+| **`WINDOW_ICON`** | Relativní cesta k vlastní ikoně hry ve složce hry (`.png`, `.ico`, `.webp`) — přepíše výchozí ikonu enginu TAGE v horní liště okna a na hlavním panelu (stejný soubor se zobrazí i jako miniatura hry v Launcheru). | *(výchozí ikona TAGE)* |
 | **`GAME_VERSION`** | Verze hry — doporučuje se zadávat přímo v sekci [ABOUT], ale funguje i v [SETTINGS] (ověřuje se při načítání savů `.tagesav`). | `"1.0.0"` |
 | **`GAME_ENCRYPTED`** | `"on"` / `"off"` — Šifruje uložené pozice a uzamkne F12 Editor pro vydání. | `"off"` |
 | **`LAYOUT`** | Rozložení scény: `"txt"`, `"bg"`, `"full"`, `"top"`, `"side_r"`, `"side_l"`. | `"txt"` |
