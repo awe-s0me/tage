@@ -54,11 +54,14 @@ A game script is read from top to bottom and divided into clear **sections** enc
 ### Overview of All Sections in a Script:
 
 1. **`[ABOUT]` (Optional Game Card)**
-   Placed at the very top of the file. Used by the Launcher and for archiving:
+   Placed at the very top of the file. Used by the Launcher and the System Menu (`Esc`), where `WEB` and `CONTACT` render as clickable links:
    ```text
    [ABOUT]
    	NAME: "Escape from the Fortress"
+   	GAME_VERSION: "1.0.0"
    	AUTHOR: "Jane Doe"
+   	WEB: "https://example.com"
+   	CONTACT: "jane@doe.com"
    ```
 
 2. **`[SETTINGS]` (Game Control Center)**
@@ -442,7 +445,7 @@ Plays a one-shot sound effect concurrently with background music without interru
 | **`WINDOW_SCREEN`** | Window size and behavior: `"width height mode"` (`fixed`, `resizible`, `full`). | `"1280 720 fixed"` |
 | **`WINDOW_TITLE`** | Game title displayed in the top window title bar. | `"TAGE - Text Adventure Game Engine"` |
 | **`WINDOW_ICON`** | Path to window icon (`.png`, `.ico`, `.webp`). | `"icon.png"` |
-| **`GAME_VERSION`** | Game version (verified when loading `.tagesav` save files). | `"1.0.0"` |
+| **`GAME_VERSION`** | Game version — recommended inside [ABOUT], also supported in [SETTINGS] (verified when loading `.tagesav` save files). | `"1.0"` |
 | **`GAME_ENCRYPTED`** | `"on"` / `"off"` — Encrypts save files and locks the F12 Editor for release. | `"off"` |
 | **`LAYOUT`** | Stage layout: `"txt"`, `"bg"`, `"full"`, `"top"`, `"side_r"`, `"side_l"`. | `"txt"` |
 | **`IMAGE_MODE`** | Image scaling mode: `"scale"`, `"fit"`, `"crop"`, `"center"`. | `"scale"` |
