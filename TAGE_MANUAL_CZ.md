@@ -88,7 +88,7 @@ Herní skript se čte shora dolů a je rozdělen do přehledných **sekcí** uza
    Sjednocený registr všech objektů ve hře. Každý objekt začíná zápisem `id = "Viditelný název"` (na libovolné úrovni odsazení `0..X`) a pod ním má o tabulátor hlouběji své vlastnosti (`room`, `color`, `state`, `inventory`, `size`, `empty`, `full`):
    * **Hratelné postavy (`player_*`):** mají vlastní místnost (`room`), barvu (`color`), stav (`state = "enabled" | "disabled" | "unknown"`) a seznam kontejnerů (`inventory = "v_kapse", "opasek"`).
    * **Inventáře (kontejnery):** mají volitelnou kapacitu (`size`, bez uvedení = nekonečno) a vlastní hlášky pro prázdný (`empty`) a plný (`full`) stav.
-   * **Předměty a NPC (`npc_*`):** mají výchozí polohu `room = "id_mistnosti"` (nebo název inventáře, případně `"hidden"`) a volitelnou individuální barvu `color = "#hex"` pro odkaz `[Název]` v textu příběhu. Pokud `color` neuvedete, engine automaticky použije globální barvu `MENU_NPC_INK` (pro ID začínající `npc_`) nebo `MENU_PREDMETY_INK` (pro ostatní předměty).
+   * **Předměty a NPC (`npc_*`):** mají výchozí polohu `room = "id_mistnosti"` (nebo název inventáře, případně `"hidden"`) a volitelnou individuální barvu `color = "#hex"` pro odkaz `[Název]` v textu příběhu. Pokud `color` neuvedete, engine automaticky použije globální barvu `MENU_NPC_INK` (pro ID začínající `npc_`) nebo `MENU_ITEMS_INK` (pro ostatní předměty).
 
    ```text
    [OBJECTS]
@@ -177,13 +177,13 @@ SET: "hod_kostkou = randi_range(1, 6)"
 ### 4. Zobrazování předmětů, postav a proměnných v textu (`[...]`)
 Kdykoliv v běžném textu příběhu (v uvozovkách `"..."`) uzavřete slovo do **hranatých závorek `[...]`**, engine provede jednu ze dvou věcí:
 * **Jde-li o objekt ze sekce `[OBJECTS]`** (můžete napsat ID `[sekyratupa]`, 1. pád `[tupá sekyra]` i libovolně vyskloňovaný tvar `[tupou sekyru]`, `[hlídače]` — engine spáruje první 3 znaky bez diakritiky):
-  * Engine závorky odstraní a **automaticky název obarví barvou předmětu (`MENU_PREDMETY_INK`), NPC (`MENU_NPC_INK`) nebo aktivní/jiné postavy**!
+  * Engine závorky odstraní a **automaticky název obarví barvou předmětu (`MENU_ITEMS_INK`), NPC (`MENU_NPC_INK`) nebo aktivní/jiné postavy**!
 * **Jde-li o proměnnou v paměti RAM** (např. `[gold_counter]` nebo `[hod_kostkou]`):
   * Engine závorky nahradí **aktuální hodnotou** této proměnné (např. `"Máš u sebe [gold_counter] zlaťáků."` se vypíše jako *„Máš u sebe 10 zlaťáků.“*).
 * **Zvýrazňování východů a směrů v textu (`{...}`):**
   * Kdykoliv v textu uzavřete směr nebo název cesty do **složených závorek `{...}`** (např. `"Na {sever} vede úzká stezka"` nebo `"kde sídlí {kancelář ředitele ZOO}"`), engine závorky odstraní a text obarví barvou **`MENU_EXITS_INK`** (stejnou barvou, jakou mají východy v menu po kliknutí na sloveso pohybu).
   * Globální přepínače **`HIGHLIGHT_ITEMS`** a **`HIGHLIGHT_EXITS`** (`"on"` / `"off"`) umožňují zvýrazňování v textu kdykoliv vypnout, a aktivní **`DISPLAY_MODE`** (`"monochrome"` nebo `"night"`) se automaticky propíše do barev textu, menu i obrázků.
-* **Předměty a NPC (`npc_*`):** mají výchozí polohu `room = "id_mistnosti"` (nebo název inventáře, případně `"hidden"`) a volitelnou individuální barvu `color = "#hex"` pro odkaz `[Název]` v textu příběhu. Pokud `color` neuvedete, engine automaticky použije globální barvu `MENU_NPC_INK` (pro ID začínající `npc_`) nebo `MENU_PREDMETY_INK` (pro ostatní předměty).
+* **Předměty a NPC (`npc_*`):** mají výchozí polohu `room = "id_mistnosti"` (nebo název inventáře, případně `"hidden"`) a volitelnou individuální barvu `color = "#hex"` pro odkaz `[Název]` v textu příběhu. Pokud `color` neuvedete, engine automaticky použije globální barvu `MENU_NPC_INK` (pro ID začínající `npc_`) nebo `MENU_ITEMS_INK` (pro ostatní předměty).
 
 ### 5. Dynamické změny postav a inventářů přes `SET:`
 Pomocí tečkové notace můžete za běhu hry měnit stav postav i kapacitu a texty inventářů:
@@ -471,7 +471,7 @@ Přehraje jednorázový zvukový efekt souběžně s hudbou na pozadí, aniž by
 | **`MENU_BG`** | Barva pozadí spodního LucasArts panelu. | `"#121212"` |
 | **`MENU_INK`** | Základní barva písma a nadpisů v menu. | `"#e0e0e0"` |
 | **`MENU_SLOVESA_INK`** | Výchozí barva tlačítek sloves. | `"#4fc3f7"` |
-| **`MENU_PREDMETY_INK`** | Barva klikacích předmětů v menu i v textu příběhu. | `"#ffb74d"` |
+| **`MENU_ITEMS_INK`** | Barva klikacích předmětů v menu i v textu příběhu. | `"#ffb74d"` |
 | **`MENU_NPC_INK`** | Barva názvů NPC postav (`npc_*`) v menu i v textu příběhu. | `"#ff79c6"` |
 | **`MENU_EXITS_INK`** | Barva východů v menu (`Exits:`) i v textu příběhu označených složenými závorkami `{východ}`. | `"#4fc3f7"` |
 | **`DISPLAY_MODE`** | Režim zobrazení celého enginu: `"normal"` (plné barvy), `"monochrome"` (stupně šedi, saturace 0), `"night"` (tmavý noční režim do modra). Lze měnit i za běhu hry přes `SET:`. | `"normal"` |
@@ -486,7 +486,7 @@ Přehraje jednorázový zvukový efekt souběžně s hudbou na pozadí, aniž by
 | **`FONT`** | Aktivní slot písma pro text příběhu (`1` až `9`). | `"1"` |
 | **`MENU_FONT`** | Aktivní slot písma pro spodní LucasArts menu (`1` až `9`). | `"1"` |
 | **`MENU_FONT_SIZE`** | Velikost písma tlačítek v menu v pixelech (`10` až `32`). | `"16"` |
-| **`MENU_SLOVESA_COLUMNS`** | Počet sloupců sloves v levé části menu (`1` až `6`). | `"3"` |
+| **`MENU_ACTIONS_COLUMNS`** | Počet sloupců sloves v levé části menu (`1` až `6`). | `"3"` |
 | **`TEXT_WRITE_MODE`** | Režim psacího stroje: `"characters"`, `"words"`, `"sentences"`, `"pages"`. | `"words"` |
 | **`TEXT_WRITE_SPEED`** | Prodleva kroku psacího stroje v sekundách (`0.0` až `1.0+`). | `"0.02"` |
 | **`CZECH_QUOTES`** | `"on"` / `"off"` — Převádí apostrofy `'slovo'` na české uvozovky `„slovo“`. | `"on"` |
@@ -767,7 +767,7 @@ Pro knižní vzhled úvodních odstavců kapitol nebo místností nabízí **TAG
 
 * **Kombinace s obarvováním objektů (`[...]`):**
   * Kdykoliv v textu napíšete `[id_objektu]` nebo vyskloňovaný název `[tupou sekyru]`, `[hlídače]`, `[Rytíře]`, engine odstraní hranaté závorky a slovo automaticky obarví:
-    * **Předměty** barvou `MENU_PREDMETY_INK`
+    * **Předměty** barvou `MENU_ITEMS_INK`
     * **NPC (`npc_*`)** barvou `MENU_NPC_INK`
     * **Hratelné postavy (`player_*`)** jejich osobní barvou `color` ze sekce `[OBJECTS]`
   * Obarvené objekty fungují bezchybně i na hranici obtékání pod iniciálou — celý název předmětu se nikdy neroztrhne napůl.
