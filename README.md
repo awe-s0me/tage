@@ -56,6 +56,8 @@ TAGE_v1.0/
 | **Ctrl + Space** | Trigger code completion in Editor |
 | **Ctrl + Shift + F** | Auto-format code indentation in Editor |
 | **Ctrl + F / Ctrl + R** | Find and Replace in Editor |
+| **Ctrl + Z / Ctrl + Y** | Undo and Redo in Editor (`↶` / `↷` buttons with history on long-press or right-click) |
+
 
 ### 📖 Documentation
 
@@ -131,6 +133,8 @@ TAGE_v1.0/
 | **Ctrl + Space** | Vyvolat našeptávač příkazů v Editoru |
 | **Ctrl + Shift + F** | Automatické formátování odsazení kódu v Editoru |
 | **Ctrl + F / Ctrl + R** | Vyhledávání a nahrazování textu v Editoru |
+| **Ctrl + Z / Ctrl + Y** | Zpět / Vpřed v Editoru (`↶` / `↷` tlačítka s historií při podržení nebo kliknutí pravým tlačítkem myši) |
+
 
 ### 📖 Dokumentace
 
