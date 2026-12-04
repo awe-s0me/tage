@@ -133,7 +133,7 @@ TAGE_v1.0/
 | **Ctrl + Space** | Vyvolat našeptávač příkazů v Editoru |
 | **Ctrl + Shift + F** | Automatické formátování odsazení kódu v Editoru |
 | **Ctrl + F / Ctrl + R** | Vyhledávání a nahrazování textu v Editoru |
-| **Ctrl + Z / Ctrl + Y** | Zpět / Vpřed v Editoru (`↶` / `↷` tlačítka s historií při podržení nebo kliknutí pravým tlačítkem myši) |
+| **Ctrl + Z / Ctrl + Y** | Zpět a Znovu v Editoru (tlačítka `↶` / `↷` s historií při podržení nebo pravém kliku) |
 
 
 ### 📖 Dokumentace
