@@ -545,7 +545,7 @@ Přehraje jednorázový zvukový efekt souběžně s hudbou na pozadí, aniž by
 * **Ochrana integrity savů:** Při načítání engine automaticky ověřuje, zda pozice patří ke stejné hře (`WINDOW_TITLE`), stejné verzi (`GAME_VERSION`) a zda souhlasí režim šifrování (`GAME_ENCRYPTED`).
 
 ### 2. Vydání finální hry (`📦 PACKAGE GAME (.tage)`)
-* Ve vestavěném **Ctrl + F12 Editoru** klikněte dole na tlačítko **`�📦 PACKAGE GAME (.tage)`**.
+* Ve vestavěném **Ctrl + F12 Editoru** klikněte dole na tlačítko **`📦 PACKAGE GAME (.tage)`**.
 * Engine zapíše zašifrovaný soubor s příponou **`.tage`** a automaticky do něj přidá příznak `GAME_ENCRYPTED: "on"`.
 * Hráči finální verze nebudou moci otevřít Editor ani Inspektor a jejich uložené pozice `.tagesav` budou chráněny šifrováním.
 
