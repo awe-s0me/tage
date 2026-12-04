@@ -86,7 +86,7 @@ A game script is read from top to bottom and divided into clear **sections** enc
    A unified registry of all entities in the game. Every object starts with `id = "Visible Name"` (at any indentation level `0..X`), followed one tab deeper by its properties (`room`, `color`, `state`, `inventory`, `size`, `empty`, `full`):
    * **Playable characters (`player_*`):** have their own location (`room`), color (`color`), state (`state = "enabled" | "disabled" | "unknown"`), and list of containers (`inventory = "pocket", "belt"`).
    * **Inventories (containers):** have an optional capacity (`size`; omitted = infinite) and custom messages for empty (`empty`) and full (`full`) states.
-   * **Items and NPCs (`npc_*`):** have an initial location `room = "room_id"` (or an inventory ID, or `"hidden"`) and an optional individual color `color = "#hex"` for `[Name]` links in story text. If `color` is omitted, the engine automatically uses `MENU_NPC_INK` (for IDs starting with `npc_`) or `MENU_PREDMETY_INK` (for all other items).
+   * **Items and NPCs (`npc_*`):** have an initial location `room = "room_id"` (or an inventory ID, or `"hidden"`) and an optional individual color `color = "#hex"` for `[Name]` links in story text. If `color` is omitted, the engine automatically uses `MENU_NPC_INK` (for IDs starting with `npc_`) or `MENU_ITEMS_INK` (for all other items).
 
    ```text
    [OBJECTS]
@@ -175,7 +175,7 @@ SET: "dice_roll = randi_range(1, 6)"
 ### 4. Displaying Items, Characters, and Variables in Text (`[...]`)
 Whenever you enclose a word in **square brackets `[...]`** inside story text (`"..."`), the engine performs one of two actions:
 * **If it matches an object in `[OBJECTS]`** (you can write its ID `[bluntaxe]`, base name `[blunt axe]`, or plural/variant forms like `[guards]` — the engine matches the first 3 characters of each word):
-  * The engine removes the brackets and **automatically colors the name using the item color (`MENU_PREDMETY_INK`), NPC color (`MENU_NPC_INK`), or character color**!
+  * The engine removes the brackets and **automatically colors the name using the item color (`MENU_ITEMS_INK`), NPC color (`MENU_NPC_INK`), or character color**!
 * **If it matches a variable in RAM** (e.g., `[gold_counter]` or `[dice_roll]`):
   * The engine replaces the brackets with the **current value** of that variable (e.g., `"You carry [gold_counter] gold coins."` renders as *"You carry 10 gold coins."*).
 * **Highlighting Exits and Directions in Text (`{...}`):**
@@ -464,8 +464,8 @@ Plays a one-shot sound effect concurrently with background music without interru
 | **`PAPER`** | Story paper background color (ignored in `bg` and `full` modes). | `"#1a1a1a"` |
 | **`MENU_BG`** | Background color of the bottom LucasArts panel. | `"#121212"` |
 | **`MENU_INK`** | Base font and header color in the menu. | `"#e0e0e0"` |
-| **`MENU_SLOVESA_INK`** | Default color for verb buttons. | `"#4fc3f7"` |
-| **`MENU_PREDMETY_INK`** | Color for clickable items in the menu and story text. | `"#ffb74d"` |
+| **`MENU_ACTIONS_INK`** | Default color for verb buttons. | `"#4fc3f7"` |
+| **`MENU_ITEMS_INK`** | Color for clickable items in the menu and story text. | `"#ffb74d"` |
 | **`MENU_NPC_INK`** | Color for NPC names (`npc_*`) in the menu and story text. | `"#ff79c6"` |
 | **`MENU_EXITS_INK`** | Color for exits in the menu (`Exits:`) and story text wrapped in curly braces `{exit}`. | `"#4fc3f7"` |
 | **`DISPLAY_MODE`** | Global display mode for the entire engine: `"normal"` (full colors), `"monochrome"` (grayscale, 0 saturation), `"night"` (dark blue-tinted night mode). Can also be changed at runtime via `SET:`. | `"normal"` |
@@ -480,7 +480,7 @@ Plays a one-shot sound effect concurrently with background music without interru
 | **`FONT`** | Active font slot for story text (`1` to `9`). | `"1"` |
 | **`MENU_FONT`** | Active font slot for the bottom LucasArts menu (`1` to `9`). | `"1"` |
 | **`MENU_FONT_SIZE`** | Menu button font size in pixels (`10` to `32`). | `"16"` |
-| **`MENU_SLOVESA_COLUMNS`** | Number of verb columns on the left side of the menu (`1` to `6`). | `"3"` |
+| **`MENU_ACTIONS_COLUMNS`** | Number of verb columns on the left side of the menu (`1` to `6`). | `"3"` |
 | **`TEXT_WRITE_MODE`** | Typewriter mode: `"characters"`, `"words"`, `"sentences"`, `"pages"`. | `"words"` |
 | **`TEXT_WRITE_SPEED`** | Typewriter step delay in seconds (`0.0` to `1.0+`). | `"0.02"` |
 | **`CZECH_QUOTES`** | `"on"` / `"off"` — Converts single quotes `'word'` into typographic quotes `„word“` (central European style). | `"on"` |
@@ -765,7 +765,7 @@ For a classic book-style presentation on chapter or room introductions, **TAGE**
 
 * **Combining with object coloring (`[...]`):**
   * Whenever you write `[object_id]` or `[blunt axe]`, `[guard]`, `[Knight]` in story text, the engine strips the brackets and automatically colors the name:
-    * **Items** in `MENU_PREDMETY_INK`
+    * **Items** in `MENU_ITEMS_INK`
     * **NPCs (`npc_*`)** in `MENU_NPC_INK`
     * **Playable characters (`player_*`)** in their personal `color` defined in `[OBJECTS]`
   * Colored object links work cleanly even along the wrap boundary beneath a drop cap — an item name will never split awkwardly mid-phrase.
