@@ -178,6 +178,9 @@ Whenever you enclose a word in **square brackets `[...]`** inside story text (`"
   * The engine removes the brackets and **automatically colors the name using the item color (`MENU_PREDMETY_INK`), NPC color (`MENU_NPC_INK`), or character color**!
 * **If it matches a variable in RAM** (e.g., `[gold_counter]` or `[dice_roll]`):
   * The engine replaces the brackets with the **current value** of that variable (e.g., `"You carry [gold_counter] gold coins."` renders as *"You carry 10 gold coins."*).
+* **Highlighting Exits and Directions in Text (`{...}`):**
+  * Whenever you enclose a direction or exit phrase in **curly braces `{...}`** inside story text (e.g., `"A narrow trail leads {north}"` or `"toward the {Zoo Director's Office}"`), the engine strips the braces and colors the phrase using **`MENU_EXITS_INK`** (matching the exit buttons shown when clicking a movement verb).
+  * Global toggles **`HIGHLIGHT_ITEMS`** and **`HIGHLIGHT_EXITS`** (`"on"` / `"off"`) allow you to turn text coloring on or off at any time, and any active **`DISPLAY_MODE`** (`"monochrome"` or `"night"`) automatically adapts all story text, menus, and artwork.
 
 ### 5. Dynamic Character and Inventory Changes via `SET:`
 Using dot notation, you can modify character states as well as inventory capacities and labels during gameplay:
@@ -463,6 +466,11 @@ Plays a one-shot sound effect concurrently with background music without interru
 | **`MENU_INK`** | Base font and header color in the menu. | `"#e0e0e0"` |
 | **`MENU_SLOVESA_INK`** | Default color for verb buttons. | `"#4fc3f7"` |
 | **`MENU_PREDMETY_INK`** | Color for clickable items in the menu and story text. | `"#ffb74d"` |
+| **`MENU_NPC_INK`** | Color for NPC names (`npc_*`) in the menu and story text. | `"#ff79c6"` |
+| **`MENU_EXITS_INK`** | Color for exits in the menu (`Exits:`) and story text wrapped in curly braces `{exit}`. | `"#4fc3f7"` |
+| **`DISPLAY_MODE`** | Global display mode for the entire engine: `"normal"` (full colors), `"monochrome"` (grayscale, 0 saturation), `"night"` (dark blue-tinted night mode). Can also be changed at runtime via `SET:`. | `"normal"` |
+| **`HIGHLIGHT_ITEMS`** | `"on"` / `"off"` — Globally enables or disables color highlighting for `[items]` and `[NPCs]` in text. | `"on"` |
+| **`HIGHLIGHT_EXITS`** | `"on"` / `"off"` — Globally enables or disables color highlighting for `{exits}` in text. | `"on"` |
 | **`MENU_SYSTEM_INK`** | Color for system buttons (*Save, Load, Restart, Quit*) and exits. | `"#81c784"` |
 | **`MENU_BORDER_INK`** | Border color for menu buttons. | *(button color)* |
 | **`MENU_HOVER_INK`** | Button highlight color on mouse hover. | `"#ffff00"` |
@@ -529,7 +537,7 @@ Plays a one-shot sound effect concurrently with background music without interru
   * Double-clicking a row (or pressing `Enter`) immediately saves or loads that slot.
 * **Save integrity protection:** When loading, the engine automatically verifies that the save belongs to the same game (`WINDOW_TITLE`), matching version (`GAME_VERSION`), and matching encryption mode (`GAME_ENCRYPTED`).
 
-### 2. Releasing Your Final Game (`?? PACKAGE GAME (.tage)`)
+### 2. Releasing Your Final Game (`📦 PACKAGE GAME (.tage)`)
 * Inside the built-in **Ctrl + F12 Editor**, click the **`?? PACKAGE GAME (.tage)`** button at the bottom.
 * The engine writes an encrypted package with the **`.tage`** extension and automatically sets `GAME_ENCRYPTED: "on"` inside it.
 * Players of the release build cannot open the Editor or Inspector, and their `.tagesav` save files are encrypted.
