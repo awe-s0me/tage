@@ -548,7 +548,6 @@ Přehraje jednorázový zvukový efekt souběžně s hudbou na pozadí, aniž by
 * **`Ctrl + F11`** — Otevřít / zavřít **Živý Inspektor** (aktuální proměnné v RAM, polohy předmětů a nastavení).
 * **`Ctrl + F12`** — Otevřít / zavřít **Autorský Script Editor** (živá úprava skriptu a okamžitý náhled scény).
 * **`Ctrl + Mezerník`** — Vyvolat **kontextový našeptávač** v Editoru (zobrazí syntaxi, výchozí hodnotu i paletu barev).
-* **`↶` / `↷` Historie Zpět a Znovu:** — Krok zpět nebo vpřed v úpravách (`Ctrl + Z` / `Ctrl + Y`), případně podržením tlačítka nebo pravým kliknutím otevřete seznam historie a skočíte rovnou na vybraný stav.
 * **`ESC`** — Zavřít otevřený dialog nebo Editor; pokud žádné okno není otevřené, zobrazí potvrzení ukončení hry.
 
 ### 4. Nástroje vestavěného Script Editoru (`Ctrl + F12`)
@@ -556,6 +555,7 @@ Přehraje jednorázový zvukový efekt souběžně s hudbou na pozadí, aniž by
 * **`↩` Zalamování řádků (Word Wrap):** Přepíná zalamování dlouhých řádků podle šířky okna editoru. Zalomené řádky jsou na pravém okraji označeny tmavě tyrkysovým pruhem se symbolem `↩`, abyste je snadno odlišili od skutečných konců řádků.
 * **`¶` Netisknutelné znaky:** Zobrazí skryté tabulátory a mezery pro snadnou kontrolu odsazení.
 * **`Ctrl + Shift + F` (`Format`):** Automaticky zarovná odsazení tabulátorů a dynamicky zalomí dlouhé odstavce uvnitř trojitých uvozovek `""" ... """` podle šířky editoru (max. 85 znaků). Celá operace je uložena jako jediný krok historie (`1× Ctrl + Z`).
+* **`↶` / `↷` Historie Zpět a Znovu:** Krok zpět nebo vpřed v úpravách (`Ctrl + Z` / `Ctrl + Y`), případně podržením tlačítka nebo pravým kliknutím otevřete seznam historie a skočíte rovnou na vybraný stav.
 * **`Line: yyy, Col: xxx`:** Stavový ukazatel vpravo dole zobrazuje aktuální řádek, sloupec a počet označených znaků.
 
 ---
