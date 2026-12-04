@@ -120,7 +120,11 @@ A game script is read from top to bottom and divided into clear **sections** enc
    * **`[COMMANDS]`** — responses when the player clicks verbs, items, and exits.
 
 7. **`[ALL]` (Global Responses Across the Entire Game)**
-   Works just like `[COMMANDS]`, except commands in this section apply **in every room** (ideal for actions like *"Examine torch"* that the player always carries).
+   Works just like `[COMMANDS]`, except commands in this section apply **in every room of the game**. The engine always checks the current room's `[COMMANDS]` first, and only falls back to `[ALL]` if no local match is found (so a room-specific command can always override a global rule):
+   * **Carried items:** `Examine journal`, `Read map` — the player can inspect or use them anywhere in the world without duplicating commands across rooms.
+   * **Combining inventory items:** `Use whetstone on blunt axe` — can be crafted in any location.
+   * **Universal character actions:** `Sing`, `Rest` (can branch internally via `IF:` based on game state).
+
 ---
 
 ## CHAPTER 3: Variables, RAM Memory, and the Magic of Square Brackets `[]`
@@ -538,6 +542,14 @@ Plays a one-shot sound effect concurrently with background music without interru
 * **`Ctrl + F12`** — Toggle **Authoring Script Editor** (live script editing and instant scene preview).
 * **`Ctrl + Space`** — Trigger **context-aware code completion** in the Editor (displays syntax, default values, and a color picker).
 * **`ESC`** — Close an open dialog or the Editor; if no dialog is open, prompts to quit the game.
+
+### 4. Built-in Script Editor Tools (`Ctrl + F12`)
+* **`☰` Sections Outline:** A toggleable left-hand navigation panel listing all sections and rooms in file order. Click any entry to jump straight to it; moving the caret automatically highlights the active section.
+* **`↩` Word Wrap:** Toggles line wrapping to the editor window width. Wrapped lines display a dark turquoise margin bar with a `↩` symbol on the right edge so they remain clearly distinguishable from hard line breaks.
+* **`¶` Whitespace Characters:** Reveals hidden tabs and spaces to verify block indentation.
+* **`Ctrl + Shift + F` (`Format`):** Auto-aligns tab indentation and dynamically wraps long paragraphs inside triple-quoted `""" ... """` blocks to fit the editor width (capped at 85 characters). The entire formatting pass is recorded as a single undo step (`1× Ctrl + Z`).
+* **`Line: yyy, Col: xxx`:** Bottom-right status indicator showing the current caret line, column, and selected character count.
+
 ---
 
 ## CHAPTER 9: Practical Use Cases and Best Practices
