@@ -180,6 +180,9 @@ Kdykoliv v běžném textu příběhu (v uvozovkách `"..."`) uzavřete slovo do
   * Engine závorky odstraní a **automaticky název obarví barvou předmětu (`MENU_PREDMETY_INK`), NPC (`MENU_NPC_INK`) nebo aktivní/jiné postavy**!
 * **Jde-li o proměnnou v paměti RAM** (např. `[gold_counter]` nebo `[hod_kostkou]`):
   * Engine závorky nahradí **aktuální hodnotou** této proměnné (např. `"Máš u sebe [gold_counter] zlaťáků."` se vypíše jako *„Máš u sebe 10 zlaťáků.“*).
+* **Zvýrazňování východů a směrů v textu (`{...}`):**
+  * Kdykoliv v textu uzavřete směr nebo název cesty do **složených závorek `{...}`** (např. `"Na {sever} vede úzká stezka"` nebo `"kde sídlí {kancelář ředitele ZOO}"`), engine závorky odstraní a text obarví barvou **`MENU_EXITS_INK`** (stejnou barvou, jakou mají východy v menu po kliknutí na sloveso pohybu).
+  * Globální přepínače **`HIGHLIGHT_ITEMS`** a **`HIGHLIGHT_EXITS`** (`"on"` / `"off"`) umožňují zvýrazňování v textu kdykoliv vypnout, a aktivní **`DISPLAY_MODE`** (`"monochrome"` nebo `"night"`) se automaticky propíše do barev textu, menu i obrázků.
 * **Předměty a NPC (`npc_*`):** mají výchozí polohu `room = "id_mistnosti"` (nebo název inventáře, případně `"hidden"`) a volitelnou individuální barvu `color = "#hex"` pro odkaz `[Název]` v textu příběhu. Pokud `color` neuvedete, engine automaticky použije globální barvu `MENU_NPC_INK` (pro ID začínající `npc_`) nebo `MENU_PREDMETY_INK` (pro ostatní předměty).
 
 ### 5. Dynamické změny postav a inventářů přes `SET:`
@@ -469,6 +472,11 @@ Přehraje jednorázový zvukový efekt souběžně s hudbou na pozadí, aniž by
 | **`MENU_INK`** | Základní barva písma a nadpisů v menu. | `"#e0e0e0"` |
 | **`MENU_SLOVESA_INK`** | Výchozí barva tlačítek sloves. | `"#4fc3f7"` |
 | **`MENU_PREDMETY_INK`** | Barva klikacích předmětů v menu i v textu příběhu. | `"#ffb74d"` |
+| **`MENU_NPC_INK`** | Barva názvů NPC postav (`npc_*`) v menu i v textu příběhu. | `"#ff79c6"` |
+| **`MENU_EXITS_INK`** | Barva východů v menu (`Exits:`) i v textu příběhu označených složenými závorkami `{východ}`. | `"#4fc3f7"` |
+| **`DISPLAY_MODE`** | Režim zobrazení celého enginu: `"normal"` (plné barvy), `"monochrome"` (stupně šedi, saturace 0), `"night"` (tmavý noční režim do modra). Lze měnit i za běhu hry přes `SET:`. | `"normal"` |
+| **`HIGHLIGHT_ITEMS`** | `"on"` / `"off"` — Globálně zapíná nebo vypíná barevné zvýraznění `[předmětů]` a `[NPC]` v textu. | `"on"` |
+| **`HIGHLIGHT_EXITS`** | `"on"` / `"off"` — Globálně zapíná nebo vypíná barevné zvýraznění `{východů}` v textu. | `"on"` |
 | **`MENU_SYSTEM_INK`** | Barva systémových tlačítek (*Save, Load, Restart, Quit*) a východů. | `"#81c784"` |
 | **`MENU_BORDER_INK`** | Barva rámečků tlačítek v menu. | *(barva tlačítka)* |
 | **`MENU_HOVER_INK`** | Barva zvýraznění tlačítka po najetí myší. | `"#ffff00"` |
