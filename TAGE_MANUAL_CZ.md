@@ -548,6 +548,7 @@ Přehraje jednorázový zvukový efekt souběžně s hudbou na pozadí, aniž by
 * **`Ctrl + F11`** — Otevřít / zavřít **Živý Inspektor** (aktuální proměnné v RAM, polohy předmětů a nastavení).
 * **`Ctrl + F12`** — Otevřít / zavřít **Autorský Script Editor** (živá úprava skriptu a okamžitý náhled scény).
 * **`Ctrl + Mezerník`** — Vyvolat **kontextový našeptávač** v Editoru (zobrazí syntaxi, výchozí hodnotu i paletu barev).
+* **`↶` / `↷` Historie Zpět a Znovu:** Krok zpět nebo vpřed v úpravách (`Ctrl + Z` / `Ctrl + Y`), případně podržením tlačítka nebo pravým kliknutím otevřete seznam historie a skočíte rovnou na vybraný stav.
 * **`ESC`** — Zavřít otevřený dialog nebo Editor; pokud žádné okno není otevřené, zobrazí potvrzení ukončení hry.
 
 ### 4. Nástroje vestavěného Script Editoru (`Ctrl + F12`)
