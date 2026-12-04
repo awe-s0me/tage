@@ -538,7 +538,7 @@ Plays a one-shot sound effect concurrently with background music without interru
 * **Save integrity protection:** When loading, the engine automatically verifies that the save belongs to the same game (`WINDOW_TITLE`), matching version (`GAME_VERSION`), and matching encryption mode (`GAME_ENCRYPTED`).
 
 ### 2. Releasing Your Final Game (`📦 PACKAGE GAME (.tage)`)
-* Inside the built-in **Ctrl + F12 Editor**, click the **`?? PACKAGE GAME (.tage)`** button at the bottom.
+* Inside the built-in **Ctrl + F12 Editor**, click the **`📦 PACKAGE GAME (.tage)`** button at the bottom.
 * The engine writes an encrypted package with the **`.tage`** extension and automatically sets `GAME_ENCRYPTED: "on"` inside it.
 * Players of the release build cannot open the Editor or Inspector, and their `.tagesav` save files are encrypted.
 
