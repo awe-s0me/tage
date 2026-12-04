@@ -548,6 +548,7 @@ Plays a one-shot sound effect concurrently with background music without interru
 * **`↩` Word Wrap:** Toggles line wrapping to the editor window width. Wrapped lines display a dark turquoise margin bar with a `↩` symbol on the right edge so they remain clearly distinguishable from hard line breaks.
 * **`¶` Whitespace Characters:** Reveals hidden tabs and spaces to verify block indentation.
 * **`Ctrl + Shift + F` (`Format`):** Auto-aligns tab indentation and dynamically wraps long paragraphs inside triple-quoted `""" ... """` blocks to fit the editor width (capped at 85 characters). The entire formatting pass is recorded as a single undo step (`1× Ctrl + Z`).
+* **`↶` / `↷` Undo & Redo History:** Step backward or forward through edits (`Ctrl + Z` / `Ctrl + Y`), or hold / right-click either button to open the edit history and jump directly to a previous state.
 * **`Line: yyy, Col: xxx`:** Bottom-right status indicator showing the current caret line, column, and selected character count.
 
 ---
