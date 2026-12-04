@@ -15,7 +15,7 @@
 * **100% Portable (No Installation):** The entire engine is packed into a single `TAGE.exe` file. All settings (`tage.cfg`) and save files (`saves/`) are stored directly inside the program folder.
 * **Built-in Script Editor (`Ctrl + F12`):** Write and edit game scripts (`.tagesrc`) live while the game is running, featuring a collapsible **Sections Outline (`☰`)**, **Word Wrap (`↩`)** with visual wrap indicators, live cursor position (`Line / Col`), syntax highlighting, code completion (`Ctrl + Space`), smart auto-formatting (`Ctrl + Shift + F`, including paragraph wrapping in `"""` blocks), and an integrated reference manual.
 * **Live Inspector (`Ctrl + F11`):** Real-time inspection and editing of game variables, room states, objects, and inventory during testing.
-* **Flexible Layouts:** Supports pure text mode (`txt`), side-by-side and top artwork (`side_r`, `side_l`, `top`), and full-background visuals (`bg`, `full`).
+* **Flexible Layouts & Display Modes:** Supports pure text mode (`txt`), side-by-side and top artwork (`side_r`, `side_l`, `top`), full-background visuals (`bg`, `full`), and dynamic `DISPLAY_MODE` switching (`normal`, `monochrome`, and blue-tinted `night` mode) at runtime.
 * **Game Packaging (`PACKAGE GAME (.tage)`):** Compile and encrypt your game along with all images, audio, and fonts into a single distributable `.tage` package with authoring tools locked for players.
 * **Multi-Monitor Support:** Automatically remembers the screen, position, and size of the main window, Script Editor, and Live Inspector.
 
@@ -92,7 +92,7 @@ Copyright © 2026 **awe-s0me**
 * **100% Portable (bez instalace):** Celý engine je zabalený v jediném souboru `TAGE.exe`. Veškerá konfigurace (`tage.cfg`) i uložené pozice (`saves/`) se ukládají přímo do složky programu.
 * **Integrovaný Script Editor (`Ctrl + F12`):** Psaní a úprava herních skriptů (`.tagesrc`) přímo za běhu hry, včetně sbalitelné **Osnovy sekcí (`☰`)**, **zalamování řádků (`↩`)** s vizuálním označením zlomů, ukazatele pozice kurzoru (`Line / Col`), zvýrazňování syntaxe, našeptávače (`Ctrl + Space`), chytrého formátování (`Ctrl + Shift + F`, včetně zalamování odstavců v `"""`) a vestavěné referenční příručky.
 * **Live Inspector (`Ctrl + F11`):** Živý náhled a úprava herních proměnných, stavů místností, předmětů a inventáře při testování.
-* **Flexibilní rozvržení (Layouts):** Podpora čistě textového režimu (`txt`), zobrazení obrázků vedle textu či nahoře (`side_r`, `side_l`, `top`) i celoplošného pozadí (`bg`, `full`).
+* **Flexibilní rozvržení a režimy zobrazení:** Podpora čistě textového režimu (`txt`), zobrazení obrázků vedle textu či nahoře (`side_r`, `side_l`, `top`), celoplošného pozadí (`bg`, `full`) i přepínání celého enginu mezi plnými barvami (`normal`), stupni šedi (`monochrome`) a tmavým nočním režimem (`night`).
 * **Balíčkování pro hráče (`PACKAGE GAME (.tage)`):** Možnost zkompilovat a zašifrovat hru včetně všech obrázků, zvuků a písem do jediného distribučního souboru `.tage` s uzamčenými vývojářskými nástroji.
 * **Podpora více monitorů:** Automatické zapamatování obrazovky, pozice a velikosti hlavního okna, Editoru i Inspektoru.
 
