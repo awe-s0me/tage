@@ -470,7 +470,7 @@ Přehraje jednorázový zvukový efekt souběžně s hudbou na pozadí, aniž by
 | **`PAPER`** | Barva pozadí herního papíru (v režimech `bg` a `full` se ignoruje). | `"#1a1a1a"` |
 | **`MENU_BG`** | Barva pozadí spodního LucasArts panelu. | `"#121212"` |
 | **`MENU_INK`** | Základní barva písma a nadpisů v menu. | `"#e0e0e0"` |
-| **`MENU_SLOVESA_INK`** | Výchozí barva tlačítek sloves. | `"#4fc3f7"` |
+| **`MENU_ACTIONS_INK`** | Výchozí barva tlačítek sloves. | `"#4fc3f7"` |
 | **`MENU_ITEMS_INK`** | Barva klikacích předmětů v menu i v textu příběhu. | `"#ffb74d"` |
 | **`MENU_NPC_INK`** | Barva názvů NPC postav (`npc_*`) v menu i v textu příběhu. | `"#ff79c6"` |
 | **`MENU_EXITS_INK`** | Barva východů v menu (`Exits:`) i v textu příběhu označených složenými závorkami `{východ}`. | `"#4fc3f7"` |
@@ -1084,4 +1084,4 @@ Tento vzor ukazuje kompletní minihru, ve které dvě postavy spolupracují na �
 
 ---
 **TAGE — Text Adventure Game Engine (v1.0)**  
-Autor: **awe-s0me** | Web & Releases: [https://github.com](https://github.com) | Issues: [https://github.com/issues](https://github.com/issues)
+Autor: **awe-s0me** | Web & Releases: [https://github.com/awe-s0me/tage](https://github.com/awe-s0me/tage) | Issues: [https://github.com/awe-s0me/tage/issues](https://github.com/awe-s0me/tage/issues)
