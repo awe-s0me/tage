@@ -1081,4 +1081,4 @@ This template demonstrates a complete mini-game in which two characters cooperat
 
 ---
 **TAGE — Text Adventure Game Engine (v1.0)**  
-Author: **awe-s0me** | Web & Releases: [https://github.com](https://github.com) | Issues: [https://github.com/issues](https://github.com/issues)
+Author: **awe-s0me** | Web & Releases: [https://github.com/awe-s0me/tage](https://github.com/awe-s0me/tage) | Issues: [https://github.com/awe-s0me/tage/issues](https://github.com/awe-s0me/tage/issues)
