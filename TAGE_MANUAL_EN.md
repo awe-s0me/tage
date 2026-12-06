@@ -653,11 +653,11 @@ In **TAGE**, you can transfer items in bulk in two ways:
 
 2. **Bulk transfer of contents between inventories and rooms (`SET: "source = target"`):**
    * `SET: "satchel = belt"` — moves all items from `satchel` into `belt`.
-   * `SET: "backpack = AKTUALNI_MISTNOST"` — dumps the entire contents of `backpack` onto the floor in the current room (or `"hidden"` to hide them).
-   * `SET: "AKTUALNI_MISTNOST = backpack"` (or `"starting_cell = backpack"`) — gathers all loose items in the room into `backpack`.
+   * `SET: "backpack = CURRENT_ROOM"` — dumps the entire contents of `backpack` onto the floor in the current room (or `"hidden"` to hide them).
+   * `SET: "CURRENT_ROOM = backpack"` (or `"starting_cell = backpack"`) — gathers all loose items in the room into `backpack`.
 
    **Bulk transfer rules:**
-   * **What moves and what stays:** Only regular items are moved. Playable characters (`player_*`) and NPCs (`npc_*`) are never moved by `AKTUALNI_MISTNOST = backpack`.
+   * **What moves and what stays:** Only regular items are moved. Playable characters (`player_*`) and NPCs (`npc_*`) are never moved by `CURRENT_ROOM = backpack`.
    * **When space runs out:** The engine transfers items one by one until the target container reaches its capacity (`size`). Once full, the transfer stops, **remaining items stay in their original location** (in the source container or room), the engine prints the container's `full` message, and aborts the rest of the command block (so text like *"You picked up everything"* will not print).
 
 ---
