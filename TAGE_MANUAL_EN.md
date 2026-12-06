@@ -226,8 +226,8 @@ When the player clicks a movement verb (such as **Go**), the middle item panel a
 
 ### 4. Collapsible Inventory Accordion and Multi-Character Menu
 * **Collapsible containers (`Inventory:`):** In the bottom-right panel, the player sees their assigned containers in the active character's color:
-  * **Collapsed inventory:** `? Pocket (1/2)` (or simply `? Belt` for unlimited containers). When a new item enters a collapsed container, its header turns bold and **pulses** until clicked.
-  * **Expanded inventory:** `? Pocket (1/2)` showing an indented list of stored items (newly added items pulse for 5 seconds) or the empty message.
+  * **Collapsed inventory:** `▸ Pocket (1/2)` (or simply `▸ Belt` for unlimited containers). When a new item enters a collapsed container, its header turns bold and **pulses** until clicked.
+  * **Expanded inventory:** `▾ Pocket (1/2)` showing an indented list of stored items (newly added items pulse for 5 seconds) or the empty message.
   * If a character has no `inventory` assigned, the entire `Inventory:` section is hidden for that character.
 * **Character switcher (`PLAYER: ""`):** When `PLAYER: ""` is defined in `[ACTIONS]`, the active character's name and color appear in the verb grid. Clicking it lists all other known characters (`enabled` as well as grayed-out `disabled`; `unknown` characters remain hidden). When a new character is unlocked mid-game, the active character button pulses until opened.
 ---
@@ -514,6 +514,7 @@ Plays a one-shot sound effect concurrently with background music without interru
 * **`GOTO: "room_id"`** — Moves the active character to the target room and immediately prints its description (works both inside `[COMMANDS]` responses and at the end of intro sequences inside `[DESCRIPTION]`, e.g., transitioning automatically from `start_room` into the first playable location).
 * **`SET: "expression"`** — Sets a variable (`SET: "key_found = true"`), moves an item (`SET: "old_key = pocket"` or `hidden`), modifies character/inventory properties (`backpack.size = 0`, `PLAYER_ACTIVE = player_rat`), or evaluates math (`+=`, `-=`, `*=`, `/=`, `randi_range(1, 6)`).
 * **`IF: "condition"` / `ELIF: "condition"` / `ELSE:`** — Indented conditional branching (`==`, `!=`, `<`, `>`, `<=`, `>=`, `AND`, `OR`, `NOT`, parentheses).
+  * **Built-in State Variables in Conditions:** In addition to custom variables, conditions can directly evaluate `CURRENT_ROOM` (current room ID), `CURRENT_PLAYER` (active character ID), `step_counter`, `gold_counter`, and `pos_x`, `pos_y`, `pos_z`.
 * **`WAIT: <seconds> [skip]`** — Pauses script execution. **`WAIT: 0`** waits for a mouse click or `Space`; adding `skip` allows the player to skip a timed pause.
 * **`CLS`** — Clears existing text from the story console (inside a `SUBS:` block, hides the current subtitle).
 * **`RESTART`** — Opens the confirmation dialog to restart the entire game.
@@ -525,6 +526,9 @@ Plays a one-shot sound effect concurrently with background music without interru
 * **`SUBS: "low|mid" [fade_sec]`** — Indented cinematic subtitle block inside a cutscene.
 * **`ROLL: <speed_px_s> [width_px|width%]`** — Indented scrolling credits block inside a cutscene.
 * **`PLAY_MUSIC: "path"` / `STOP_MUSIC` / `PLAY_SOUND: "path"`** — Controls background music (with crossfades) and sound effects.
+* **`CURRENT_ROOM`**: Automatically holds the ID of the room the player is currently in (e.g., `"canteen"`). Intended for read-only checks inside `IF:` / `ELIF:` conditions.
+* **`CURRENT_PLAYER`**: Automatically holds the ID of the currently controlled playable character (e.g., `"player_tux"`). Intended for read-only checks inside `IF:` / `ELIF:` conditions.
+
 ---
 
 ## CHAPTER 8: Saving Progress (`.tagesav`), Packaging (`.tage`), and Keyboard Shortcuts
