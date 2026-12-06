@@ -140,6 +140,9 @@ Whenever you use a new variable in your script — whether inside an `IF:` condi
 When starting a new game, the engine automatically initializes two handy counters that you can read, modify via `SET:`, and print in text at any time:
 * **`step_counter`** — player step or turn counter (default `0`).
 * **`gold_counter`** — currency, gold coins, or score counter (default `0`).
+* **`CURRENT_ROOM`**: Automatically holds the ID of the room the player is currently in (e.g., `"canteen"`). Intended for read-only checks inside `IF:` / `ELIF:` conditions.
+* **`CURRENT_PLAYER`**: Automatically holds the ID of the currently controlled playable character (e.g., `"player_tux"`). Intended for read-only checks inside `IF:` / `ELIF:` conditions.
+
 
 ### 3. Math, Random Numbers, and Built-in Functions (`SET:`)
 The `SET:` command evaluates expressions using Godot's built-in expression engine, allowing you to use standard operators (`+=`, `-=`, `*=`, `/=`) alongside a wide range of built-in functions:
@@ -526,8 +529,6 @@ Plays a one-shot sound effect concurrently with background music without interru
 * **`SUBS: "low|mid" [fade_sec]`** — Indented cinematic subtitle block inside a cutscene.
 * **`ROLL: <speed_px_s> [width_px|width%]`** — Indented scrolling credits block inside a cutscene.
 * **`PLAY_MUSIC: "path"` / `STOP_MUSIC` / `PLAY_SOUND: "path"`** — Controls background music (with crossfades) and sound effects.
-* **`CURRENT_ROOM`**: Automatically holds the ID of the room the player is currently in (e.g., `"canteen"`). Intended for read-only checks inside `IF:` / `ELIF:` conditions.
-* **`CURRENT_PLAYER`**: Automatically holds the ID of the currently controlled playable character (e.g., `"player_tux"`). Intended for read-only checks inside `IF:` / `ELIF:` conditions.
 
 ---
 
