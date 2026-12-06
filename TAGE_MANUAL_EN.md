@@ -359,7 +359,7 @@ Inside `[DESCRIPTION]`, `[COMMANDS]`, and `[CUTSCENE]`, switch the active font w
 ### Multi-Line Text Blocks (`""" ... """`)
 For longer narratives, letters, chronicles, or chapter intros, you do not need to wrap every paragraph in individual quotes `"..."`. Instead, enclose the entire block between **triple quotes `"""`** (always on their own lines):
 
-* **Paragraph breaks:** A blank line inside a `""" ... """` block automatically creates a new paragraph in the story console.
+* **Multi-line Texts (`"""`):** Single line breaks inside the block are treated as spaces (sentences flow continuously). **One blank line** ends the paragraph and starts a new one on the next line, while **two blank lines** insert a visible empty line between paragraphs.
 * **Full formatting support:** Drop caps (`INITIAL:` applies to the first paragraph of the block), typewriter pacing (`TEXT_WRITE_MODE`), smart quotes (`CZECH_QUOTES`), BBCode (`<b>`, `<i>`), and colored object/variable references (`[item]`, `[variable]`) all work seamlessly inside triple-quoted blocks.
 
 ```text
