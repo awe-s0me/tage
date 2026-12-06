@@ -660,11 +660,11 @@ V **TAGE** můžete předměty přesouvat hromadně dvěma způsoby:
 
 2. **Hromadný přesun obsahu mezi inventáři a místností (`SET: "zdroj = cil"`):**
    * `SET: "brasna = opasek"` — přesype všechny předměty z `brasna` do `opasek`.
-   * `SET: "batoh = AKTUALNI_MISTNOST"` — vysype celý obsah `batoh` na zem do aktuální místnosti (nebo `"hidden"` pro skrytí).
-   * `SET: "AKTUALNI_MISTNOST = batoh"` (nebo `"startovni_cela = batoh"`) — posbírá všechny volné předměty z místnosti do `batoh`.
+   * `SET: "batoh = CURRENT_ROOM"` — vysype celý obsah `batoh` na zem do aktuální místnosti (nebo `"hidden"` pro skrytí).
+   * `SET: "CURRENT_ROOM = batoh"` (nebo `"startovni_cela = batoh"`) — posbírá všechny volné předměty z místnosti do `batoh`.
 
    **Pravidla hromadného přesunu:**
-   * **Co se přesouvá a co ne:** Přesouvají se výhradně běžné předměty. Hratelné postavy (`player_*`) ani vedlejší postavy (`npc_*`) se při příkazu `AKTUALNI_MISTNOST = batoh` nikdy nepřesunou.
+   * **Co se přesouvá a co ne:** Přesouvají se výhradně běžné předměty. Hratelné postavy (`player_*`) ani vedlejší postavy (`npc_*`) se při příkazu `CURRENT_ROOM = batoh` nikdy nepřesunou.
    * **Co když se všechno nevejde:** Engine přesouvá předměty postupně, dokud v cílovém inventáři nedojde místo (`size`). Jakmile je cílový kontejner plný, přesun se zastaví, **zbylé věci zůstanou na svém původním místě** (v původním inventáři nebo v místnosti), engine vypíše hlášku plného inventáře (`full`) a přeruší zbytek příkazu (aby se nevypisoval text jako *„Posbíral jsi úplně všechno“*).
 
 ---
