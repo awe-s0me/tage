@@ -363,7 +363,7 @@ V sekcích `[DESCRIPTION]`, `[COMMANDS]` i `[CUTSCENE]` přepnete aktivní písm
 ### Víceřádkové bloky textu (`""" ... """`)
 Pro delší vyprávění, dopisy, kroniky nebo úvody kapitol nemusíte každý odstavec uzavírat do samostatných uvozovek `"..."`. Místo toho můžete celý blok textu uzavřít mezi **trojité uvozovky `"""`** (vždy na samostatných řádcích):
 
-* **Oddělování odstavců:** Prázdný řádek uvnitř bloku `""" ... """` automaticky vytvoří nový odstavec v textové konzoli.
+* **Víceřádkové texty (`"""`):** Konec řádku v bloku se bere jako mezera (věty plynule navazují). **Jeden prázdný řádek** ukončí odstavec a začne nový hned na dalším řádku, zatímco **dva prázdné řádky** vloží viditelný volný řádek mezi odstavci.
 * **Plná podpora formátování:** Uvnitř trojitých uvozovek normálně fungují iniciály (`INITIAL:` platí pro první odstavec bloku), psací stroj (`TEXT_WRITE_MODE`), české uvozovky (`CZECH_QUOTES`), BBCode (`<b>`, `<i>`) i barevné odkazy na předměty a proměnné (`[predmet]`, `[promenna]`).
 
 ```text
