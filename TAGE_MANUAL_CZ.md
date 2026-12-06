@@ -141,6 +141,9 @@ Kdykoliv ve skriptu použijete novou proměnnou — ať už v podmínce `IF:` ne
 Engine při spuštění nové hry automaticky zakládá dvě užitečná počítadla, která můžete kdykoliv číst, měnit přes `SET:` i vypisovat v textu:
 * **`step_counter`** — počítadlo kroků nebo tahů hráče (výchozí `0`).
 * **`gold_counter`** — počítadlo peněz, zlaťáků nebo skóre (výchozí `0`).
+* **`CURRENT_ROOM`** (nebo `AKTUALNI_MISTNOST`): Automaticky uchovává ID aktuální místnosti, ve které se hráč právě nachází (např. `"obcerstveni"`). Proměnná je určena ke čtení v podmínkách `IF:` / `ELIF:`.
+* **`CURRENT_PLAYER`** (nebo `AKTUALNI_POSTAVA`): Automaticky uchovává ID aktuálně ovládané hratelné postavy (např. `"player_tux"`). Proměnná je určena ke čtení v podmínkách `IF:` / `ELIF:`.
+
 
 ### 3. Matematika, náhodná čísla a vestavěné funkce (`SET:`)
 Příkaz `SET:` vyhodnocuje výrazy pomocí vestavěného enginu Godotu, takže v něm můžete kromě základního přiřazení a operátorů (`+=`, `-=`, `*=`, `/=`) používat i celou řadu užitečných funkcí:
@@ -520,6 +523,7 @@ Přehraje jednorázový zvukový efekt souběžně s hudbou na pozadí, aniž by
 * **`GOTO: "id_mistnosti"`** — Přemístí aktivní postavu do cílové místnosti a okamžitě vypíše její popis (funguje jak v reakcích pod `[COMMANDS]`, tak na konci úvodních sekvencí uvnitř `[DESCRIPTION]`, např. pro automatický přechod ze `start_room` do první herní lokace).
 * **`SET: "vyraz"`** — Nastaví proměnnou (`SET: "klic_nalezen = true"`), přesune předmět (`SET: "stary_klic = v_kapse"` nebo `hidden`), upraví vlastnosti postav a inventářů (`batoh.size = 0`, `PLAYER_ACTIVE = player_krysar`) nebo provede výpočet (`+=`, `-=`, `*=`, `/=`, `randi_range(1, 6)`).
 * **`IF: "podminka"` / `ELIF: "podminka"` / `ELSE:`** — Odsazené větvení děje (`==`, `!=`, `<`, `>`, `<=`, `>=`, `AND`, `OR`, `NOT`, kulaté závorky).
+  * **Vestavěné stavové proměnné v podmínkách:** Kromě vlastních proměnných můžete v podmínkách přímo testovat také `CURRENT_ROOM` (ID aktuální místnosti), `CURRENT_PLAYER` (ID aktivní postavy), `step_counter`, `gold_counter` a `pos_x`, `pos_y`, `pos_z`.
 * **`WAIT: <sekundy> [skip]`** — Pozastaví běh skriptu. Hodnota **`WAIT: 0`** čeká na kliknutí myší nebo mezerník (`Space`); přídavek `skip` umožní přeskočení časované pauzy.
 * **`CLS`** — Vymaže dosavadní text z konzole příběhu (v bloku `SUBS:` skryje aktuální titulek).
 * **`RESTART`** — Otevře potvrzovací okno pro restart celé hry.
