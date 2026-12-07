@@ -143,7 +143,9 @@ Engine při spuštění nové hry automaticky zakládá dvě užitečná počít
 * **`gold_counter`** — počítadlo peněz, zlaťáků nebo skóre (výchozí `0`).
 * **`CURRENT_ROOM`** (nebo `AKTUALNI_MISTNOST`): Automaticky uchovává ID aktuální místnosti, ve které se hráč právě nachází (např. `"obcerstveni"`). Proměnná je určena ke čtení v podmínkách `IF:` / `ELIF:`.
 * **`CURRENT_PLAYER`** (nebo `AKTUALNI_POSTAVA`): Automaticky uchovává ID aktuálně ovládané hratelné postavy (např. `"player_tux"`). Proměnná je určena ke čtení v podmínkách `IF:` / `ELIF:`.
-
+* **`play_time`**: Celkový odehraný čas aktuální hry v celých sekundách (automaticky se zastaví v hlavním menu nebo během pauzy a ukládá se do pozice `.tagesav`).
+* **`idle_time_elapsed`**: Aktuální doba nečinnosti hráče v celých sekundách (vynuluje se při každém kliknutí myší nebo stisku klávesy).
+* **`room_time_elapsed`**: Počet celých sekund strávených v aktuální místnosti od posledního vstupu.
 
 ### 3. Matematika, náhodná čísla a vestavěné funkce (`SET:`)
 Příkaz `SET:` vyhodnocuje výrazy pomocí vestavěného enginu Godotu, takže v něm můžete kromě základního přiřazení a operátorů (`+=`, `-=`, `*=`, `/=`) používat i celou řadu užitečných funkcí:
@@ -229,6 +231,29 @@ V sekci `[OBJECTS]` máte předmět zapsaný v 1. pádě jako `"tupá sekyra"`, 
 
 ### 3. Východy a chůze (`GO` / `Jdi`)
 Pokud hráč klikne na sloveso chůze (např. **Jdi**), prostřední panel předmětů se automaticky přepne na **seznam východů (`TEXT_TAB_EXITS`)**. Engine projde v aktuální místnosti všechny řádky začínající slovem `Jdi ` (např. `Jdi na východ`, `Jdi do věže`) a vygeneruje z nich klikací tlačítka `[na východ]`, `[do věže]`.
+
+* **Podmíněné východy a dynamické příkazy:** Libovolný východ (`Jdi ...`) nebo příkaz v `[COMMANDS]` či `[ALL]` můžete přímo obalit podmínkou `IF:` / `ELIF:` / `ELSE:`. Dokud podmínka není splněna, východ se v panelu **Východy:** vůbec nezobrazí a příkaz je neaktivní:
+  ```text
+  [COMMANDS]
+  	IF: "kancelar_otevrena == 1"
+  		Jdi do kanceláře
+  			GOTO: "u_papoucha"
+  ```
+* **Časované události (`ON_IDLE` a `ON_TIMER`):** Speciální bloky v `[COMMANDS]` (pro konkrétní místnost) nebo v `[ALL]` (globálně), které engine spustí automaticky po uplynutí nastaveného času v sekundách:
+  * **`ON_IDLE`:** Spustí se po `IDLE_TIME` sekundách nečinnosti hráče (resetuje se při kliknutí nebo stisku klávesy). Ideální pro vtipné poznámky postavy při čekání nebo nápovědu.
+  * **`ON_TIMER`:** Spustí se po `ROOM_TIMER` sekundách od vstupu do místnosti (ideální pro časové hádanky, tikající bombu nebo příchod stráže).
+  ```text
+  [DESCRIPTION]
+  	ROOM_TIMER: 20
+
+  [COMMANDS]
+  	ON_TIMER
+  		"Čas vypršel! Strážný tě načapal při činu."
+  		GOTO: "vezeni"
+
+  	ON_IDLE
+  		"[color=#7dff00]'Haló, je tam u klávesnice ještě někdo?'[/color]"
+  ```
 
 ### 4. Rozbalovací akordeon inventáře a více postav v menu
 * **Rozbalovací kontejnery (`Inventář:`):** V pravé části spodního panelu vidí hráč své přidělené inventáře v barvě aktivní postavy:
@@ -500,6 +525,9 @@ Přehraje jednorázový zvukový efekt souběžně s hudbou na pozadí, aniž by
 | **`TEXT_MSG_QUICKLOADED`** | Hláška po rychlém načtení `F6` (podporuje značku `{slot}`). | `"Quick load completed: [{slot}]"` |
 | **`TEXT_FULL_INVENTORY`** | Výchozí hláška při pokusu vložit předmět do plného inventáře. | `"Your inventory is full."` |
 | **`PLAYER_ACTIVE`** | ID výchozí aktivní postavy ze sekce `[OBJECTS]` (např. `"player_vezen"`). | *(první `player_*`)* |
+| **`IDLE_TIME`** | Čas nečinnosti v sekundách, po kterém se spustí událost `ON_IDLE` (`0` = vypnuto). | `"0"` |
+| **`ROOM_TIMER`** | Časový limit v sekundách pro aktuální místnost (nebo globálně), po kterém se spustí `ON_TIMER` (`0` = vypnuto). | `"0"` |
+
 
 *(Další lokalizační klíče v `[SETTINGS]`: `TEXT_DEFAULT_PROMPT`, `TEXT_TAB_ROOM`, `TEXT_TAB_INVENTORY`, `TEXT_TAB_EXITS`, `TEXT_TAB_PLAYERS`, `TEXT_SYS_SAVE`, `TEXT_SYS_LOAD`, `TEXT_SYS_RESTART`, `TEXT_SYS_QUIT`, `TEXT_CONFIRM_RESTART_TITLE`, `TEXT_CONFIRM_RESTART_BODY`, `TEXT_CONFIRM_RESTART_OK`, `TEXT_CONFIRM_RESTART_CANCEL`, `TEXT_CONFIRM_QUIT_TITLE`, `TEXT_CONFIRM_QUIT_BODY`, `TEXT_CONFIRM_QUIT_OK`, `TEXT_CONFIRM_QUIT_CANCEL`, `TEXT_NO_DESCRIPTION`, `TEXT_DEFAULT_NOTHING`, `TEXT_EMPTY_INVENTORY`, `TEXT_EMPTY_ROOM`, `TEXT_EMPTY_EXITS`.)*
 
@@ -523,7 +551,7 @@ Přehraje jednorázový zvukový efekt souběžně s hudbou na pozadí, aniž by
 * **`GOTO: "id_mistnosti"`** — Přemístí aktivní postavu do cílové místnosti a okamžitě vypíše její popis (funguje jak v reakcích pod `[COMMANDS]`, tak na konci úvodních sekvencí uvnitř `[DESCRIPTION]`, např. pro automatický přechod ze `start_room` do první herní lokace).
 * **`SET: "vyraz"`** — Nastaví proměnnou (`SET: "klic_nalezen = true"`), přesune předmět (`SET: "stary_klic = v_kapse"` nebo `hidden`), upraví vlastnosti postav a inventářů (`batoh.size = 0`, `PLAYER_ACTIVE = player_krysar`) nebo provede výpočet (`+=`, `-=`, `*=`, `/=`, `randi_range(1, 6)`).
 * **`IF: "podminka"` / `ELIF: "podminka"` / `ELSE:`** — Odsazené větvení děje (`==`, `!=`, `<`, `>`, `<=`, `>=`, `AND`, `OR`, `NOT`, kulaté závorky).
-  * **Vestavěné stavové proměnné v podmínkách:** Kromě vlastních proměnných můžete v podmínkách přímo testovat také `CURRENT_ROOM` (ID aktuální místnosti), `CURRENT_PLAYER` (ID aktivní postavy), `step_counter`, `gold_counter` a `pos_x`, `pos_y`, `pos_z`.
+  * **Vestavěné stavové proměnné v podmínkách:** Kromě vlastních proměnných můžete v podmínkách přímo testovat také `CURRENT_ROOM` (ID aktuální místnosti), `CURRENT_PLAYER` (ID aktivní postavy), `step_counter`, `gold_counter` a `pos_x`, `pos_y`, `pos_z`, `play_time`, `idle_time_elapsed` a `room_time_elapsed`.
 * **`WAIT: <sekundy> [skip]`** — Pozastaví běh skriptu. Hodnota **`WAIT: 0`** čeká na kliknutí myší nebo mezerník (`Space`); přídavek `skip` umožní přeskočení časované pauzy.
 * **`CLS`** — Vymaže dosavadní text z konzole příběhu (v bloku `SUBS:` skryje aktuální titulek).
 * **`RESTART`** — Otevře potvrzovací okno pro restart celé hry.
