@@ -845,6 +845,82 @@ Examine chest
 		ELSE:
 			"The chest is locked and you don't have the key."
 ```
+
+---
+### Use Case 9: Conditional Exit and Secret Passage (`IF:` + `GO ...`)
+
+In **TAGE**, the **Exits:** panel only displays `GO ...` commands whose `IF:` condition currently evaluates to true. This makes it effortless to create secret doors, collapsed tunnels, or gates that only appear in the menu after unlocking them or moving a piece of furniture.
+
+```text
+[OBJECTS]
+	secret_button = "discreet button"
+		room = "study"
+
+[ROOM: study]
+	TITLE: "Old Study"
+
+	[DESCRIPTION]
+		"You are standing in a dusty study. A heavy oak bookcase leans against the wall, and a [secret_button] rests on the desk."
+
+	[COMMANDS]
+		# Standard exit, always visible:
+		GO to the hallway
+			GOTO: "hallway"
+
+		# Hidden exit – invisible in the Exits menu until 'bookcase_moved' equals 1:
+		IF: "bookcase_moved == 1"
+			GO into the secret passage
+				GOTO: "secret_passage"
+
+		# Action that unlocks the exit and immediately reveals it in the menu:
+		USE discreet button
+			IF: "bookcase_moved == 1"
+				"The button is already pressed and the secret passage stands open."
+			ELSE:
+				SET: "bookcase_moved = 1"
+				PLAY_SOUND: "assets/sounds/secret_door.ogg"
+				"A sharp click echoes through the room as the heavy bookcase slides aside, revealing a way {into the secret passage}."
+```
+
+---
+
+### Use Case 10: Timed Events and Idle Prompts (`ROOM_TIMER` and `IDLE_TIME`)
+
+The engine tracks two independent timers in seconds:
+* **`ROOM_TIMER` + `ON_TIMER`:** Counts elapsed seconds since entering the current room (ideal for ticking traps, approaching guards, or timed puzzles).
+* **`IDLE_TIME` + `ON_IDLE`:** Counts elapsed seconds of player inactivity since the last click or key press (great for character quips, impatient NPCs, or subtle hints).
+
+```text
+[SETTINGS]
+	START_ROOM: "cell_corridor"
+	# Global idle timeout (30 seconds across the entire game, can be overridden per room):
+	IDLE_TIME: 30
+
+[ALL]
+	# Global reaction if the player does not click anything for 30 seconds:
+	ON_IDLE
+		"[color=#7dff00]'Hello? Anyone still at the keyboard? We've got a game to beat!'[/color]"
+
+[ROOM: guarded_hall]
+	TITLE: "Main Corridor"
+
+	[DESCRIPTION]
+		# Local room timer – the guard returns exactly 15 seconds after entering this room:
+		ROOM_TIMER: 15
+		"You slipped into the main corridor. Heavy footsteps echo from around the corner—you only have seconds to hide!"
+
+	[COMMANDS]
+		# Triggers automatically after 15 seconds in this room:
+		ON_TIMER
+			PLAY_SOUND: "assets/sounds/alarm.ogg"
+			"Too late! The guard turned the corner, caught you in his flashlight beam, and marched you back to your cell."
+			GOTO: "starting_cell"
+
+		GO into the air vent
+			"You scrambled into the narrow vent just seconds before the guard stepped into the hall!"
+			GOTO: "air_vent"
+```
+
 ---
 
 ## CHAPTER 10: Advanced Mechanics (3D Grid Maps and Drunk Mode)
