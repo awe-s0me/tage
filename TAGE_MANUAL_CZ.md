@@ -845,6 +845,83 @@ Prozkoumej truhlu
 		ELSE:
 			"Truhla je zamčená a nemáš klíč."
 ```
+
+---
+
+### Use Case 9: Podmíněný východ a skrytá cesta (`IF:` + `Jdi ...`)
+
+V **TAGE** se v panelu **Východy:** zobrazují pouze ty příkazy `Jdi ...`, jejichž podmínka `IF:` je v daný okamžik splněna. Díky tomu můžete snadno vytvořit tajné dveře, zasypaný tunel nebo bránu, která se v nabídce objeví až po odemčení nebo odsunutí skříně.
+
+```text
+[OBJECTS]
+	tajne_tlacitko = "nenápadné tlačítko"
+		room = "pracovna"
+
+[ROOM: pracovna]
+	TITLE: "Starý kabinet"
+
+	[DESCRIPTION]
+		"Stojíš v zaprášené pracovně. U stěny stojí těžká dubová knihovna a na stole leží [tajne_tlacitko]."
+
+	[COMMANDS]
+		# Standardní východ, který je viditelný vždy:
+		Jdi na chodbu
+			GOTO: "chodba"
+
+		# Skrytý východ – dokud proměnná 'knihovna_odsunuta' není 1, v menu Východy se vůbec neukáže:
+		IF: "knihovna_odsunuta == 1"
+			Jdi do tajné chodby
+				GOTO: "tajna_chodba"
+
+		# Akce, která východ odemkne a okamžitě ho zpřístupní v menu:
+		Použij nenápadné tlačítko
+			IF: "knihovna_odsunuta == 1"
+				"Tlačítko už je zamáčknuté a tajný průchod je otevřený."
+			ELSE:
+				SET: "knihovna_odsunuta = 1"
+				PLAY_SOUND: "assets/sounds/secret_door.ogg"
+				"Ozvalo se cvaknutí a těžká knihovna se s rachotem odsunula stranou! Odkryla se cesta {do tajné chodby}."
+```
+
+---
+
+### Use Case 10: Časované události a hlášky při nečinnosti (`ROOM_TIMER` a `IDLE_TIME`)
+
+Engine hlídá dva nezávislé časovače v sekundách:
+* **`ROOM_TIMER` + `ON_TIMER`:** Odpočítává čas od vstupu do místnosti (ideální pro tikající past, příchod stráže nebo časový limit hádanky).
+* **`IDLE_TIME` + `ON_IDLE`:** Odpočítává dobu nečinnosti hráče od posledního kliknutí nebo stisku klávesy (skvělé pro oživení postavy, netrpělivé poznámky NPC nebo nenápadné nápovědy).
+
+```text
+[SETTINGS]
+	START_ROOM: "chodba_pred_celou"
+	# Globální čas nečinnosti (30 sekund pro celou hru, lze přepsat v konkrétní místnosti):
+	IDLE_TIME: 30
+
+[ALL]
+	# Globální reakce, pokud hráč 30 sekund na nic neklikne:
+	ON_IDLE
+		"[color=#7dff00]'Haló, je tam u klávesnice ještě někdo? Čas běží...'[/color]"
+
+[ROOM: strazena_chodba]
+	TITLE: "Hlavní chodba"
+
+	[DESCRIPTION]
+		# Místní časovač – strážný se vrátí přesně za 15 sekund od vstupu do místnosti:
+		ROOM_TIMER: 15
+		"Vklouzl jsi do hlavní chodby. Z dálky slyšíš kroky blížící se stráže — máš jen pár vteřin!"
+
+	[COMMANDS]
+		# Spustí se automaticky po vypršení 15 sekund v této místnosti:
+		ON_TIMER
+			PLAY_SOUND: "assets/sounds/alarm.ogg"
+			"Pozdě! Strážný zahnul za roh, posvítil na tebe baterkou a odvedl tě zpět do cely."
+			GOTO: "startovni_cela"
+
+		Jdi do větrací šachty
+			"Rychle jsi vklouzl do úzké šachty těsně předtím, než se objevil strážný!"
+			GOTO: "vetraci_sachta"
+```
+
 ---
 
 ## KAPITOLA 10: Pokročilé mechaniky (Gridové mapy a Režim opilosti)
