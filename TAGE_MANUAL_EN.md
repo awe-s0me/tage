@@ -142,7 +142,9 @@ When starting a new game, the engine automatically initializes two handy counter
 * **`gold_counter`** — currency, gold coins, or score counter (default `0`).
 * **`CURRENT_ROOM`**: Automatically holds the ID of the room the player is currently in (e.g., `"canteen"`). Intended for read-only checks inside `IF:` / `ELIF:` conditions.
 * **`CURRENT_PLAYER`**: Automatically holds the ID of the currently controlled playable character (e.g., `"player_tux"`). Intended for read-only checks inside `IF:` / `ELIF:` conditions.
-
+* **`play_time`** — total elapsed gameplay time in whole seconds (automatically pauses in menus/dialogs and is preserved in `.tagesav` save files).
+* **`idle_time_elapsed`** — current player inactivity duration in whole seconds (resets on any mouse click or key press).
+* **`room_time_elapsed`** — whole seconds spent in the current room since entering it.
 
 ### 3. Math, Random Numbers, and Built-in Functions (`SET:`)
 The `SET:` command evaluates expressions using Godot's built-in expression engine, allowing you to use standard operators (`+=`, `-=`, `*=`, `/=`) alongside a wide range of built-in functions:
@@ -226,6 +228,28 @@ Even when an item's name in `[OBJECTS]` differs slightly from its form in a sent
 
 ### 3. Exits and Movement (`GO`)
 When the player clicks a movement verb (such as **Go**), the middle item panel automatically switches to the **exits list (`TEXT_TAB_EXITS`)**. The engine scans the current room for all lines starting with `Go ` (e.g., `Go east`, `Go into the tower`) and generates clickable buttons `[east]`, `[into the tower]`.
+* **Conditional Exits & Dynamic Commands:** Any exit (`Go ...`) or command inside `[COMMANDS]` or `[ALL]` can be wrapped directly in an `IF:` / `ELIF:` / `ELSE:` block. While the condition is false, the exit will not appear in the **Exits:** panel at all and the command remains inactive:
+  ```text
+  [COMMANDS]
+  	IF: "office_unlocked == 1"
+  		Go to office
+  			GOTO: "parrot_room"
+  ```
+* **Timed Events (`ON_IDLE` and `ON_TIMER`):** Special blocks inside `[COMMANDS]` (room-specific) or `[ALL]` (global) triggered automatically after a configured number of seconds:
+  * **`ON_IDLE`:** Fires after `IDLE_TIME` seconds of player inactivity (resets on click or key press). Great for idle character remarks or subtle hints.
+  * **`ON_TIMER`:** Fires after `ROOM_TIMER` seconds spent in the current room (great for timed puzzles, ticking bombs, or patrolling guards).
+  ```text
+  [DESCRIPTION]
+  	ROOM_TIMER: 20
+
+  [COMMANDS]
+  	ON_TIMER
+  		"Time is up! The guard caught you red-handed."
+  		GOTO: "prison"
+
+  	ON_IDLE
+  		"[color=#7dff00]'Hey, is anyone still at the keyboard?'[/color]"
+  ```
 
 ### 4. Collapsible Inventory Accordion and Multi-Character Menu
 * **Collapsible containers (`Inventory:`):** In the bottom-right panel, the player sees their assigned containers in the active character's color:
@@ -494,6 +518,8 @@ Plays a one-shot sound effect concurrently with background music without interru
 | **`TEXT_MSG_QUICKLOADED`** | Quick load (`F6`) message (supports `{slot}` placeholder). | `"Quick load completed: [{slot}]"` |
 | **`TEXT_FULL_INVENTORY`** | Default message when attempting to add an item to a full container. | `"Your inventory is full."` |
 | **`PLAYER_ACTIVE`** | ID of the default active character from `[OBJECTS]` (e.g., `"player_prisoner"`). | *(first `player_*`)* |
+| **`IDLE_TIME`** | Inactivity time in seconds before `ON_IDLE` triggers (`0` = disabled). | `"0"` |
+| **`ROOM_TIMER`** | Room time limit in seconds before `ON_TIMER` triggers (`0` = disabled). | `"0"` |
 
 *(Additional localization keys in `[SETTINGS]`: `TEXT_DEFAULT_PROMPT`, `TEXT_TAB_ROOM`, `TEXT_TAB_INVENTORY`, `TEXT_TAB_EXITS`, `TEXT_TAB_PLAYERS`, `TEXT_SYS_SAVE`, `TEXT_SYS_LOAD`, `TEXT_SYS_RESTART`, `TEXT_SYS_QUIT`, `TEXT_CONFIRM_RESTART_TITLE`, `TEXT_CONFIRM_RESTART_BODY`, `TEXT_CONFIRM_RESTART_OK`, `TEXT_CONFIRM_RESTART_CANCEL`, `TEXT_CONFIRM_QUIT_TITLE`, `TEXT_CONFIRM_QUIT_BODY`, `TEXT_CONFIRM_QUIT_OK`, `TEXT_CONFIRM_QUIT_CANCEL`, `TEXT_NO_DESCRIPTION`, `TEXT_DEFAULT_NOTHING`, `TEXT_EMPTY_INVENTORY`, `TEXT_EMPTY_ROOM`, `TEXT_EMPTY_EXITS`.)*
 
@@ -517,7 +543,7 @@ Plays a one-shot sound effect concurrently with background music without interru
 * **`GOTO: "room_id"`** — Moves the active character to the target room and immediately prints its description (works both inside `[COMMANDS]` responses and at the end of intro sequences inside `[DESCRIPTION]`, e.g., transitioning automatically from `start_room` into the first playable location).
 * **`SET: "expression"`** — Sets a variable (`SET: "key_found = true"`), moves an item (`SET: "old_key = pocket"` or `hidden`), modifies character/inventory properties (`backpack.size = 0`, `PLAYER_ACTIVE = player_rat`), or evaluates math (`+=`, `-=`, `*=`, `/=`, `randi_range(1, 6)`).
 * **`IF: "condition"` / `ELIF: "condition"` / `ELSE:`** — Indented conditional branching (`==`, `!=`, `<`, `>`, `<=`, `>=`, `AND`, `OR`, `NOT`, parentheses).
-  * **Built-in State Variables in Conditions:** In addition to custom variables, conditions can directly evaluate `CURRENT_ROOM` (current room ID), `CURRENT_PLAYER` (active character ID), `step_counter`, `gold_counter`, and `pos_x`, `pos_y`, `pos_z`.
+  * **Built-in State Variables in Conditions:** In addition to custom variables, conditions can directly evaluate `CURRENT_ROOM` (current room ID), `CURRENT_PLAYER` (active character ID), `step_counter`, `gold_counter`, and `pos_x`, `pos_y`, `pos_z`, `play_time`, `idle_time_elapsed`, and `room_time_elapsed`.
 * **`WAIT: <seconds> [skip]`** — Pauses script execution. **`WAIT: 0`** waits for a mouse click or `Space`; adding `skip` allows the player to skip a timed pause.
 * **`CLS`** — Clears existing text from the story console (inside a `SUBS:` block, hides the current subtitle).
 * **`RESTART`** — Opens the confirmation dialog to restart the entire game.
