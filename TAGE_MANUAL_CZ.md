@@ -132,12 +132,12 @@ Herní skript se čte shora dolů a je rozdělen do přehledných **sekcí** uza
 
 V klasickém BASICu jste si museli proměnné předem hlídat. V **TAGE** funguje paměť hry (`herni_pamet`) jako živý a zcela otevřený zápisník.
 
-### 1. Proměnné není potřeba předem deklarovat!
+### Proměnné není potřeba předem deklarovat!
 Kdykoliv ve skriptu použijete novou proměnnou — ať už v podmínce `IF:` nebo v příkazu `SET:` — engine si ji **sám automaticky založí**:
 * Pokud se na neznámou proměnnou zeptáte v podmínce (např. `IF: "dvere_odemceny == true"`), engine ji okamžitě založí s výchozí hodnotou **`"false"`**.
 * Nemusíte tedy na začátku souboru vypisovat seznam desítek přepínačů. Stačí je rovnou používat.
 
-### 2. Vestavěné systémové proměnné
+### Vestavěné systémové proměnné
 Engine při spuštění nové hry automaticky zakládá dvě užitečná počítadla, která můžete kdykoliv číst, měnit přes `SET:` i vypisovat v textu:
 * **`step_counter`** — počítadlo kroků nebo tahů hráče (výchozí `0`).
 * **`gold_counter`** — počítadlo peněz, zlaťáků nebo skóre (výchozí `0`).
@@ -147,7 +147,7 @@ Engine při spuštění nové hry automaticky zakládá dvě užitečná počít
 * **`idle_time_elapsed`**: Aktuální doba nečinnosti hráče v celých sekundách (vynuluje se při každém kliknutí myší nebo stisku klávesy).
 * **`room_time_elapsed`**: Počet celých sekund strávených v aktuální místnosti od posledního vstupu.
 
-### 3. Matematika, náhodná čísla a vestavěné funkce (`SET:`)
+### Matematika, náhodná čísla a vestavěné funkce (`SET:`)
 Příkaz `SET:` vyhodnocuje výrazy pomocí vestavěného enginu Godotu, takže v něm můžete kromě základního přiřazení a operátorů (`+=`, `-=`, `*=`, `/=`) používat i celou řadu užitečných funkcí:
 
 * **Náhodná čísla:**
@@ -179,7 +179,7 @@ SET: "hod_kostkou = randi_range(1, 6)"
 ```
 
 
-### 4. Zobrazování předmětů, postav a proměnných v textu (`[...]`)
+### Zobrazování předmětů, postav a proměnných v textu (`[...]`)
 Kdykoliv v běžném textu příběhu (v uvozovkách `"..."`) uzavřete slovo do **hranatých závorek `[...]`**, engine provede jednu ze dvou věcí:
 * **Jde-li o objekt ze sekce `[OBJECTS]`** (můžete napsat ID `[sekyratupa]`, 1. pád `[tupá sekyra]` i libovolně vyskloňovaný tvar `[tupou sekyru]`, `[hlídače]` — engine spáruje první 3 znaky bez diakritiky):
   * Engine závorky odstraní a **automaticky název obarví barvou předmětu (`MENU_ITEMS_INK`), NPC (`MENU_NPC_INK`) nebo aktivní/jiné postavy**!
@@ -190,7 +190,7 @@ Kdykoliv v běžném textu příběhu (v uvozovkách `"..."`) uzavřete slovo do
   * Globální přepínače **`HIGHLIGHT_ITEMS`** a **`HIGHLIGHT_EXITS`** (`"on"` / `"off"`) umožňují zvýrazňování v textu kdykoliv vypnout, a aktivní **`DISPLAY_MODE`** (`"monochrome"` nebo `"night"`) se automaticky propíše do barev textu, menu i obrázků.
 * **Předměty a NPC (`npc_*`):** mají výchozí polohu `room = "id_mistnosti"` (nebo název inventáře, případně `"hidden"`) a volitelnou individuální barvu `color = "#hex"` pro odkaz `[Název]` v textu příběhu. Pokud `color` neuvedete, engine automaticky použije globální barvu `MENU_NPC_INK` (pro ID začínající `npc_`) nebo `MENU_ITEMS_INK` (pro ostatní předměty).
 
-### 5. Dynamické změny postav a inventářů přes `SET:`
+### Dynamické změny postav a inventářů přes `SET:`
 Pomocí tečkové notace můžete za běhu hry měnit stav postav i kapacitu a texty inventářů:
 * **Odemčení a přepnutí postavy:**
   * `SET: "player_zlodej = enabled"` (nebo `disabled`, `unknown`) — při odemčení jiné postavy začne tlačítko aktivní postavy v menu **jemně pulzovat**, dokud ho hráč neotevře.
@@ -209,7 +209,7 @@ Pomocí tečkové notace můžete za běhu hry měnit stav postav i kapacitu a t
 
 Jednou z největších předností enginu **TAGE** je, že vás jako autora nenutí psát nepřirozené robotické příkazy typu `POUZIJ BROUSEK TUPA SEKYRA`. Spouštěcí řádky v sekci `[COMMANDS]` (a `[ALL]`) píšete **přirozenou češtinou a bez uvozovek**.
 
-### 1. Jednofázové a dvoufázové příkazy
+### Jednofázové a dvoufázové příkazy
 * **Jednofázový příkaz** (sloveso + 1 předmět nebo směr):
   ```text
   Prozkoumej tupou sekyru
@@ -222,14 +222,14 @@ Jednou z největších předností enginu **TAGE** je, že vás jako autora nenu
   ```
   *Jak to funguje při hraní:* Když hráč klikne na sloveso **Použij** a poté na **brousek**, engine v paměti zjistí, že ve scénáři existuje delší věta začínající na *„Použij brousek...“*. Vypíše na příkazovou lištu `> Použij brousek na ...` a vyčká, až hráč klikne na druhý předmět (**tupá sekyra**).
 
-### 2. Kouzlo 3znakových kořenů a ignorování předložek
+### Kouzlo 3znakových kořenů a ignorování předložek
 V sekci `[OBJECTS]` máte předmět zapsaný v 1. pádě jako `"tupá sekyra"`, ale ve větě v `[COMMANDS]` píšete ve 4. pádě `Prozkoumej tupou sekyru`. Engine si s tím poradí zcela automaticky:
 1. Odstraní diakritiku a převede slova na malá písmena (`tupá` → `tupa`, `tupou` → `tupou`).
 2. Porovná **první 3 znaky slovního kořene** (`tup` == `tup`, `sek` == `sek`) — takže spolehlivě spojí všechny pády českého jazyka.
 3. Ignoruje předložky a spojky (`na`, `do`, `s`, `se`, `k`, `ke`, `o`, `v`, `ve`, `z`, `ze`, `u`, `pro`, `pod`, `nad`, `před`, `za`), takže je jedno, zda napíšete `Použij brousek na tupou sekyru` nebo `Použij s brousek tupou sekyru`.
 4. Při kliknutí hráče na `[tupá sekyra]` dokonce automaticky přebere vyskloňovaný tvar přímo z vašeho scénáře a na lištu vypíše hezky česky `> Prozkoumej tupou sekyru`.
 
-### 3. Východy a chůze (`GO` / `Jdi`)
+### Východy a chůze (`GO` / `Jdi`)
 Pokud hráč klikne na sloveso chůze (např. **Jdi**), prostřední panel předmětů se automaticky přepne na **seznam východů (`TEXT_TAB_EXITS`)**. Engine projde v aktuální místnosti všechny řádky začínající slovem `Jdi ` (např. `Jdi na východ`, `Jdi do věže`) a vygeneruje z nich klikací tlačítka `[na východ]`, `[do věže]`.
 
 * **Podmíněné východy a dynamické příkazy:** Libovolný východ (`Jdi ...`) nebo příkaz v `[COMMANDS]` či `[ALL]` můžete přímo obalit podmínkou `IF:` / `ELIF:` / `ELSE:`. Dokud podmínka není splněna, východ se v panelu **Východy:** vůbec nezobrazí a příkaz je neaktivní:
@@ -255,7 +255,7 @@ Pokud hráč klikne na sloveso chůze (např. **Jdi**), prostřední panel před
   		"[color=#7dff00]'Haló, je tam u klávesnice ještě někdo?'[/color]"
   ```
 
-### 4. Rozbalovací akordeon inventáře a více postav v menu
+### Rozbalovací akordeon inventáře a více postav v menu
 * **Rozbalovací kontejnery (`Inventář:`):** V pravé části spodního panelu vidí hráč své přidělené inventáře v barvě aktivní postavy:
   * **Sbalený inventář:** `▸ V kapse (1/2)` (u neomezeného inventáře jen `▸ Opasek`). Pokud do sbaleného kontejneru přibude nový předmět, záhlaví ztuční a **pulzuje jasem**, dokud na něj hráč neklikne.
   * **Rozbalený inventář:** `▾ V kapse (1/2)` s odsazeným seznamem uložených předmětů (nový předmět pulzuje 5 sekund) nebo hláškou prázdného kontejneru.
@@ -269,23 +269,23 @@ Pokud hráč klikne na sloveso chůze (např. **Jdi**), prostřední panel před
 ### Přímé formátování textu (BBCode a HTML značky)
 Uvnitř libovolného textu příběhu (`"..."` nebo `""" ... """`) můžete kombinovat základní HTML značky (které engine automaticky převádí na BBCode) i přímé BBCode značky Godotu:
 
-#### 1. Řezy písma (HTML i BBCode zápis)
+#### Řezy písma (HTML i BBCode zápis)
 * **Tučné písmo:** `<b>tučný text</b>` nebo `[b]tučný text[/b]`
 * **Kurzíva:** `<i>kurzíva</i>` nebo `[i]kurzíva[/i]`
 * **Podtržení:** `<u>podtržený text</u>` nebo `[u]podtržený text[/u]`
 * **Přeškrtnutí:** `[s]přeškrtnutý text[/s]`
 * **Kombinace řezů:** `<b><i>tučná kurzíva</i></b>` nebo `[b][i]tučná kurzíva[/i][/b]`
 
-#### 2. Barvy a zvýraznění textu (BBCode zápis)
+#### Barvy a zvýraznění textu (BBCode zápis)
 * **Vlastní barva textu:** `[color=#ff5555]červený text[/color]` *(hexadecimální kód barvy se píše **bez uvozovek**)*.
 * **Podbarvení pozadí slov:** `[bgcolor=#333333]zvýrazněný text[/bgcolor]`
 * **Kombinace barvy a tučného písma:** `<b>[color=#e5c07b]Zlatý nápis[/color]</b>`
 
-#### 3. Zalomení řádku a zarovnání
+#### Zalomení řádku a zarovnání
 * **Nový řádek uvnitř jednoho odstavce:** `<br>` (nebo `<p>`)
 * **Zarovnání textu:** `[center]text na střed[/center]`, `[right]text doprava[/right]`
 
-#### 4. Dynamické objekty a proměnné (`[...]`)
+#### Dynamické objekty a proměnné (`[...]`)
 * **Odkaz na objekt ze sekce `[OBJECTS]`:** `[nazev_objektu]` nebo vyskloňovaný tvar `[zlatou minci]` — engine závorky odstraní a slovo automaticky obarví barvou předmětu, NPC nebo postavy.
 * **Výpis proměnné z paměti:** `[gold_counter]` — nahradí se aktuální hodnotou proměnné.
 
@@ -298,7 +298,7 @@ Na kamenné desce je vyrytý <b>[color=#e5c07b]prastarý nápis[/color]</b>:<br>
 """
 ```
 
-### 1. Režimy psacího stroje (`TEXT_WRITE_MODE` a `TEXT_WRITE_SPEED`)
+### Režimy psacího stroje (`TEXT_WRITE_MODE` a `TEXT_WRITE_SPEED`)
 Texty v uvozovkách `"..."` se vypisují do konzole příběhu. Rychlost a styl výpisu řídí dva parametry:
 * **`TEXT_WRITE_MODE`:**
   * `"characters"` — postupné psaní po jednotlivých písmenech.
@@ -316,7 +316,7 @@ Texty v uvozovkách `"..."` se vypisují do konzole příběhu. Rychlost a styl 
 	TEXT_WRITE_SPEED: "0.03"
 ```
 
-### 2. Knižní iniciála (`INITIAL:`)
+### Knižní iniciála (`INITIAL:`)
 Chcete-li uvést kapitolu nebo popis místnosti velkým ozdobným prvním písmenem přes několik řádků (jako ve staré kronice), napište před odstavec příkaz `INITIAL:`:
 * **Syntax:** `INITIAL: <počet_řádků 2..6> [slot_písma] ["#hex_barva"] [b|i|bi]`
 * **Příklad:**
@@ -326,7 +326,7 @@ Chcete-li uvést kapitolu nebo popis místnosti velkým ozdobným prvním písme
   ```
 * Iniciála je **jednorázová** (platí jen pro bezprostředně následující odstavec) a automaticky přebírá tučné písmo (`<b>`) i kurzívu (`<i>`), pokud jimi odstavec začíná. *(Poznámka: V rolovacích titulcích `ROLL:` se iniciála ignoruje).*
 
-### 3. Obrázky a rozložení obrazovky (`LAYOUT`, `IMAGE`, `IMAGE_MODE`)
+### Obrázky a rozložení obrazovky (`LAYOUT`, `IMAGE`, `IMAGE_MODE`)
 * **`LAYOUT: "<režim> [posuvník]"`** Určuje, kde se zobrazí obrázek místnosti a jak se má chovat svislý posuvník textové konzole:
   * **Režimy rozložení:**
     * `"txt"` — čistě textová hra bez obrázků *(výchozí)*.
@@ -342,17 +342,17 @@ Chcete-li uvést kapitolu nebo popis místnosti velkým ozdobným prvním písme
 * **`IMAGE: "cesta/k/obrazku.png"`** — Načte ilustraci do aktivního rozložení (nebo do pozadí cutscény). Zápis `IMAGE: ""` obrázek ze scény odstraní.
 * **`IMAGE_MODE:`** `"scale"` (roztáhnout), `"fit"` (zachovat poměr stran), `"crop"` (vyplnit s ořezem), `"center"` (1:1 na střed).
 
-### 4. Plynulé stmívání a rozsvícení (`FADE_OUT` a `FADE_IN`)
+### Plynulé stmívání a rozsvícení (`FADE_OUT` a `FADE_IN`)
 Engine používá **dvě nezávislé přechodové vrstvy** — jednu pro samotné okno příběhu (`okno_historie`) a druhou pro celé herní okno včetně menu (`full`):
 * **Syntax:** `FADE_OUT: <sekundy> ["#hex_barva"] [full] [async]` (a stejně pro `FADE_IN:`)
 * **Výchozí barva z `PAPER` a automatický přenos z cutscény:** Pokud nezadáte vlastní barvu (např. `"#000000"` nebo `"#ffffff"` pro bílý záblesk), engine automaticky použije aktuální barvu pozadí **`PAPER`**. Pokud cutscéna skončí s jinou barvou `PAPER`, než má cílová místnost, engine tuto barvu plynule přenese na přechodovou vrstvu (a první `FADE_IN` bez zadané barvy ji automaticky převezme), takže přechod proběhne bez probliknutí.
 * **Parametr `full`:** Zatmí/rozsvítí **celé okno i s menu** (bez `full` se zatmí pouze plocha textu příběhu).
 * **Parametr `async`:** Spustí přechod na pozadí **souběžně s psacím strojem** (skript na konec animace nečeká), takže se text vynořuje přímo během psaní.
 
-### 5. Písma a správa slotů (`FONT_SLOT_1..9`, `FONT:`, `MENU_FONT`)
+### Písma a správa slotů (`FONT_SLOT_1..9`, `FONT:`, `MENU_FONT`)
 **TAGE** umožňuje registrovat až **9 písem** (`FONT_SLOT_1` až `FONT_SLOT_9`) v sekci `[SETTINGS]` a pak je kdykoliv během příběhu i v cutscénách přepínat jedním číslem.
 
-#### 1. Registrace písem v `[SETTINGS]`
+#### Registrace písem v `[SETTINGS]`
 Do slotu můžete zapsat buď **relativní cestu k souboru písma** (`.ttf` nebo `.otf` ve složce hry), nebo **systémové písmo operačního systému s předponou `sys:`** (např. `sys:Georgia`, `sys:Consolas`, `sys:Monospace`, `sys:Arial`). Na konec řetězce můžete volitelně připsat mezeru a **výchozí velikost v pixelech**:
 
 ```text
@@ -371,7 +371,7 @@ Do slotu můžete zapsat buď **relativní cestu k souboru písma** (`.ttf` nebo
 	MENU_FONT_SIZE: "18"
 ```
 
-#### 2. Přepínání písem uvnitř příběhu (`FONT:`)
+#### Přepínání písem uvnitř příběhu (`FONT:`)
 V sekcích `[DESCRIPTION]`, `[COMMANDS]` i `[CUTSCENE]` přepnete aktivní písmo příkazem `FONT: "<číslo_slotu>"` (platí pro všechny následující odstavce, dokud ho znovu nezměníte):
 
 ```text
@@ -410,7 +410,7 @@ Pro delší vyprávění, dopisy, kroniky nebo úvody kapitol nemusíte každý 
 
 Cutscény jsou samostatné bloky `[CUTSCENE: nazev]`, které zakryjí horní scénu a přehrají filmovou sekvenci. Spouštějí se příkazem **`CUTSCENE_WINDOW: "nazev"`**.
 
-### 1. Filmové titulky (`SUBS:`)
+### Filmové titulky (`SUBS:`)
 Zobrazují vycentrované řádky titulků s volitelným prolínáním (`fade_sec`) a kontrastním pruhem pod textem (`BG:`):
 ```text
 [CUTSCENE: intro]
@@ -428,7 +428,7 @@ Zobrazují vycentrované řádky titulků s volitelným prolínáním (`fade_sec
 ```
 * Pozice `"low"` umístí titulky k dolnímu okraji scény, `"mid"` přesně na střed.
 
-### 2. Filmové cutscény (`[CUTSCENE]`) vs. běžné místnosti (`[ROOM]`)
+### Filmové cutscény (`[CUTSCENE]`) vs. běžné místnosti (`[ROOM]`)
 V **TAGE** mají oba bloky jasně oddělenou roli:
 
 * **`[CUTSCENE: _nazev]` (filmová overlay vsuvka):** Slouží jako vložená filmová scéna vyvolaná uprostřed hry (`CUTSCENE_WINDOW: "_nazev"`). Cutscéna dočasně pozastaví a překryje aktuální místnost vlastní vrstvou s pozadím (`PAPER:`) a obrázkem (`IMAGE:`), přes který se promítají filmové titulky (**`SUBS:`**) nebo závěrečné/úvodní rolující titulky (**`ROLL:`**). Po skončení cutscény se overlay automaticky uklidí a hra pokračuje přesně tam, kde byla pozastavena.
@@ -438,21 +438,21 @@ Příkaz **`ROLL: <rychlost_px_s> [šířka_px|šířka%]`** nechá text plynule
 * Volitelný druhý parametr omezí šířku vycentrovaného sloupce (např. `ROLL: 45 60%` nebo `ROLL: 45 500`).
 * Uvnitř bloku `ROLL:` můžete kromě formátovaného textu (`<b>`, `<i>`, `[b]`, `[i]`) vložit i **logo hry** příkazem **`IMAGE: "obrazky/logo.png" 280`**.
 
-### 3. Hudba a zvukové efekty (`PLAY_MUSIC`, `STOP_MUSIC`, `PLAY_SOUND`)
+### Hudba a zvukové efekty (`PLAY_MUSIC`, `STOP_MUSIC`, `PLAY_SOUND`)
 **TAGE** podporuje přehrávání hudby na pozadí i jednorázových zvukových efektů (formáty `.ogg`, `.mp3`, `.wav`). Všechny cesty se zadávají **relativně ke složce hry** (bez `res://`).
 
-#### 1. `PLAY_MUSIC: "<cesta>" [volitelné parametry]`
+#### `PLAY_MUSIC: "<cesta>" [volitelné parametry]`
 Spustí hudební podkres na pozadí. Volitelné parametry se píší za cestu oddělené mezerou:
 * **`<sekundy>`** — délka plynulého náběhu (*fade-in*) v sekundách (např. `2.0` = skladba se plynule zesílí během 2 sekund; bez uvedení začne okamžitě).
 * **`loop` / `noloop`** — určí, zda se má skladba opakovat dokola (`loop` je výchozí), nebo přehrát jen jednou (`noloop`).
 * **`vol=<číslo>`** (nebo `-10dB` / `80%`) — úprava hlasitosti skladby (např. `vol=-6` ztlumí hudbu o 6 dB).
 
-#### 2. `STOP_MUSIC: [volitelné parametry]`
+#### `STOP_MUSIC: [volitelné parametry]`
 Zastaví aktuálně hrající hudbu na pozadí:
 * **`<sekundy>`** — délka plynulého ztišení (*fade-out*) v sekundách (např. `STOP_MUSIC: 1.5`). Bez parametru se hudba vypne okamžitě.
 * **`async`** — skript nečeká na úplné doznění fade-outu a okamžitě pokračuje dalšími příkazy (např. výpisem textu místnosti).
 
-#### 3. `PLAY_SOUND: "<cesta>" [volitelné parametry]`
+#### `PLAY_SOUND: "<cesta>" [volitelné parametry]`
 Přehraje jednorázový zvukový efekt souběžně s hudbou na pozadí, aniž by ji přerušil:
 * **`vol=<číslo>`** — úprava hlasitosti efektu (např. `vol=-3`).
 * **`wait`** — pozastaví běh skriptu, dokud zvukový efekt nedohraje (ve výchozím stavu hraje zvuk asynchronně na pozadí a text se vypisuje ihned).
@@ -481,7 +481,7 @@ Přehraje jednorázový zvukový efekt souběžně s hudbou na pozadí, aniž by
 
 ## KAPITOLA 7: Kompletní referenční tabulka nastavení `[SETTINGS]` a příkazů
 
-### A. Parametry v sekci `[SETTINGS]`
+### Parametry v sekci `[SETTINGS]`
 
 | Klíč | Popis a povolené hodnoty | Výchozí hodnota |
 | :--- | :--- | :--- |
@@ -528,7 +528,6 @@ Přehraje jednorázový zvukový efekt souběžně s hudbou na pozadí, aniž by
 | **`IDLE_TIME`** | Čas nečinnosti v sekundách, po kterém se spustí událost `ON_IDLE` (`0` = vypnuto). | `"0"` |
 | **`ROOM_TIMER`** | Časový limit v sekundách pro aktuální místnost (nebo globálně), po kterém se spustí `ON_TIMER` (`0` = vypnuto). | `"0"` |
 
-
 *(Další lokalizační klíče v `[SETTINGS]`: `TEXT_DEFAULT_PROMPT`, `TEXT_TAB_ROOM`, `TEXT_TAB_INVENTORY`, `TEXT_TAB_EXITS`, `TEXT_TAB_PLAYERS`, `TEXT_SYS_SAVE`, `TEXT_SYS_LOAD`, `TEXT_SYS_RESTART`, `TEXT_SYS_QUIT`, `TEXT_CONFIRM_RESTART_TITLE`, `TEXT_CONFIRM_RESTART_BODY`, `TEXT_CONFIRM_RESTART_OK`, `TEXT_CONFIRM_RESTART_CANCEL`, `TEXT_CONFIRM_QUIT_TITLE`, `TEXT_CONFIRM_QUIT_BODY`, `TEXT_CONFIRM_QUIT_OK`, `TEXT_CONFIRM_QUIT_CANCEL`, `TEXT_NO_DESCRIPTION`, `TEXT_DEFAULT_NOTHING`, `TEXT_EMPTY_INVENTORY`, `TEXT_EMPTY_ROOM`, `TEXT_EMPTY_EXITS`.)*
 
 #### Jak fungují `MENU_HOVER` a `MENU_HOVER_INK` (včetně vlivu přepínání postav)
@@ -546,7 +545,7 @@ Přehraje jednorázový zvukový efekt souběžně s hudbou na pozadí, aniž by
 
 ---
 
-### B. Dějové a řídicí příkazy (`[DESCRIPTION]`, `[COMMANDS]`, `[ALL]`, `[CUTSCENE]`)
+### Dějové a řídicí příkazy (`[DESCRIPTION]`, `[COMMANDS]`, `[ALL]`, `[CUTSCENE]`)
 
 * **`GOTO: "id_mistnosti"`** — Přemístí aktivní postavu do cílové místnosti a okamžitě vypíše její popis (funguje jak v reakcích pod `[COMMANDS]`, tak na konci úvodních sekvencí uvnitř `[DESCRIPTION]`, např. pro automatický přechod ze `start_room` do první herní lokace).
 * **`SET: "vyraz"`** — Nastaví proměnnou (`SET: "klic_nalezen = true"`), přesune předmět (`SET: "stary_klic = v_kapse"` nebo `hidden`), upraví vlastnosti postav a inventářů (`batoh.size = 0`, `PLAYER_ACTIVE = player_krysar`) nebo provede výpočet (`+=`, `-=`, `*=`, `/=`, `randi_range(1, 6)`).
@@ -568,7 +567,7 @@ Přehraje jednorázový zvukový efekt souběžně s hudbou na pozadí, aniž by
 
 ## KAPITOLA 8: Ukládání pozic (`.tagesav`), kompilace (`.tage`) a klávesové zkratky
 
-### 1. Systém ukládání pozic (LucasArts Save/Load & Quick Save)
+### Systém ukládání pozic (LucasArts Save/Load & Quick Save)
 * Veškeré uložené pozice se ukládají do podsložky **`saves/`** s příponou **`.tagesav`**.
 * **Správce pozic (`Save` / `Load` v menu):**
   * Pozice jsou přehledně **seskupené podle data** a seřazené ve sloupcích (**24h čas** | **Název pozice / místnosti** | štítek **`[QUICKSAVE]`**).
@@ -576,12 +575,12 @@ Přehraje jednorázový zvukový efekt souběžně s hudbou na pozadí, aniž by
   * Dvojklikem na řádek (nebo klávesou `Enter`) pozici ihned uložíte či načtete.
 * **Ochrana integrity savů:** Při načítání engine automaticky ověřuje, zda pozice patří ke stejné hře (`WINDOW_TITLE`), stejné verzi (`GAME_VERSION`) a zda souhlasí režim šifrování (`GAME_ENCRYPTED`).
 
-### 2. Vydání finální hry (`📦 PACKAGE GAME (.tage)`)
+### Vydání finální hry (`📦 PACKAGE GAME (.tage)`)
 * Ve vestavěném **Ctrl + F12 Editoru** klikněte dole na tlačítko **`📦 PACKAGE GAME (.tage)`**.
 * Engine zapíše zašifrovaný soubor s příponou **`.tage`** a automaticky do něj přidá příznak `GAME_ENCRYPTED: "on"`.
 * Hráči finální verze nebudou moci otevřít Editor ani Inspektor a jejich uložené pozice `.tagesav` budou chráněny šifrováním.
 
-### 3. Přehled všech klávesových zkratek
+### Přehled všech klávesových zkratek
 * **`F5`** — Rychlé uložení pozice (`saves/quicksave.tagesav`) *(aktivní po dopsání psacího stroje)*.
 * **`F6`** — Rychlé načtení pozice (`saves/quicksave.tagesav`).
 * **`Space` / Levé tlačítko myši** — Okamžité dopsání aktuálního odstavce psacího stroje nebo pokračování po `WAIT: 0`.
@@ -590,7 +589,7 @@ Přehraje jednorázový zvukový efekt souběžně s hudbou na pozadí, aniž by
 * **`Ctrl + Mezerník`** — Vyvolat **kontextový našeptávač** v Editoru (zobrazí syntaxi, výchozí hodnotu i paletu barev).
 * **`ESC`** — Zavřít otevřený dialog nebo Editor; pokud žádné okno není otevřené, zobrazí potvrzení ukončení hry.
 
-### 4. Nástroje vestavěného Script Editoru (`Ctrl + F12`)
+### Nástroje vestavěného Script Editoru (`Ctrl + F12`)
 * **`☰` Osnova sekcí (Sections Outline):** Levý navigační panel zobrazuje všechny hlavní sekce a místnosti skriptu v pořadí v souboru. Kliknutím skočíte na danou sekci; při psaní se automaticky zvýrazňuje sekce, ve které se nachází kurzor.
 * **`↩` Zalamování řádků (Word Wrap):** Přepíná zalamování dlouhých řádků podle šířky okna editoru. Zalomené řádky jsou na pravém okraji označeny tmavě tyrkysovým pruhem se symbolem `↩`, abyste je snadno odlišili od skutečných konců řádků.
 * **`¶` Netisknutelné znaky:** Zobrazí skryté tabulátory a mezery pro snadnou kontrolu odsazení.
@@ -846,15 +845,13 @@ Prozkoumej truhlu
 		ELSE:
 			"Truhla je zamčená a nemáš klíč."
 ```
-
-
 ---
 
 ## KAPITOLA 10: Pokročilé mechaniky (Gridové mapy a Režim opilosti)
 
 Kromě klasických propojených místností nabízí **TAGE** dva vestavěné systémy pro bludiště, rozlehlé světy a stavové efekty postavy.
 
-### 1. 3D Gridové mapy (`DEFAULT_GRID`)
+### 3D Gridové mapy (`DEFAULT_GRID`)
 Pokud tvoříte les, poušť, podzemní bludiště nebo vícepatrovou budovu, nemusíte psát desítky samostatných místností. Stačí v `[SETTINGS]` zapnout **`DEFAULT_GRID`** a vytvořit jedinou šablonovou místnost `[ROOM: default_grid]`.
 
 * **Aktivace v `[SETTINGS]`:**
@@ -880,7 +877,7 @@ Pokud tvoříte les, poušť, podzemní bludiště nebo vícepatrovou budovu, ne
 
 ---
 
-### 2. Vestavěný režim opilosti / závratě (`drunk_mode`)
+### Vestavěný režim opilosti / závratě (`drunk_mode`)
 Engine obsahuje nativní simulaci dezorientace (např. po vypití alkoholu, zásahu omračujícím kouzlem nebo otravě).
 
 * **Systémové proměnné:**
@@ -1112,7 +1109,6 @@ Tento vzor ukazuje kompletní minihru, ve které dvě postavy spolupracují na �
 	[DESCRIPTION]
 		"Oba hrdinové se setkali na svobodě. Skvělá týmová práce!"
 ```
-
 
 ---
 **TAGE — Text Adventure Game Engine (v1.0)**  
