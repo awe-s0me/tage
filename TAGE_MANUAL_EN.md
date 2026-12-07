@@ -131,12 +131,12 @@ A game script is read from top to bottom and divided into clear **sections** enc
 
 In classic BASIC, you had to declare and track variables in advance. In **TAGE**, game memory (`herni_pamet`) works like a live, open notebook.
 
-### 1. Variables Do Not Need to Be Pre-Declared!
+### Variables Do Not Need to Be Pre-Declared!
 Whenever you use a new variable in your script — whether inside an `IF:` condition or a `SET:` command — the engine **automatically creates it**:
 * If you check an unknown variable in a condition (e.g., `IF: "door_unlocked == true"`), the engine immediately creates it with a default value of **`"false"`**.
 * You never have to list dozens of boolean flags at the top of your script — simply use them directly.
 
-### 2. Built-in System Variables
+### Built-in System Variables
 When starting a new game, the engine automatically initializes two handy counters that you can read, modify via `SET:`, and print in text at any time:
 * **`step_counter`** — player step or turn counter (default `0`).
 * **`gold_counter`** — currency, gold coins, or score counter (default `0`).
@@ -146,7 +146,7 @@ When starting a new game, the engine automatically initializes two handy counter
 * **`idle_time_elapsed`** — current player inactivity duration in whole seconds (resets on any mouse click or key press).
 * **`room_time_elapsed`** — whole seconds spent in the current room since entering it.
 
-### 3. Math, Random Numbers, and Built-in Functions (`SET:`)
+### Math, Random Numbers, and Built-in Functions (`SET:`)
 The `SET:` command evaluates expressions using Godot's built-in expression engine, allowing you to use standard operators (`+=`, `-=`, `*=`, `/=`) alongside a wide range of built-in functions:
 
 * **Random numbers:**
@@ -177,7 +177,7 @@ SET: "price = floor(base_price * 0.8)"
 SET: "dice_roll = randi_range(1, 6)"
 ```
 
-### 4. Displaying Items, Characters, and Variables in Text (`[...]`)
+### Displaying Items, Characters, and Variables in Text (`[...]`)
 Whenever you enclose a word in **square brackets `[...]`** inside story text (`"..."`), the engine performs one of two actions:
 * **If it matches an object in `[OBJECTS]`** (you can write its ID `[bluntaxe]`, base name `[blunt axe]`, or plural/variant forms like `[guards]` — the engine matches the first 3 characters of each word):
   * The engine removes the brackets and **automatically colors the name using the item color (`MENU_ITEMS_INK`), NPC color (`MENU_NPC_INK`), or character color**!
@@ -187,7 +187,7 @@ Whenever you enclose a word in **square brackets `[...]`** inside story text (`"
   * Whenever you enclose a direction or exit phrase in **curly braces `{...}`** inside story text (e.g., `"A narrow trail leads {north}"` or `"toward the {Zoo Director's Office}"`), the engine strips the braces and colors the phrase using **`MENU_EXITS_INK`** (matching the exit buttons shown when clicking a movement verb).
   * Global toggles **`HIGHLIGHT_ITEMS`** and **`HIGHLIGHT_EXITS`** (`"on"` / `"off"`) allow you to turn text coloring on or off at any time, and any active **`DISPLAY_MODE`** (`"monochrome"` or `"night"`) automatically adapts all story text, menus, and artwork.
 
-### 5. Dynamic Character and Inventory Changes via `SET:`
+### Dynamic Character and Inventory Changes via `SET:`
 Using dot notation, you can modify character states as well as inventory capacities and labels during gameplay:
 * **Unlocking and switching characters:**
   * `SET: "player_thief = enabled"` (or `disabled`, `unknown`) — when another character is unlocked, the active character button in the menu **gently pulses** until the player opens it.
@@ -206,7 +206,7 @@ Using dot notation, you can modify character states as well as inventory capacit
 
 One of **TAGE**'s biggest strengths is that it never forces you to write robotic commands like `USE WHETSTONE BLUNT AXE`. Trigger lines in `[COMMANDS]` (and `[ALL]`) are written in **natural language without quotes**.
 
-### 1. Single-Phase and Two-Phase Commands
+### Single-Phase and Two-Phase Commands
 * **Single-phase command** (verb + 1 item or direction):
   ```text
   Examine blunt axe
@@ -219,14 +219,14 @@ One of **TAGE**'s biggest strengths is that it never forces you to write robotic
   ```
   *How it works during play:* When the player clicks **Use** and then **whetstone**, the engine detects that a longer phrase starting with *"Use whetstone..."* exists in the room's script. It displays `> Use whetstone on ...` on the command bar and waits for the player to click the second item (**blunt axe**).
 
-### 2. 3-Character Word Stems and Preposition Filtering
+### 3-Character Word Stems and Preposition Filtering
 Even when an item's name in `[OBJECTS]` differs slightly from its form in a sentence (such as singular vs. plural forms or capitalization), the engine matches them automatically:
 1. Normalizes characters and converts words to lowercase.
 2. Compares the **first 3 characters of each word stem**, reliably linking singular and plural forms.
 3. Ignores common prepositions and articles (`on`, `to`, `with`, `in`, `into`, `at`, `from`, `for`, `the`, `a`, `an`).
 4. When a player clicks an item, the engine automatically adopts the phrased form directly from your script for the command bar.
 
-### 3. Exits and Movement (`GO`)
+### Exits and Movement (`GO`)
 When the player clicks a movement verb (such as **Go**), the middle item panel automatically switches to the **exits list (`TEXT_TAB_EXITS`)**. The engine scans the current room for all lines starting with `Go ` (e.g., `Go east`, `Go into the tower`) and generates clickable buttons `[east]`, `[into the tower]`.
 * **Conditional Exits & Dynamic Commands:** Any exit (`Go ...`) or command inside `[COMMANDS]` or `[ALL]` can be wrapped directly in an `IF:` / `ELIF:` / `ELSE:` block. While the condition is false, the exit will not appear in the **Exits:** panel at all and the command remains inactive:
   ```text
@@ -251,7 +251,7 @@ When the player clicks a movement verb (such as **Go**), the middle item panel a
   		"[color=#7dff00]'Hey, is anyone still at the keyboard?'[/color]"
   ```
 
-### 4. Collapsible Inventory Accordion and Multi-Character Menu
+### Collapsible Inventory Accordion and Multi-Character Menu
 * **Collapsible containers (`Inventory:`):** In the bottom-right panel, the player sees their assigned containers in the active character's color:
   * **Collapsed inventory:** `▸ Pocket (1/2)` (or simply `▸ Belt` for unlimited containers). When a new item enters a collapsed container, its header turns bold and **pulses** until clicked.
   * **Expanded inventory:** `▾ Pocket (1/2)` showing an indented list of stored items (newly added items pulse for 5 seconds) or the empty message.
@@ -264,23 +264,23 @@ When the player clicks a movement verb (such as **Go**), the middle item panel a
 ### Inline Text Formatting (BBCode and HTML Tags)
 Inside any story text (`"..."` or `""" ... """`), you can mix basic HTML tags (automatically converted to BBCode by the engine) with native Godot BBCode tags:
 
-#### 1. Font Styles (HTML and BBCode Syntax)
+#### Font Styles (HTML and BBCode Syntax)
 * **Bold:** `<b>bold text</b>` or `[b]bold text[/b]`
 * **Italic:** `<i>italic text</i>` or `[i]italic text[/i]`
 * **Underline:** `<u>underlined text</u>` or `[u]underlined text[/u]`
 * **Strikethrough:** `[s]strikethrough text[/s]`
 * **Combined styles:** `<b><i>bold italic</i></b>` or `[b][i]bold italic[/i][/b]`
 
-#### 2. Colors and Highlighting (BBCode Syntax)
+#### Colors and Highlighting (BBCode Syntax)
 * **Custom text color:** `[color=#ff5555]red text[/color]` *(write hex color codes **without quotes**)*.
 * **Background highlight:** `[bgcolor=#333333]highlighted text[/bgcolor]`
 * **Color + bold combined:** `<b>[color=#e5c07b]Golden Inscription[/color]</b>`
 
-#### 3. Line Breaks and Alignment
+#### Line Breaks and Alignment
 * **New line inside a single paragraph:** `<br>` (or `<p>`)
 * **Text alignment:** `[center]centered text[/center]`, `[right]right-aligned text[/right]`
 
-#### 4. Dynamic Objects and Variables (`[...]`)
+#### Dynamic Objects and Variables (`[...]`)
 * **Object reference from `[OBJECTS]`:** `[object_id]` or `[golden coin]` — the engine removes the brackets and automatically colors the name using the item, NPC, or character color.
 * **Memory variable output:** `[gold_counter]` — replaced with the variable's current value.
 
@@ -293,7 +293,7 @@ Carved into the stone slab is an <b>[color=#e5c07b]ancient inscription[/color]</
 """
 ```
 
-### 1. Typewriter Modes (`TEXT_WRITE_MODE` and `TEXT_WRITE_SPEED`)
+### Typewriter Modes (`TEXT_WRITE_MODE` and `TEXT_WRITE_SPEED`)
 Text in quotes `"..."` prints into the story console. Two settings control its pacing and style:
 * **`TEXT_WRITE_MODE`:**
   * `"characters"` — prints letter by letter.
@@ -311,7 +311,7 @@ Text in quotes `"..."` prints into the story console. Two settings control its p
 	TEXT_WRITE_SPEED: "0.03"
 ```
 
-### 2. Decorative Drop Cap (`INITIAL:`)
+### Decorative Drop Cap (`INITIAL:`)
 To start a chapter or room description with a large ornamental first letter spanning multiple lines (like an illuminated chronicle), place `INITIAL:` directly above the paragraph:
 * **Syntax:** `INITIAL: <line_count 2..6> [font_slot] ["#hex_color"] [b|i|bi]`
 * **Example:**
@@ -321,7 +321,7 @@ To start a chapter or room description with a large ornamental first letter span
   ```
 * `INITIAL:` is **single-use** (applies only to the immediately following paragraph) and automatically inherits bold (`<b>`) and italic (`<i>`) formatting if the paragraph starts with them. *(Note: `INITIAL:` is ignored inside scrolling `ROLL:` credits.)*
 
-### 3. Images and Screen Layouts (`LAYOUT`, `IMAGE`, `IMAGE_MODE`)
+### Images and Screen Layouts (`LAYOUT`, `IMAGE`, `IMAGE_MODE`)
 * **`LAYOUT: "<mode> [scrollbar]"`** Controls where room artwork is displayed and how the story console's vertical scrollbar behaves:
   * **Layout modes:**
     * `"txt"` — pure text adventure without artwork *(default)*.
@@ -337,17 +337,17 @@ To start a chapter or room description with a large ornamental first letter span
 * **`IMAGE: "path/to/image.png"`** — Loads artwork into the active layout (or cutscene background). Writing `IMAGE: ""` clears the image from the scene.
 * **`IMAGE_MODE:`** `"scale"` (stretch), `"fit"` (preserve aspect ratio), `"crop"` (fill with crop), `"center"` (1:1 centered).
 
-### 4. Smooth Fades (`FADE_OUT` and `FADE_IN`)
+### Smooth Fades (`FADE_OUT` and `FADE_IN`)
 The engine provides **two independent transition overlays** — one for the story text console (`okno_historie`) and one for the entire window including the menu (`full`):
 * **Syntax:** `FADE_OUT: <seconds> ["#hex_color"] [full] [async]` (and identically for `FADE_IN:`)
 * **Default color from `PAPER` and automatic cutscene carryover:** If no custom color is given (such as `"#000000"` or `"#ffffff"` for a white flash), the engine automatically uses the current **`PAPER`** background color. If a cutscene ends with a different `PAPER` color than the target room, the engine smoothly carries that color over to the transition overlay (and the first `FADE_IN` without an explicit color adopts it) for a flicker-free transition.
 * **`full` parameter:** Fades **the entire window including the menu** (without `full`, only the story console fades).
 * **`async` parameter:** Runs the fade in the background **concurrently with the typewriter** (the script does not wait for the fade to finish), allowing text to emerge as it types.
 
-### 5. Fonts and Font Slot Management (`FONT_SLOT_1..9`, `FONT:`, `MENU_FONT`)
+### Fonts and Font Slot Management (`FONT_SLOT_1..9`, `FONT:`, `MENU_FONT`)
 **TAGE** lets you register up to **9 fonts** (`FONT_SLOT_1` through `FONT_SLOT_9`) in `[SETTINGS]` and switch between them anywhere in your story or cutscenes using a single slot number.
 
-#### 1. Registering Fonts in `[SETTINGS]`
+#### Registering Fonts in `[SETTINGS]`
 Assign either a **relative path to a font file** (`.ttf` or `.otf` inside your game folder) or an **OS system font prefixed with `sys:`** (e.g., `sys:Georgia`, `sys:Consolas`, `sys:Monospace`, `sys:Arial`). You may optionally append a space and a **default pixel size**:
 
 ```text
@@ -366,7 +366,7 @@ Assign either a **relative path to a font file** (`.ttf` or `.otf` inside your g
 	MENU_FONT_SIZE: "18"
 ```
 
-#### 2. Switching Fonts Mid-Story (`FONT:`)
+#### Switching Fonts Mid-Story (`FONT:`)
 Inside `[DESCRIPTION]`, `[COMMANDS]`, and `[CUTSCENE]`, switch the active font with `FONT: "<slot_number>"` (remains active for all subsequent paragraphs until changed again):
 
 ```text
@@ -404,7 +404,7 @@ For longer narratives, letters, chronicles, or chapter intros, you do not need t
 
 Cutscenes are standalone `[CUTSCENE: name]` blocks that overlay the upper stage to play a cinematic sequence. They are launched with **`CUTSCENE_WINDOW: "name"`**.
 
-### 1. Cinematic Subtitles (`SUBS:`)
+### Cinematic Subtitles (`SUBS:`)
 Displays centered subtitle lines with optional crossfade (`fade_sec`) and a contrasting backing bar (`BG:`):
 ```text
 [CUTSCENE: intro]
@@ -422,7 +422,7 @@ Displays centered subtitle lines with optional crossfade (`fade_sec`) and a cont
 ```
 * Position `"low"` places subtitles near the bottom edge of the stage; `"mid"` places them dead center.
 
-### 2. Cinematic Cutscenes (`[CUTSCENE]`) vs. Standard Rooms (`[ROOM]`)
+### Cinematic Cutscenes (`[CUTSCENE]`) vs. Standard Rooms (`[ROOM]`)
 In **TAGE**, both block types have distinct roles:
 
 * **`[CUTSCENE: _name]` (cinematic overlay sequence):** Acts as an embedded film sequence triggered mid-game (`CUTSCENE_WINDOW: "_name"`). A cutscene temporarily pauses and overlays the active room with its own background (`PAPER:`) and artwork (`IMAGE:`), projecting cinematic subtitles (**`SUBS:`**) or opening/closing scrolling credits (**`ROLL:`**). Once finished, the overlay cleans itself up automatically and gameplay resumes right where it left off.
@@ -432,21 +432,21 @@ The **`ROLL: <speed_px_s> [width_px|width%]`** command smoothly scrolls text fro
 * The optional second parameter constrains the width of the centered text column (e.g., `ROLL: 45 60%` or `ROLL: 45 500`).
 * Inside a `ROLL:` block, in addition to formatted text (`<b>`, `<i>`, `[b]`, `[i]`), you can embed a **game logo** using **`IMAGE: "images/logo.png" 280`**.
 
-### 3. Music and Sound Effects (`PLAY_MUSIC`, `STOP_MUSIC`, `PLAY_SOUND`)
+### Music and Sound Effects (`PLAY_MUSIC`, `STOP_MUSIC`, `PLAY_SOUND`)
 **TAGE** supports background music playback and one-shot sound effects (`.ogg`, `.mp3`, `.wav`). All paths are specified **relative to the game folder** (never use `res://`).
 
-#### 1. `PLAY_MUSIC: "<path>" [optional parameters]`
+#### `PLAY_MUSIC: "<path>" [optional parameters]`
 Starts background music. Optional parameters follow the path separated by spaces:
 * **`<seconds>`** — smooth *fade-in* duration in seconds (e.g., `2.0` fades in over 2 seconds; starts immediately if omitted).
 * **`loop` / `noloop`** — specifies whether the track loops continuously (`loop` is default) or plays once (`noloop`).
 * **`vol=<number>`** (or `-10dB` / `80%`) — adjusts track volume (e.g., `vol=-6` attenuates music by 6 dB).
 
-#### 2. `STOP_MUSIC: [optional parameters]`
+#### `STOP_MUSIC: [optional parameters]`
 Stops currently playing background music:
 * **`<seconds>`** — smooth *fade-out* duration in seconds (e.g., `STOP_MUSIC: 1.5`). Stops immediately if omitted.
 * **`async`** — the script does not wait for the fade-out to finish and immediately executes subsequent commands (such as printing room text).
 
-#### 3. `PLAY_SOUND: "<path>" [optional parameters]`
+#### `PLAY_SOUND: "<path>" [optional parameters]`
 Plays a one-shot sound effect concurrently with background music without interrupting it:
 * **`vol=<number>`** — adjusts effect volume (e.g., `vol=-3`).
 * **`wait`** — pauses script execution until the sound effect finishes playing (by default, sound effects play asynchronously while text prints immediately).
@@ -474,7 +474,7 @@ Plays a one-shot sound effect concurrently with background music without interru
 
 ## CHAPTER 7: Complete `[SETTINGS]` and Command Reference Table
 
-### A. Parameters in `[SETTINGS]`
+### Parameters in `[SETTINGS]`
 
 | Key | Description and Allowed Values | Default Value |
 | :--- | :--- | :--- |
@@ -538,7 +538,7 @@ Plays a one-shot sound effect concurrently with background music without interru
 
 ---
 
-### B. Flow and Control Commands (`[DESCRIPTION]`, `[COMMANDS]`, `[ALL]`, `[CUTSCENE]`)
+### Flow and Control Commands (`[DESCRIPTION]`, `[COMMANDS]`, `[ALL]`, `[CUTSCENE]`)
 
 * **`GOTO: "room_id"`** — Moves the active character to the target room and immediately prints its description (works both inside `[COMMANDS]` responses and at the end of intro sequences inside `[DESCRIPTION]`, e.g., transitioning automatically from `start_room` into the first playable location).
 * **`SET: "expression"`** — Sets a variable (`SET: "key_found = true"`), moves an item (`SET: "old_key = pocket"` or `hidden`), modifies character/inventory properties (`backpack.size = 0`, `PLAYER_ACTIVE = player_rat`), or evaluates math (`+=`, `-=`, `*=`, `/=`, `randi_range(1, 6)`).
@@ -560,7 +560,7 @@ Plays a one-shot sound effect concurrently with background music without interru
 
 ## CHAPTER 8: Saving Progress (`.tagesav`), Packaging (`.tage`), and Keyboard Shortcuts
 
-### 1. Save Game System (LucasArts Save/Load & Quick Save)
+### Save Game System (LucasArts Save/Load & Quick Save)
 * All save files are stored inside the **`saves/`** subfolder with the **`.tagesav`** extension.
 * **Save Manager (`Save` / `Load` in the menu):**
   * Save slots are neatly **grouped by date** and arranged in columns (**24h time** | **Save / Room name** | **`[QUICKSAVE]`** badge).
@@ -568,12 +568,12 @@ Plays a one-shot sound effect concurrently with background music without interru
   * Double-clicking a row (or pressing `Enter`) immediately saves or loads that slot.
 * **Save integrity protection:** When loading, the engine automatically verifies that the save belongs to the same game (`WINDOW_TITLE`), matching version (`GAME_VERSION`), and matching encryption mode (`GAME_ENCRYPTED`).
 
-### 2. Releasing Your Final Game (`📦 PACKAGE GAME (.tage)`)
+### Releasing Your Final Game (`📦 PACKAGE GAME (.tage)`)
 * Inside the built-in **Ctrl + F12 Editor**, click the **`📦 PACKAGE GAME (.tage)`** button at the bottom.
 * The engine writes an encrypted package with the **`.tage`** extension and automatically sets `GAME_ENCRYPTED: "on"` inside it.
 * Players of the release build cannot open the Editor or Inspector, and their `.tagesav` save files are encrypted.
 
-### 3. Keyboard Shortcuts Overview
+### Keyboard Shortcuts Overview
 * **`F5`** — Quick save (`saves/quicksave.tagesav`) *(active once the typewriter finishes printing)*.
 * **`F6`** — Quick load (`saves/quicksave.tagesav`).
 * **`Space` / Left Mouse Button** — Immediately finish printing the current paragraph or advance past `WAIT: 0`.
@@ -582,7 +582,7 @@ Plays a one-shot sound effect concurrently with background music without interru
 * **`Ctrl + Space`** — Trigger **context-aware code completion** in the Editor (displays syntax, default values, and a color picker).
 * **`ESC`** — Close an open dialog or the Editor; if no dialog is open, prompts to quit the game.
 
-### 4. Built-in Script Editor Tools (`Ctrl + F12`)
+### Built-in Script Editor Tools (`Ctrl + F12`)
 * **`☰` Sections Outline:** A toggleable left-hand navigation panel listing all sections and rooms in file order. Click any entry to jump straight to it; moving the caret automatically highlights the active section.
 * **`↩` Word Wrap:** Toggles line wrapping to the editor window width. Wrapped lines display a dark turquoise margin bar with a `↩` symbol on the right edge so they remain clearly distinguishable from hard line breaks.
 * **`¶` Whitespace Characters:** Reveals hidden tabs and spaces to verify block indentation.
