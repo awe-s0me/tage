@@ -27,7 +27,8 @@ Struktura a vnořování příkazů v **TAGE** se řídí **relativním odsazen�
 * **Relativní hloubka odsazení (`0..X`):** Nezáleží na tom, zda hlavní prvek sekce (např. objekt v `[OBJECTS]` nebo příkaz v `[COMMANDS]`) napíšete s `0`, `1` nebo `2` tabulátory — rozhodující je **rozdíl oproti nadřazenému řádku**:
   * Každý řádek odsazený **o 1 tabulátor hlouběji** než jeho rodič patří do jeho bloku.
   * Jakmile se odsazení vrátí na stejnou nebo menší úroveň, nadřazený blok se uzavře.
-* **Vnořené kaskády:** Stejný princip relativních tabulátorů platí napříč celým jazykem — pro vlastnosti objektů v `[OBJECTS]`, pro vnořené podmínky `IF:` / `ELSE:` v `[COMMANDS]` i pro bloky `SUBS:` a `ROLL:` v cutscénách:
+* **Explicitní ukončování podmínek a rolování (`ENDIF` a `ENDROLL`):** Podmínky `IF:` / `ELIF:` / `ELSE:` se uzavírají klíčovým slovem **`ENDIF`** a rolovací titulky `ROLL:` klíčovým slovem **`ENDROLL`**. Díky tomu dokáže automatický formátovač (`Ctrl + Shift + F`) kdykoliv spolehlivě zarovnat odsazení celého souboru.
+* **Vnořené kaskády:** Stejný princip relativních tabulátorů platí napříč celým jazykem — pro vlastnosti objektů v `[OBJECTS]`, pro vnořené podmínky `IF:` / `ELSE:` / `ENDIF` v `[COMMANDS]` i pro bloky `SUBS:` a `ROLL:` / `ENDROLL` v cutscénách:
 
 ```text
 [COMMANDS]
@@ -42,8 +43,10 @@ Struktura a vnořování příkazů v **TAGE** se řídí **relativním odsazen�
 				"V truhle jsi našel zlatý klíč!"
 			ELSE:
 				"Truhla je už prázdná."
+			ENDIF
 		ELSE:
 			"Truhla je zamčená na těžký zámek."
+		ENDIF
 ```
 
 ---
@@ -190,18 +193,23 @@ Kdykoliv v běžném textu příběhu (v uvozovkách `"..."`) uzavřete slovo do
   * Globální přepínače **`HIGHLIGHT_ITEMS`** a **`HIGHLIGHT_EXITS`** (`"on"` / `"off"`) umožňují zvýrazňování v textu kdykoliv vypnout, a aktivní **`DISPLAY_MODE`** (`"monochrome"` nebo `"night"`) se automaticky propíše do barev textu, menu i obrázků.
 * **Předměty a NPC (`npc_*`):** mají výchozí polohu `room = "id_mistnosti"` (nebo název inventáře, případně `"hidden"`) a volitelnou individuální barvu `color = "#hex"` pro odkaz `[Název]` v textu příběhu. Pokud `color` neuvedete, engine automaticky použije globální barvu `MENU_NPC_INK` (pro ID začínající `npc_`) nebo `MENU_ITEMS_INK` (pro ostatní předměty).
 
-### Dynamické změny postav a inventářů přes `SET:`
-Pomocí tečkové notace můžete za běhu hry měnit stav postav i kapacitu a texty inventářů:
+### Dynamické změny objektů, postav, inventářů a akcí přes tečkovou notaci (`SET:` a `IF:`)
+Pomocí tečkové notace (`objekt.vlastnost`) můžete za běhu hry číst (v `IF:`) i měnit (v `SET:`) vlastnosti předmětů, NPC, postav, inventářů i akcí v menu:
+* **Předměty a NPC:**
+  * `SET: "stary_klic.room = v_kapse"` (nebo `hidden`, `id_mistnosti`) a `IF: "stary_klic.room == startovni_cela"` — přehledné oddělení polohy objektu od běžných stavových proměnných (zkrácený zápis `stary_klic = v_kapse` funguje i nadále).
+  * `SET: "stary_klic.name = \"Zlatý klíč\""` a `SET: "npc_hlidac.color = \"#00ff00\""` — dynamická změna názvu a barvy objektu za běhu hry.
 * **Odemčení a přepnutí postavy:**
-  * `SET: "player_zlodej = enabled"` (nebo `disabled`, `unknown`) — při odemčení jiné postavy začne tlačítko aktivní postavy v menu **jemně pulzovat**, dokud ho hráč neotevře.
+  * `SET: "player_zlodej = enabled"` (nebo `player_zlodej.state = enabled`, `disabled`, `unknown`) — při odemčení jiné postavy začne tlačítko aktivní postavy v menu **jemně pulzovat**, dokud ho hráč neotevře.
   * `SET: "PLAYER_ACTIVE = player_krysar"` — okamžité předání řízení jiné postavě přímo ze skriptu (např. v rozhovoru).
   * `SET: "player_vezen.inventory = \"v_kapse\", \"opasek\", \"batoh\""` — změna inventářů postavy za běhu hry.
 * **Kapacita a stav inventáře (protržení a spravení batohu):**
   * `SET: "batoh.size = 0"` — zmenší kapacitu na `0` (všechny přebytečné věci **automaticky vypadnou na zem** do aktuální místnosti; při odečítání `-=` se hodnota nikdy nedostane pod `0`).
   * `SET: "batoh.size = infinite"` — nastaví neomezenou kapacitu.
   * `SET: "batoh.name = \"Děravý batoh\""`, `SET: "batoh.empty = \"...\""`, `SET: "batoh.full = \"...\""` — dynamická změna názvu a hlášek kontejneru.
+* **Akční tlačítka v menu (`[ACTIONS]`):**
+  * `SET: "LOOK.ink = \"#ff5555\""`, `SET: "USE.style = \"inverse bold\""`, `SET: "GO.text = \"Běž\""` — dynamická změna barvy, stylu nebo textu slovesa za běhu hry.
 
-> **Důležité pravidlo pro názvy proměnných:** Tečka (`.`) je v TAGE vyhrazená **pouze** pro výše uvedené vestavěné vlastnosti inventářů a postav (`size`, `name`, `empty`, `full`, `inventory`). Pro vlastní herní proměnné a statistiky (např. zdraví, síla, reputace) používej vždy **podtržítko** (např. `player_hero_hp = 100`), aby bezchybně fungovaly matematické výpočty (`+=`, `clamp(...)`) i podmínky `IF:`.
+> **Důležité pravidlo pro názvy proměnných:** Tečka (`.`) je v TAGE vyhrazená **pouze** pro vlastnosti objektů a akcí (`room`, `name`, `color`, `state`, `inventory`, `size`, `empty`, `full`, `ink`, `style`, `text`). Pro vlastní herní proměnné a statistiky (např. zdraví, síla, reputace) používejte vždy **podtržítko** (např. `player_hero_hp = 100`), aby bezchybně fungovaly matematické výpočty (`+=`, `clamp(...)`) i podmínky `IF:`.
 
 ---
 
@@ -548,8 +556,8 @@ Přehraje jednorázový zvukový efekt souběžně s hudbou na pozadí, aniž by
 ### Dějové a řídicí příkazy (`[DESCRIPTION]`, `[COMMANDS]`, `[ALL]`, `[CUTSCENE]`)
 
 * **`GOTO: "id_mistnosti"`** — Přemístí aktivní postavu do cílové místnosti a okamžitě vypíše její popis (funguje jak v reakcích pod `[COMMANDS]`, tak na konci úvodních sekvencí uvnitř `[DESCRIPTION]`, např. pro automatický přechod ze `start_room` do první herní lokace).
-* **`SET: "vyraz"`** — Nastaví proměnnou (`SET: "klic_nalezen = true"`), přesune předmět (`SET: "stary_klic = v_kapse"` nebo `hidden`), upraví vlastnosti postav a inventářů (`batoh.size = 0`, `PLAYER_ACTIVE = player_krysar`) nebo provede výpočet (`+=`, `-=`, `*=`, `/=`, `randi_range(1, 6)`).
-* **`IF: "podminka"` / `ELIF: "podminka"` / `ELSE:`** — Odsazené větvení děje (`==`, `!=`, `<`, `>`, `<=`, `>=`, `AND`, `OR`, `NOT`, kulaté závorky).
+* **`SET: "vyraz"`** — Nastaví proměnnou (`SET: "klic_nalezen = true"`), přesune předmět (`SET: "stary_klic = v_kapse"` nebo `SET: "stary_klic.room = hidden"`), upraví vlastnosti objektů, postav, inventářů a akcí (`batoh.size = 0`, `LOOK.ink = "#ff0000"`, `PLAYER_ACTIVE = player_krysar`) nebo provede výpočet (`+=`, `-=`, `*=`, `/=`, `randi_range(1, 6)`).
+* **`IF: "podminka"` / `ELIF: "podminka"` / `ELSE:` / `ENDIF`** — Odsazené větvení děje ukončené klíčovým slovem `ENDIF` (`==`, `!=`, `<`, `>`, `<=`, `>=`, `AND`, `OR`, `NOT`, kulaté závorky).
   * **Vestavěné stavové proměnné v podmínkách:** Kromě vlastních proměnných můžete v podmínkách přímo testovat také `CURRENT_ROOM` (ID aktuální místnosti), `CURRENT_PLAYER` (ID aktivní postavy), `step_counter`, `gold_counter` a `pos_x`, `pos_y`, `pos_z`, `play_time`, `idle_time_elapsed` a `room_time_elapsed`.
 * **`WAIT: <sekundy> [skip]`** — Pozastaví běh skriptu. Hodnota **`WAIT: 0`** čeká na kliknutí myší nebo mezerník (`Space`); přídavek `skip` umožní přeskočení časované pauzy.
 * **`CLS`** — Vymaže dosavadní text z konzole příběhu (v bloku `SUBS:` skryje aktuální titulek).
@@ -560,7 +568,7 @@ Přehraje jednorázový zvukový efekt souběžně s hudbou na pozadí, aniž by
 * **`FADE_IN: <sek> ["#hex"] [full] [async]`** — Plynule rozsvítí scénu.
 * **`CUTSCENE_WINDOW: "id_sceny" | "hide"`** — Spustí nebo zavře celoobrazovkovou cutscénu.
 * **`SUBS: "low|mid" [fade_sek]`** — Odsazený blok filmových titulků uvnitř cutscény.
-* **`ROLL: <rychlost_px_s> [šířka_px|šířka%]`** — Odsazený blok rolujících titulků uvnitř cutscény.
+* **`ROLL: <rychlost_px_s> [šířka_px|šířka%]` / `ENDROLL`** — Odsazený blok rolujících titulků uvnitř cutscény ukončený klíčovým slovem `ENDROLL`.
 * **`PLAY_MUSIC: "cesta"` / `STOP_MUSIC` / `PLAY_SOUND: "cesta"`** — Ovládání hudby (s prolínáním) a zvukových efektů.
 
 ---
@@ -591,9 +599,11 @@ Přehraje jednorázový zvukový efekt souběžně s hudbou na pozadí, aniž by
 
 ### Nástroje vestavěného Script Editoru (`Ctrl + F12`)
 * **`☰` Osnova sekcí (Sections Outline):** Levý navigační panel zobrazuje všechny hlavní sekce a místnosti skriptu v pořadí v souboru. Kliknutím skočíte na danou sekci; při psaní se automaticky zvýrazňuje sekce, ve které se nachází kurzor.
+* **`{x}` Panel Objektů a Proměnných (`OBJECTS & VARS`):** Přepínatelný druhý levý sloupec, který živě vypisuje všechny objekty, NPC, inventáře, uživatelské proměnné, akce i vestavěné systémové hodnoty (`CURRENT_ROOM`, `hidden` atd.). **Levý klik** skočí na definici v kódu, **pravý klik** vloží název přímo na pozici kurzoru.
+* **Vizuální zvýraznění vnořených bloků a barev:** Jednotlivé úrovně tabulátorového odsazení jsou podbarveny jemnými průsvitnými vrstvami („množiny v množině“) pro okamžitý přehled o struktuře kódu. Hex kódy barev (`#RRGGBB`) se zobrazují čitelnou barvou textu a jejich skutečný barevný náhled se ukáže po najetí myší.
 * **`↩` Zalamování řádků (Word Wrap):** Přepíná zalamování dlouhých řádků podle šířky okna editoru. Zalomené řádky jsou na pravém okraji označeny tmavě tyrkysovým pruhem se symbolem `↩`, abyste je snadno odlišili od skutečných konců řádků.
-* **`¶` Netisknutelné znaky:** Zobrazí skryté tabulátory a mezery pro snadnou kontrolu odsazení.
-* **`Ctrl + Shift + F` (`Format`):** Automaticky zarovná odsazení tabulátorů a dynamicky zalomí dlouhé odstavce uvnitř trojitých uvozovek `""" ... """` podle šířky editoru (max. 85 znaků). Celá operace je uložena jako jediný krok historie (`1× Ctrl + Z`).
+* **`¶` Netisknutelné znaky:** Ve výchozím stavu zapnuté zobrazení skrytých tabulátorů a mezer pro snadnou kontrolu odsazení.
+* **`Ctrl + Shift + F` (`Format`):** Automaticky zarovná odsazení tabulátorů (s využitím `ENDIF` a `ENDROLL`) a dynamicky zalomí dlouhé odstavce uvnitř trojitých uvozovek `""" ... """` podle šířky editoru (max. 85 znaků). Celá operace je uložena jako jediný krok historie (`1× Ctrl + Z`).
 * **`↶` / `↷` Historie Zpět a Znovu:** Krok zpět nebo vpřed v úpravách (`Ctrl + Z` / `Ctrl + Y`), případně podržením tlačítka nebo pravým kliknutím otevřete seznam historie a skočíte rovnou na vybraný stav.
 * **`Line: yyy, Col: xxx`:** Stavový ukazatel vpravo dole zobrazuje aktuální řádek, sloupec a počet označených znaků.
 
