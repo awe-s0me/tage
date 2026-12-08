@@ -938,7 +938,7 @@ The engine tracks two independent timers in seconds:
 
 Alongside classic interconnected rooms, **TAGE** includes two built-in systems for mazes, open terrains, and character status effects.
 
-### 1. 3D Grid Maps (`DEFAULT_GRID`)
+### 3D Grid Maps (`DEFAULT_GRID`)
 When building a forest, desert, underground maze, or multi-story building, you do not need to write dozens of separate room blocks. Simply enable **`DEFAULT_GRID`** in `[SETTINGS]` and create a single template room `[ROOM: default_grid]`.
 
 * **Activation in `[SETTINGS]`:**
@@ -964,7 +964,7 @@ When building a forest, desert, underground maze, or multi-story building, you d
 
 ---
 
-### 2. Built-in Drunk / Dizzy Mode (`drunk_mode`)
+### Built-in Drunk / Dizzy Mode (`drunk_mode`)
 The engine includes native disorientation simulation (for alcohol, stunning spells, or poison effects).
 
 * **System variables:**
