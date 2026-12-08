@@ -27,7 +27,8 @@ Command structure and nesting in **TAGE** are governed by **relative indentation
 * **Relative indentation depth (`0..X`):** It does not matter whether a top-level section element (e.g., an object in `[OBJECTS]` or a command in `[COMMANDS]`) is written with `0`, `1`, or `2` tabs — what matters is the **difference relative to its parent line**:
   * Every line indented **1 tab deeper** than its parent belongs to that parent's block.
   * As soon as indentation returns to the same or a shallower level, the parent block closes.
-* **Nested cascades:** The exact same relative-tab principle applies across the entire language — for object properties in `[OBJECTS]`, for nested `IF:` / `ELSE:` conditions in `[COMMANDS]`, and for `SUBS:` and `ROLL:` blocks in cutscenes:
+* **Explicit block terminators (`ENDIF` and `ENDROLL`):** Conditional branches `IF:` / `ELIF:` / `ELSE:` are closed with **`ENDIF`**, and scrolling credit blocks `ROLL:` are closed with **`ENDROLL`**. This allows the auto-formatter (`Ctrl + Shift + F`) to reliably align indentation across the entire script at any time.
+* **Nested cascades:** The exact same relative-tab principle applies across the entire language — for object properties in `[OBJECTS]`, for nested `IF:` / `ELSE:` / `ENDIF` conditions in `[COMMANDS]`, and for `SUBS:` and `ROLL:` / `ENDROLL` blocks in cutscenes:
 
 ```text
 [COMMANDS]
@@ -42,9 +43,12 @@ Command structure and nesting in **TAGE** are governed by **relative indentation
 				"You found a golden key inside the chest!"
 			ELSE:
 				"The chest is already empty."
+			ENDIF
 		ELSE:
 			"The chest is locked with a heavy padlock."
+		ENDIF
 ```
+
 ---
 
 ## CHAPTER 2: Structure of a Game Script (`.tagesrc`)
@@ -187,18 +191,23 @@ Whenever you enclose a word in **square brackets `[...]`** inside story text (`"
   * Whenever you enclose a direction or exit phrase in **curly braces `{...}`** inside story text (e.g., `"A narrow trail leads {north}"` or `"toward the {Zoo Director's Office}"`), the engine strips the braces and colors the phrase using **`MENU_EXITS_INK`** (matching the exit buttons shown when clicking a movement verb).
   * Global toggles **`HIGHLIGHT_ITEMS`** and **`HIGHLIGHT_EXITS`** (`"on"` / `"off"`) allow you to turn text coloring on or off at any time, and any active **`DISPLAY_MODE`** (`"monochrome"` or `"night"`) automatically adapts all story text, menus, and artwork.
 
-### Dynamic Character and Inventory Changes via `SET:`
-Using dot notation, you can modify character states as well as inventory capacities and labels during gameplay:
+### Dynamic Changes to Objects, Characters, Inventories, and Actions via Dot Notation (`SET:` and `IF:`)
+Using dot notation (`object.property`), you can both read (in `IF:`) and modify (in `SET:`) properties of items, NPCs, characters, containers, and menu verbs at runtime:
+* **Items and NPCs:**
+  * `SET: "old_key.room = pocket"` (or `hidden`, `room_id`) and `IF: "old_key.room == starting_cell"` — cleanly separates an object's location from regular state variables (the shorthand `old_key = pocket` remains supported).
+  * `SET: "old_key.name = \"Golden key\""` and `SET: "npc_guard.color = \"#00ff00\""` — dynamically updates an object's display name or color during gameplay.
 * **Unlocking and switching characters:**
-  * `SET: "player_thief = enabled"` (or `disabled`, `unknown`) — when another character is unlocked, the active character button in the menu **gently pulses** until the player opens it.
+  * `SET: "player_thief = enabled"` (or `player_thief.state = enabled`, `disabled`, `unknown`) — when another character is unlocked, the active character button in the menu **gently pulses** until the player opens it.
   * `SET: "PLAYER_ACTIVE = player_rat"` — immediately hands control over to another character from the script (e.g., mid-dialogue).
   * `SET: "player_prisoner.inventory = \"pocket\", \"belt\", \"backpack\""` — changes a character's containers at runtime.
 * **Inventory capacity and state (tearing and mending a backpack):**
   * `SET: "backpack.size = 0"` — reduces capacity to `0` (all excess items **automatically drop to the floor** in the current room; subtracting with `-=` never goes below `0`).
   * `SET: "backpack.size = infinite"` — sets unlimited capacity.
   * `SET: "backpack.name = \"Torn backpack\""`, `SET: "backpack.empty = \"...\""`, `SET: "backpack.full = \"...\""` — dynamically updates the container's title and messages.
+* **Action buttons in the menu (`[ACTIONS]`):**
+  * `SET: "LOOK.ink = \"#ff5555\""`, `SET: "USE.style = \"inverse bold\""`, `SET: "GO.text = \"Walk\""` — dynamically modifies a verb's color, style, or label at runtime.
 
-> **Important naming rule:** Dot notation (`.`) in TAGE is reserved **exclusively** for the built-in container and character properties listed above (`size`, `name`, `empty`, `full`, `inventory`). For your own custom variables and character stats (such as health, strength, or reputation), always use an **underscore** (e.g., `player_hero_hp = 100`) so that math expressions (`+=`, `clamp(...)`) and `IF:` conditions evaluate properly.
+> **Important naming rule:** Dot notation (`.`) in TAGE is reserved **exclusively** for object and action properties (`room`, `name`, `color`, `state`, `inventory`, `size`, `empty`, `full`, `ink`, `style`, `text`). For your own custom variables and character stats (such as health, strength, or reputation), always use an **underscore** (e.g., `player_hero_hp = 100`) so that math expressions (`+=`, `clamp(...)`) and `IF:` conditions evaluate properly.
 
 ---
 
@@ -541,8 +550,8 @@ Plays a one-shot sound effect concurrently with background music without interru
 ### Flow and Control Commands (`[DESCRIPTION]`, `[COMMANDS]`, `[ALL]`, `[CUTSCENE]`)
 
 * **`GOTO: "room_id"`** — Moves the active character to the target room and immediately prints its description (works both inside `[COMMANDS]` responses and at the end of intro sequences inside `[DESCRIPTION]`, e.g., transitioning automatically from `start_room` into the first playable location).
-* **`SET: "expression"`** — Sets a variable (`SET: "key_found = true"`), moves an item (`SET: "old_key = pocket"` or `hidden`), modifies character/inventory properties (`backpack.size = 0`, `PLAYER_ACTIVE = player_rat`), or evaluates math (`+=`, `-=`, `*=`, `/=`, `randi_range(1, 6)`).
-* **`IF: "condition"` / `ELIF: "condition"` / `ELSE:`** — Indented conditional branching (`==`, `!=`, `<`, `>`, `<=`, `>=`, `AND`, `OR`, `NOT`, parentheses).
+* **`SET: "expression"`** — Sets a variable (`SET: "key_found = true"`), moves an item (`SET: "old_key = pocket"` or `SET: "old_key.room = hidden"`), modifies object, character, container, or action properties (`backpack.size = 0`, `LOOK.ink = "#ff0000"`, `PLAYER_ACTIVE = player_rat`), or evaluates math (`+=`, `-=`, `*=`, `/=`, `randi_range(1, 6)`).
+* **`IF: "condition"` / `ELIF: "condition"` / `ELSE:` / `ENDIF`** — Indented conditional branching closed with `ENDIF` (`==`, `!=`, `<`, `>`, `<=`, `>=`, `AND`, `OR`, `NOT`, parentheses).
   * **Built-in State Variables in Conditions:** In addition to custom variables, conditions can directly evaluate `CURRENT_ROOM` (current room ID), `CURRENT_PLAYER` (active character ID), `step_counter`, `gold_counter`, and `pos_x`, `pos_y`, `pos_z`, `play_time`, `idle_time_elapsed`, and `room_time_elapsed`.
 * **`WAIT: <seconds> [skip]`** — Pauses script execution. **`WAIT: 0`** waits for a mouse click or `Space`; adding `skip` allows the player to skip a timed pause.
 * **`CLS`** — Clears existing text from the story console (inside a `SUBS:` block, hides the current subtitle).
@@ -553,7 +562,7 @@ Plays a one-shot sound effect concurrently with background music without interru
 * **`FADE_IN: <sec> ["#hex"] [full] [async]`** — Smoothly fades the scene back in.
 * **`CUTSCENE_WINDOW: "scene_id" | "hide"`** — Launches or closes a full-stage cutscene.
 * **`SUBS: "low|mid" [fade_sec]`** — Indented cinematic subtitle block inside a cutscene.
-* **`ROLL: <speed_px_s> [width_px|width%]`** — Indented scrolling credits block inside a cutscene.
+* **`ROLL: <speed_px_s> [width_px|width%]` / `ENDROLL`** — Indented scrolling credits block inside a cutscene closed with `ENDROLL`.
 * **`PLAY_MUSIC: "path"` / `STOP_MUSIC` / `PLAY_SOUND: "path"`** — Controls background music (with crossfades) and sound effects.
 
 ---
@@ -584,9 +593,11 @@ Plays a one-shot sound effect concurrently with background music without interru
 
 ### Built-in Script Editor Tools (`Ctrl + F12`)
 * **`☰` Sections Outline:** A toggleable left-hand navigation panel listing all sections and rooms in file order. Click any entry to jump straight to it; moving the caret automatically highlights the active section.
+* **`{x}` Objects & Variables Panel (`OBJECTS & VARS`):** A toggleable second left-hand column that live-lists all objects, NPCs, inventories, user variables, actions, and built-in system symbols (`CURRENT_ROOM`, `hidden`, etc.). **Left-click** to jump to its definition in the script; **right-click** to insert its name at the caret.
+* **Visual Block Nesting & Color Previews:** Each level of tab indentation is shaded with subtle translucent layers ("sets within sets") for instant structural clarity. Hex color codes (`#RRGGBB`) render in readable string color and display a live color swatch preview on mouse hover.
 * **`↩` Word Wrap:** Toggles line wrapping to the editor window width. Wrapped lines display a dark turquoise margin bar with a `↩` symbol on the right edge so they remain clearly distinguishable from hard line breaks.
-* **`¶` Whitespace Characters:** Reveals hidden tabs and spaces to verify block indentation.
-* **`Ctrl + Shift + F` (`Format`):** Auto-aligns tab indentation and dynamically wraps long paragraphs inside triple-quoted `""" ... """` blocks to fit the editor width (capped at 85 characters). The entire formatting pass is recorded as a single undo step (`1× Ctrl + Z`).
+* **`¶` Whitespace Characters:** Enabled by default to reveal hidden tabs and spaces for easy indentation verification.
+* **`Ctrl + Shift + F` (`Format`):** Auto-aligns tab indentation (using `ENDIF` and `ENDROLL`) and dynamically wraps long paragraphs inside triple-quoted `""" ... """` blocks to fit the editor width (capped at 85 characters). The entire formatting pass is recorded as a single undo step (`1× Ctrl + Z`).
 * **`↶` / `↷` Undo & Redo History:** Step backward or forward through edits (`Ctrl + Z` / `Ctrl + Y`), or hold / right-click either button to open the edit history and jump directly to a previous state.
 * **`Line: yyy, Col: xxx`:** Bottom-right status indicator showing the current caret line, column, and selected character count.
 
