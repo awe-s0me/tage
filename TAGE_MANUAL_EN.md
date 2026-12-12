@@ -232,7 +232,7 @@ One of **TAGE**'s biggest strengths is that it never forces you to write robotic
 Even when an item's name in `[OBJECTS]` differs slightly from its form in a sentence (such as singular vs. plural forms or capitalization), the engine matches them automatically:
 1. Normalizes characters and converts words to lowercase.
 2. Compares the **first 3 characters of each word stem**, reliably linking singular and plural forms.
-3. Ignores common prepositions and articles (`on`, `to`, `with`, `in`, `into`, `at`, `from`, `for`, `the`, `a`, `an`).
+3. Ignores common prepositions, conjunctions, and articles (`on`, `to`, `with`, `in`, `into`, `at`, `from`, `for`, `and`, `the`, `a`, `an`), so both prepositional phrases (`Use whetstone on blunt axe`) and direct two-object phrases (`Give peanuts to Simpi` / `Give peanuts Simpi`) work seamlessly.
 4. When a player clicks an item, the engine automatically adopts the phrased form directly from your script for the command bar.
 
 ### Exits and Movement (`GO`)
@@ -264,6 +264,7 @@ When the player clicks a movement verb (such as **Go**), the middle item panel a
 * **Collapsible containers (`Inventory:`):** In the bottom-right panel, the player sees their assigned containers in the active character's color:
   * **Collapsed inventory:** `▸ Pocket (1/2)` (or simply `▸ Belt` for unlimited containers). When a new item enters a collapsed container, its header turns bold and **pulses** until clicked.
   * **Expanded inventory:** `▾ Pocket (1/2)` showing an indented list of stored items (newly added items pulse for 5 seconds) or the empty message.
+  * **Newly revealed items in the room (`Nearby:`):** Whenever an action (`[COMMANDS]` / `[ALL]`) or timer (`ON_TIMER` / `ON_IDLE`) spawns or drops a new item or character into the current room, its entry in the left column turns bold and **pulses for 5 seconds** so the player never misses it (entering a room via `GOTO` does not trigger pulsing).
   * If a character has no `inventory` assigned, the entire `Inventory:` section is hidden for that character.
 * **Character switcher (`PLAYER: ""`):** When `PLAYER: ""` is defined in `[ACTIONS]`, the active character's name and color appear in the verb grid. Clicking it lists all other known characters (`enabled` as well as grayed-out `disabled`; `unknown` characters remain hidden). When a new character is unlocked mid-game, the active character button pulses until opened.
 ---
@@ -350,6 +351,7 @@ To start a chapter or room description with a large ornamental first letter span
 The engine provides **two independent transition overlays** — one for the story text console (`okno_historie`) and one for the entire window including the menu (`full`):
 * **Syntax:** `FADE_OUT: <seconds> ["#hex_color"] [full] [async]` (and identically for `FADE_IN:`)
 * **Default color from `PAPER` and automatic cutscene carryover:** If no custom color is given (such as `"#000000"` or `"#ffffff"` for a white flash), the engine automatically uses the current **`PAPER`** background color. If a cutscene ends with a different `PAPER` color than the target room, the engine smoothly carries that color over to the transition overlay (and the first `FADE_IN` without an explicit color adopts it) for a flicker-free transition.
+* **Stateful overlay across `CLS` and `GOTO`:** Once closed with `FADE_OUT`, the curtain remains opaque across `CLS` and `GOTO` transitions until explicitly lifted with `FADE_IN` (it resets automatically only when loading a saved game or restarting). If the curtain is already lifted, calling `FADE_IN` again safely does nothing without flickering.
 * **`full` parameter:** Fades **the entire window including the menu** (without `full`, only the story console fades).
 * **`async` parameter:** Runs the fade in the background **concurrently with the typewriter** (the script does not wait for the fade to finish), allowing text to emerge as it types.
 
@@ -575,6 +577,7 @@ Plays a one-shot sound effect concurrently with background music without interru
   * Save slots are neatly **grouped by date** and arranged in columns (**24h time** | **Save / Room name** | **`[QUICKSAVE]`** badge).
   * Each entry includes a checkbox (**checkmark**) allowing you to select multiple old saves at once and safely remove them with **Delete** (with a confirmation dialog).
   * Double-clicking a row (or pressing `Enter`) immediately saves or loads that slot.
+* **Clean scene loading:** When loading a saved game (from the menu or via `F6`), the engine clears old console text (`CLS`) and displays a clean description of the loaded room without a distracting system confirmation banner.
 * **Save integrity protection:** When loading, the engine automatically verifies that the save belongs to the same game (`WINDOW_TITLE`), matching version (`GAME_VERSION`), and matching encryption mode (`GAME_ENCRYPTED`).
 
 ### Releasing Your Final Game (`📦 PACKAGE GAME (.tage)`)
@@ -600,6 +603,10 @@ Plays a one-shot sound effect concurrently with background music without interru
 * **`Ctrl + Shift + F` (`Format`):** Auto-aligns tab indentation (using `ENDIF` and `ENDROLL`) and dynamically wraps long paragraphs inside triple-quoted `""" ... """` blocks to fit the editor width (capped at 85 characters). The entire formatting pass is recorded as a single undo step (`1× Ctrl + Z`).
 * **`↶` / `↷` Undo & Redo History:** Step backward or forward through edits (`Ctrl + Z` / `Ctrl + Y`), or hold / right-click either button to open the edit history and jump directly to a previous state.
 * **`Line: yyy, Col: xxx`:** Bottom-right status indicator showing the current caret line, column, and selected character count.
+* **Unsaved changes guard on TAGE exit:** If you have unsaved edits in the Script Editor and attempt to close either the Editor window or the entire TAGE application (via titlebar close button, System Menu, or `Alt + F4`), the engine prompts you with a confirmation dialog first.
+* **`🗺 yEd` Game Graph Export (`.graphml`):** With a single click, exports two `.graphml` files into the game folder for **yEd / yEd Live** (recommended layout: *Layout -> Hierarchical*):
+  * **`*_logic_map.graphml` (Complete Logic Map):** Visualizes all rooms, trigger commands, `IF` / `ELIF` / `ELSE` branches, `SET` mutations, and dashed red data-dependency edges linking `SET` to `IF`.
+  * **`*_world_map.graphml` (World Geography Map):** Visualizes only rooms and direct navigation edges (`GOTO` / `MOVE`) labeled with exit commands and unlock conditions.
 
 ---
 
