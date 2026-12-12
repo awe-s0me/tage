@@ -144,8 +144,8 @@ Whenever you use a new variable in your script — whether inside an `IF:` condi
 When starting a new game, the engine automatically initializes two handy counters that you can read, modify via `SET:`, and print in text at any time:
 * **`step_counter`** — player step or turn counter (default `0`).
 * **`gold_counter`** — currency, gold coins, or score counter (default `0`).
-* **`CURRENT_ROOM`**: Automatically holds the ID of the room the player is currently in (e.g., `"canteen"`). Intended for read-only checks inside `IF:` / `ELIF:` conditions.
-* **`CURRENT_PLAYER`**: Automatically holds the ID of the currently controlled playable character (e.g., `"player_tux"`). Intended for read-only checks inside `IF:` / `ELIF:` conditions.
+* **`CURRENT_ROOM`**: Automatically holds the ID of the room the player is currently in (e.g., `"castle_courtyard"`). Intended for read-only checks inside `IF:` / `ELIF:` conditions.
+* **`CURRENT_PLAYER`**: Automatically holds the ID of the currently controlled playable character (e.g., `"player_hero"`). Intended for read-only checks inside `IF:` / `ELIF:` conditions.
 * **`play_time`** — total elapsed gameplay time in whole seconds (automatically pauses in menus/dialogs and is preserved in `.tagesav` save files).
 * **`idle_time_elapsed`** — current player inactivity duration in whole seconds (resets on any mouse click or key press).
 * **`room_time_elapsed`** — whole seconds spent in the current room since entering it.
@@ -188,7 +188,7 @@ Whenever you enclose a word in **square brackets `[...]`** inside story text (`"
 * **If it matches a variable in RAM** (e.g., `[gold_counter]` or `[dice_roll]`):
   * The engine replaces the brackets with the **current value** of that variable (e.g., `"You carry [gold_counter] gold coins."` renders as *"You carry 10 gold coins."*).
 * **Highlighting Exits and Directions in Text (`{...}`):**
-  * Whenever you enclose a direction or exit phrase in **curly braces `{...}`** inside story text (e.g., `"A narrow trail leads {north}"` or `"toward the {Zoo Director's Office}"`), the engine strips the braces and colors the phrase using **`MENU_EXITS_INK`** (matching the exit buttons shown when clicking a movement verb).
+  * Whenever you enclose a direction or exit phrase in **curly braces `{...}`** inside story text (e.g., `"A narrow trail leads {north}"` or `"toward the {North Tower}"`), the engine strips the braces and colors the phrase using **`MENU_EXITS_INK`** (matching the exit buttons shown when clicking a movement verb).
   * Global toggles **`HIGHLIGHT_ITEMS`** and **`HIGHLIGHT_EXITS`** (`"on"` / `"off"`) allow you to turn text coloring on or off at any time, and any active **`DISPLAY_MODE`** (`"monochrome"` or `"night"`) automatically adapts all story text, menus, and artwork.
 
 ### Dynamic Changes to Objects, Characters, Inventories, and Actions via Dot Notation (`SET:` and `IF:`)
@@ -240,9 +240,10 @@ When the player clicks a movement verb (such as **Go**), the middle item panel a
 * **Conditional Exits & Dynamic Commands:** Any exit (`Go ...`) or command inside `[COMMANDS]` or `[ALL]` can be wrapped directly in an `IF:` / `ELIF:` / `ELSE:` block. While the condition is false, the exit will not appear in the **Exits:** panel at all and the command remains inactive:
   ```text
   [COMMANDS]
-  	IF: "office_unlocked == 1"
-  		Go to office
-  			GOTO: "parrot_room"
+  	IF: "gate_unlocked == 1"
+  		Go to courtyard
+  			GOTO: "castle_courtyard"
+  	ENDIF
   ```
 * **Timed Events (`ON_IDLE` and `ON_TIMER`):** Special blocks inside `[COMMANDS]` (room-specific) or `[ALL]` (global) triggered automatically after a configured number of seconds:
   * **`ON_IDLE`:** Fires after `IDLE_TIME` seconds of player inactivity (resets on click or key press). Great for idle character remarks or subtle hints.
