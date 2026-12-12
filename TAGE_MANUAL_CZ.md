@@ -234,7 +234,7 @@ Jednou z největších předností enginu **TAGE** je, že vás jako autora nenu
 V sekci `[OBJECTS]` máte předmět zapsaný v 1. pádě jako `"tupá sekyra"`, ale ve větě v `[COMMANDS]` píšete ve 4. pádě `Prozkoumej tupou sekyru`. Engine si s tím poradí zcela automaticky:
 1. Odstraní diakritiku a převede slova na malá písmena (`tupá` → `tupa`, `tupou` → `tupou`).
 2. Porovná **první 3 znaky slovního kořene** (`tup` == `tup`, `sek` == `sek`) — takže spolehlivě spojí všechny pády českého jazyka.
-3. Ignoruje předložky a spojky (`na`, `do`, `s`, `se`, `k`, `ke`, `o`, `v`, `ve`, `z`, `ze`, `u`, `pro`, `pod`, `nad`, `před`, `za`), takže je jedno, zda napíšete `Použij brousek na tupou sekyru` nebo `Použij s brousek tupou sekyru`.
+3. Ignoruje předložky a spojky (`na`, `do`, `s`, `se`, `k`, `ke`, `o`, `v`, `ve`, `z`, `ze`, `u`, `pro`, `pod`, `nad`, `před`, `za`, `a`, `i`), takže fungují jak vazby s předložkou (`Použij brousek na tupou sekyru`), tak bez předložky (`Dej buráky Šimpimu`, `Dej kafe Medvědovi Béďovi`).
 4. Při kliknutí hráče na `[tupá sekyra]` dokonce automaticky přebere vyskloňovaný tvar přímo z vašeho scénáře a na lištu vypíše hezky česky `> Prozkoumej tupou sekyru`.
 
 ### Východy a chůze (`GO` / `Jdi`)
@@ -267,6 +267,7 @@ Pokud hráč klikne na sloveso chůze (např. **Jdi**), prostřední panel před
 * **Rozbalovací kontejnery (`Inventář:`):** V pravé části spodního panelu vidí hráč své přidělené inventáře v barvě aktivní postavy:
   * **Sbalený inventář:** `▸ V kapse (1/2)` (u neomezeného inventáře jen `▸ Opasek`). Pokud do sbaleného kontejneru přibude nový předmět, záhlaví ztuční a **pulzuje jasem**, dokud na něj hráč neklikne.
   * **Rozbalený inventář:** `▾ V kapse (1/2)` s odsazeným seznamem uložených předmětů (nový předmět pulzuje 5 sekund) nebo hláškou prázdného kontejneru.
+  * **Nově objevené předměty v místnosti (`Poblíž:`):** Pokud při akci hráče (`[COMMANDS]` / `[ALL]`) nebo časovači (`ON_TIMER` / `ON_IDLE`) přibude v aktuální místnosti nový předmět či postava (např. po rozbití objektu nebo vysypání z batohu), jeho název v levém sloupci rovněž ztuční a **5 sekund pulzuje**, aby jej hráč nepřehlédl (při běžném příchodu do místnosti přes `GOTO` nepulzuje).
   * Pokud postava nemá přidělený žádný `inventory`, celá sekce `Inventář:` se u ní skryje.
 * **Přepínání postav (`PLAYER: ""`):** Pokud je v `[ACTIONS]` definováno `PLAYER: ""`, zobrazuje se v mřížce sloves jméno a barva aktivní postavy. Po kliknutí nabídne v pravém sloupci ostatní známé postavy (`enabled` i zašedlé `disabled`, skryté `unknown` se nezobrazují). Při odemčení nové postavy za běhu hry začne tlačítko aktivní postavy pulzovat, dokud ho hráč neotevře.
 
@@ -354,6 +355,7 @@ Chcete-li uvést kapitolu nebo popis místnosti velkým ozdobným prvním písme
 Engine používá **dvě nezávislé přechodové vrstvy** — jednu pro samotné okno příběhu (`okno_historie`) a druhou pro celé herní okno včetně menu (`full`):
 * **Syntax:** `FADE_OUT: <sekundy> ["#hex_barva"] [full] [async]` (a stejně pro `FADE_IN:`)
 * **Výchozí barva z `PAPER` a automatický přenos z cutscény:** Pokud nezadáte vlastní barvu (např. `"#000000"` nebo `"#ffffff"` pro bílý záblesk), engine automaticky použije aktuální barvu pozadí **`PAPER`**. Pokud cutscéna skončí s jinou barvou `PAPER`, než má cílová místnost, engine tuto barvu plynule přenese na přechodovou vrstvu (a první `FADE_IN` bez zadané barvy ji automaticky převezme), takže přechod proběhne bez probliknutí.
+* **Stavová opona přes `CLS` a `GOTO`:** Opona zatažená přes `FADE_OUT` zůstává zatažená i po vykonání `CLS` nebo přechodu `GOTO` do jiné místnosti, dokud ji nezvednete příkazem `FADE_IN` (automaticky se vynuluje pouze při načtení uložené pozice nebo restartu hry). Pokud je opona už zvednutá, další `FADE_IN` se bezpečně ignoruje bez probliknutí.
 * **Parametr `full`:** Zatmí/rozsvítí **celé okno i s menu** (bez `full` se zatmí pouze plocha textu příběhu).
 * **Parametr `async`:** Spustí přechod na pozadí **souběžně s psacím strojem** (skript na konec animace nečeká), takže se text vynořuje přímo během psaní.
 
@@ -581,6 +583,7 @@ Přehraje jednorázový zvukový efekt souběžně s hudbou na pozadí, aniž by
   * Pozice jsou přehledně **seskupené podle data** a seřazené ve sloupcích (**24h čas** | **Název pozice / místnosti** | štítek **`[QUICKSAVE]`**).
   * U každé pozice je zaškrtávací políčko (**fajfka**), které umožňuje označit více starých pozic najednou a bezpečně je smazat tlačítkem **Delete** (s potvrzovacím oknem).
   * Dvojklikem na řádek (nebo klávesou `Enter`) pozici ihned uložíte či načtete.
+* **Čisté načtení scény:** Při načtení pozice (přes menu i `F6`) engine nejprve vyčistí starý text (`CLS`) a vypíše čistý popis načtené místnosti bez rušivé systémové hlášky.
 * **Ochrana integrity savů:** Při načítání engine automaticky ověřuje, zda pozice patří ke stejné hře (`WINDOW_TITLE`), stejné verzi (`GAME_VERSION`) a zda souhlasí režim šifrování (`GAME_ENCRYPTED`).
 
 ### Vydání finální hry (`📦 PACKAGE GAME (.tage)`)
@@ -606,6 +609,10 @@ Přehraje jednorázový zvukový efekt souběžně s hudbou na pozadí, aniž by
 * **`Ctrl + Shift + F` (`Format`):** Automaticky zarovná odsazení tabulátorů (s využitím `ENDIF` a `ENDROLL`) a dynamicky zalomí dlouhé odstavce uvnitř trojitých uvozovek `""" ... """` podle šířky editoru (max. 85 znaků). Celá operace je uložena jako jediný krok historie (`1× Ctrl + Z`).
 * **`↶` / `↷` Historie Zpět a Znovu:** Krok zpět nebo vpřed v úpravách (`Ctrl + Z` / `Ctrl + Y`), případně podržením tlačítka nebo pravým kliknutím otevřete seznam historie a skočíte rovnou na vybraný stav.
 * **`Line: yyy, Col: xxx`:** Stavový ukazatel vpravo dole zobrazuje aktuální řádek, sloupec a počet označených znaků.
+* **Ochrana neuložených změn při zavření TAGE:** Pokud máte v otevřeném Editoru neuložené změny a pokusíte se zavřít nejen samotný Editor, ale i celé hlavní okno TAGE (křížkem, v systémovém menu nebo `Alt + F4`), engine vás nejprve upozorní potvrzovacím dialogem.
+* **`🗺 yEd` Export diagramů hry (`.graphml`):** Jediným kliknutím vygeneruje do složky se hrou dva soubory pro bezplatný nástroj **yEd / yEd Live** (doporučeno rozvržení *Layout -> Hierarchical*):
+  * **`*_logic_map.graphml` (Kompletní logická mapa):** Zobrazuje všechny místnosti, spouštěcí příkazy, podmínky `IF` / `ELIF` / `ELSE`, změny `SET` i přerušované červené vazby datových závislostí mezi `SET` a `IF`.
+  * **`*_world_map.graphml` (Geografická mapa světa):** Zobrazuje čistě jen místnosti a přímé šipky cest (`GOTO` / `MOVE`) včetně názvů východů a případných podmínek odemčení.
 
 ---
 
