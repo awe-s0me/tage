@@ -144,8 +144,8 @@ Kdykoliv ve skriptu použijete novou proměnnou — ať už v podmínce `IF:` ne
 Engine při spuštění nové hry automaticky zakládá dvě užitečná počítadla, která můžete kdykoliv číst, měnit přes `SET:` i vypisovat v textu:
 * **`step_counter`** — počítadlo kroků nebo tahů hráče (výchozí `0`).
 * **`gold_counter`** — počítadlo peněz, zlaťáků nebo skóre (výchozí `0`).
-* **`CURRENT_ROOM`** (nebo `AKTUALNI_MISTNOST`): Automaticky uchovává ID aktuální místnosti, ve které se hráč právě nachází (např. `"obcerstveni"`). Proměnná je určena ke čtení v podmínkách `IF:` / `ELIF:`.
-* **`CURRENT_PLAYER`** (nebo `AKTUALNI_POSTAVA`): Automaticky uchovává ID aktuálně ovládané hratelné postavy (např. `"player_tux"`). Proměnná je určena ke čtení v podmínkách `IF:` / `ELIF:`.
+* **`CURRENT_ROOM`** (nebo `AKTUALNI_MISTNOST`): Automaticky uchovává ID aktuální místnosti, ve které se hráč právě nachází (např. `"nadvori_hradu"`). Proměnná je určena ke čtení v podmínkách `IF:` / `ELIF:`.
+* **`CURRENT_PLAYER`** (nebo `AKTUALNI_POSTAVA`): Automaticky uchovává ID aktuálně ovládané hratelné postavy (např. `"player_hrdina"`). Proměnná je určena ke čtení v podmínkách `IF:` / `ELIF:`.
 * **`play_time`**: Celkový odehraný čas aktuální hry v celých sekundách (automaticky se zastaví v hlavním menu nebo během pauzy a ukládá se do pozice `.tagesav`).
 * **`idle_time_elapsed`**: Aktuální doba nečinnosti hráče v celých sekundách (vynuluje se při každém kliknutí myší nebo stisku klávesy).
 * **`room_time_elapsed`**: Počet celých sekund strávených v aktuální místnosti od posledního vstupu.
@@ -189,7 +189,7 @@ Kdykoliv v běžném textu příběhu (v uvozovkách `"..."`) uzavřete slovo do
 * **Jde-li o proměnnou v paměti RAM** (např. `[gold_counter]` nebo `[hod_kostkou]`):
   * Engine závorky nahradí **aktuální hodnotou** této proměnné (např. `"Máš u sebe [gold_counter] zlaťáků."` se vypíše jako *„Máš u sebe 10 zlaťáků.“*).
 * **Zvýrazňování východů a směrů v textu (`{...}`):**
-  * Kdykoliv v textu uzavřete směr nebo název cesty do **složených závorek `{...}`** (např. `"Na {sever} vede úzká stezka"` nebo `"kde sídlí {kancelář ředitele ZOO}"`), engine závorky odstraní a text obarví barvou **`MENU_EXITS_INK`** (stejnou barvou, jakou mají východy v menu po kliknutí na sloveso pohybu).
+  * Kdykoliv v textu uzavřete směr nebo název cesty do **složených závorek `{...}`** (např. `"Na {sever} vede úzká stezka"` nebo `"až k {severní věži}"`), engine závorky odstraní a text obarví barvou **`MENU_EXITS_INK`** (stejnou barvou, jakou mají východy v menu po kliknutí na sloveso pohybu).
   * Globální přepínače **`HIGHLIGHT_ITEMS`** a **`HIGHLIGHT_EXITS`** (`"on"` / `"off"`) umožňují zvýrazňování v textu kdykoliv vypnout, a aktivní **`DISPLAY_MODE`** (`"monochrome"` nebo `"night"`) se automaticky propíše do barev textu, menu i obrázků.
 * **Předměty a NPC (`npc_*`):** mají výchozí polohu `room = "id_mistnosti"` (nebo název inventáře, případně `"hidden"`) a volitelnou individuální barvu `color = "#hex"` pro odkaz `[Název]` v textu příběhu. Pokud `color` neuvedete, engine automaticky použije globální barvu `MENU_NPC_INK` (pro ID začínající `npc_`) nebo `MENU_ITEMS_INK` (pro ostatní předměty).
 
@@ -243,9 +243,10 @@ Pokud hráč klikne na sloveso chůze (např. **Jdi**), prostřední panel před
 * **Podmíněné východy a dynamické příkazy:** Libovolný východ (`Jdi ...`) nebo příkaz v `[COMMANDS]` či `[ALL]` můžete přímo obalit podmínkou `IF:` / `ELIF:` / `ELSE:`. Dokud podmínka není splněna, východ se v panelu **Východy:** vůbec nezobrazí a příkaz je neaktivní:
   ```text
   [COMMANDS]
-  	IF: "kancelar_otevrena == 1"
-  		Jdi do kanceláře
-  			GOTO: "u_papoucha"
+  	IF: "brana_otevrena == 1"
+  		Jdi na nádvoří
+  			GOTO: "nadvori_hradu"
+  	ENDIF
   ```
 * **Časované události (`ON_IDLE` a `ON_TIMER`):** Speciální bloky v `[COMMANDS]` (pro konkrétní místnost) nebo v `[ALL]` (globálně), které engine spustí automaticky po uplynutí nastaveného času v sekundách:
   * **`ON_IDLE`:** Spustí se po `IDLE_TIME` sekundách nečinnosti hráče (resetuje se při kliknutí nebo stisku klávesy). Ideální pro vtipné poznámky postavy při čekání nebo nápovědu.
