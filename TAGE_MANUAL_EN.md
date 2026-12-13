@@ -141,11 +141,11 @@ Whenever you use a new variable in your script — whether inside an `IF:` condi
 * You never have to list dozens of boolean flags at the top of your script — simply use them directly.
 
 ### Built-in System Variables
-When starting a new game, the engine automatically initializes two handy counters that you can read, modify via `SET:`, and print in text at any time:
+When starting a new game, the engine automatically maintains several handy system variables and counters that you can read in conditions, modify via `SET:` (for counters), and print in text at any time:
 * **`step_counter`** — player step or turn counter (default `0`).
 * **`gold_counter`** — currency, gold coins, or score counter (default `0`).
-* **`CURRENT_ROOM`**: Automatically holds the ID of the room the player is currently in (e.g., `"castle_courtyard"`). Intended for read-only checks inside `IF:` / `ELIF:` conditions.
-* **`CURRENT_PLAYER`**: Automatically holds the ID of the currently controlled playable character (e.g., `"player_hero"`). Intended for read-only checks inside `IF:` / `ELIF:` conditions.
+* **`CURRENT_ROOM`** — automatically holds the ID of the room the player is currently in (e.g., `"castle_courtyard"`). Intended for read-only checks inside `IF:` / `ELIF:` conditions.
+* **`CURRENT_PLAYER`** — automatically holds the ID of the currently controlled playable character (e.g., `"player_hero"`). Intended for read-only checks inside `IF:` / `ELIF:` conditions.
 * **`play_time`** — total elapsed gameplay time in whole seconds (automatically pauses in menus/dialogs and is preserved in `.tagesav` save files).
 * **`idle_time_elapsed`** — current player inactivity duration in whole seconds (resets on any mouse click or key press).
 * **`room_time_elapsed`** — whole seconds spent in the current room since entering it.
@@ -195,17 +195,17 @@ Whenever you enclose a word in **square brackets `[...]`** inside story text (`"
 Using dot notation (`object.property`), you can both read (in `IF:`) and modify (in `SET:`) properties of items, NPCs, characters, containers, and menu verbs at runtime:
 * **Items and NPCs:**
   * `SET: "old_key.room = pocket"` (or `hidden`, `room_id`) and `IF: "old_key.room == starting_cell"` — cleanly separates an object's location from regular state variables (the shorthand `old_key = pocket` remains supported).
-  * `SET: "old_key.name = \"Golden key\""` and `SET: "npc_guard.color = \"#00ff00\""` — dynamically updates an object's display name or color during gameplay.
+  * `SET: "old_key.name = Golden key"` and `SET: "npc_guard.color = #00ff00"` — dynamically updates an object's display name or color during gameplay.
 * **Unlocking and switching characters:**
   * `SET: "player_thief = enabled"` (or `player_thief.state = enabled`, `disabled`, `unknown`) — when another character is unlocked, the active character button in the menu **gently pulses** until the player opens it.
   * `SET: "PLAYER_ACTIVE = player_rat"` — immediately hands control over to another character from the script (e.g., mid-dialogue).
-  * `SET: "player_prisoner.inventory = \"pocket\", \"belt\", \"backpack\""` — changes a character's containers at runtime.
+  * `SET: "player_prisoner.inventory = pocket, belt, backpack"` — changes a character's containers at runtime.
 * **Inventory capacity and state (tearing and mending a backpack):**
   * `SET: "backpack.size = 0"` — reduces capacity to `0` (all excess items **automatically drop to the floor** in the current room; subtracting with `-=` never goes below `0`).
   * `SET: "backpack.size = infinite"` — sets unlimited capacity.
-  * `SET: "backpack.name = \"Torn backpack\""`, `SET: "backpack.empty = \"...\""`, `SET: "backpack.full = \"...\""` — dynamically updates the container's title and messages.
+  * `SET: "backpack.name = Torn backpack"`, `SET: "backpack.empty = ..."`, `SET: "backpack.full = ..."` — dynamically updates the container's title and messages.
 * **Action buttons in the menu (`[ACTIONS]`):**
-  * `SET: "LOOK.ink = \"#ff5555\""`, `SET: "USE.style = \"inverse bold\""`, `SET: "GO.text = \"Walk\""` — dynamically modifies a verb's color, style, or label at runtime.
+  * `SET: "LOOK.ink = #ff5555"`, `SET: "USE.style = inverse bold"`, `SET: "GO.text = Walk"` — dynamically modifies a verb's color, style, or label at runtime.
 
 > **Important naming rule:** Dot notation (`.`) in TAGE is reserved **exclusively** for object and action properties (`room`, `name`, `color`, `state`, `inventory`, `size`, `empty`, `full`, `ink`, `style`, `text`). For your own custom variables and character stats (such as health, strength, or reputation), always use an **underscore** (e.g., `player_hero_hp = 100`) so that math expressions (`+=`, `clamp(...)`) and `IF:` conditions evaluate properly.
 
@@ -629,17 +629,17 @@ When you assign a capacity (`size`) to an inventory, the engine monitors the num
 	# 1. Tearing the backpack (items inside immediately drop to the current room):
 	Use sharp axe on backpack
 		SET: "backpack.size = 0"
-		SET: "backpack.name = \"Torn backpack\""
-		SET: "backpack.empty = \"The backpack is slashed open and empty.\""
-		SET: "backpack.full = \"Anything you put in would fall straight through the hole.\""
+		SET: "backpack.name = Torn backpack"
+		SET: "backpack.empty = The backpack is slashed open and empty."
+		SET: "backpack.full = Anything you put in would fall straight through the hole."
 		"The sharp axe rips a huge gash in the backpack and everything spills onto the floor!"
 
 	# 2. Sewing the backpack with needle and thread:
 	Use needle on backpack
 		SET: "backpack.size = 10"
-		SET: "backpack.name = \"Leather backpack\""
-		SET: "backpack.empty = \"The backpack is completely empty.\""
-		SET: "backpack.full = \"The backpack is bursting at the seams.\""
+		SET: "backpack.name = Leather backpack"
+		SET: "backpack.empty = The backpack is completely empty."
+		SET: "backpack.full = The backpack is bursting at the seams."
 		"You deftly stitch the tear in the backpack closed."
 
 	# 3. Magical expansion to unlimited capacity:
@@ -696,8 +696,8 @@ In **TAGE**, you can transfer items in bulk in two ways:
 1. **Handing over an entire container with its contents (assigning an inventory to another character):**
    ```text
    Give backpack to Thief
-   	SET: "player_prisoner.inventory = \"pocket\""
-   	SET: "player_thief.inventory = \"backpack\""
+   	SET: "player_prisoner.inventory = pocket"
+   	SET: "player_thief.inventory = backpack"
    	"You hand the leather backpack and everything inside it to the Thief."
    ```
 
@@ -987,7 +987,7 @@ The engine includes native disorientation simulation (for alcohol, stunning spel
 Drink mug of ale
 	SET: "drunk_steps = 5"
 	SET: "drunk_chance = 75"
-	SET: "drunk_mode = \"random\""
+	SET: "drunk_mode = random"
 	"You drain the mug of strong dwarven ale to the last drop. The world begins to sway!"
 ```
 
