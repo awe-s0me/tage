@@ -141,14 +141,14 @@ Kdykoliv ve skriptu použijete novou proměnnou — ať už v podmínce `IF:` ne
 * Nemusíte tedy na začátku souboru vypisovat seznam desítek přepínačů. Stačí je rovnou používat.
 
 ### Vestavěné systémové proměnné
-Engine při spuštění nové hry automaticky zakládá dvě užitečná počítadla, která můžete kdykoliv číst, měnit přes `SET:` i vypisovat v textu:
+Engine při spuštění nové hry automaticky udržuje několik užitečných systémových proměnných a počítadel, která můžete kdykoliv číst v podmínkách, měnit přes `SET:` (u počítadel) i vypisovat v textu:
 * **`step_counter`** — počítadlo kroků nebo tahů hráče (výchozí `0`).
 * **`gold_counter`** — počítadlo peněz, zlaťáků nebo skóre (výchozí `0`).
-* **`CURRENT_ROOM`** (nebo `AKTUALNI_MISTNOST`): Automaticky uchovává ID aktuální místnosti, ve které se hráč právě nachází (např. `"nadvori_hradu"`). Proměnná je určena ke čtení v podmínkách `IF:` / `ELIF:`.
-* **`CURRENT_PLAYER`** (nebo `AKTUALNI_POSTAVA`): Automaticky uchovává ID aktuálně ovládané hratelné postavy (např. `"player_hrdina"`). Proměnná je určena ke čtení v podmínkách `IF:` / `ELIF:`.
-* **`play_time`**: Celkový odehraný čas aktuální hry v celých sekundách (automaticky se zastaví v hlavním menu nebo během pauzy a ukládá se do pozice `.tagesav`).
-* **`idle_time_elapsed`**: Aktuální doba nečinnosti hráče v celých sekundách (vynuluje se při každém kliknutí myší nebo stisku klávesy).
-* **`room_time_elapsed`**: Počet celých sekund strávených v aktuální místnosti od posledního vstupu.
+* **`CURRENT_ROOM`** (nebo `AKTUALNI_MISTNOST`) — automaticky uchovává ID aktuální místnosti, ve které se hráč právě nachází (např. `"nadvori_hradu"`). Určeno ke čtení v podmínkách `IF:` / `ELIF:`.
+* **`CURRENT_PLAYER`** (nebo `AKTUALNI_POSTAVA`) — automaticky uchovává ID aktuálně ovládané hratelné postavy (např. `"player_hrdina"`). Určeno ke čtení v podmínkách `IF:` / `ELIF:`.
+* **`play_time`** — celkový odehraný čas aktuální hry v celých sekundách (automaticky se zastaví v hlavním menu nebo během pauzy a ukládá se do pozice `.tagesav`).
+* **`idle_time_elapsed`** — aktuální doba nečinnosti hráče v celých sekundách (vynuluje se při každém kliknutí myší nebo stisku klávesy).
+* **`room_time_elapsed`** — počet celých sekund strávených v aktuální místnosti od posledního vstupu.
 
 ### Matematika, náhodná čísla a vestavěné funkce (`SET:`)
 Příkaz `SET:` vyhodnocuje výrazy pomocí vestavěného enginu Godotu, takže v něm můžete kromě základního přiřazení a operátorů (`+=`, `-=`, `*=`, `/=`) používat i celou řadu užitečných funkcí:
@@ -197,17 +197,17 @@ Kdykoliv v běžném textu příběhu (v uvozovkách `"..."`) uzavřete slovo do
 Pomocí tečkové notace (`objekt.vlastnost`) můžete za běhu hry číst (v `IF:`) i měnit (v `SET:`) vlastnosti předmětů, NPC, postav, inventářů i akcí v menu:
 * **Předměty a NPC:**
   * `SET: "stary_klic.room = v_kapse"` (nebo `hidden`, `id_mistnosti`) a `IF: "stary_klic.room == startovni_cela"` — přehledné oddělení polohy objektu od běžných stavových proměnných (zkrácený zápis `stary_klic = v_kapse` funguje i nadále).
-  * `SET: "stary_klic.name = \"Zlatý klíč\""` a `SET: "npc_hlidac.color = \"#00ff00\""` — dynamická změna názvu a barvy objektu za běhu hry.
+  * `SET: "stary_klic.name = Zlatý klíč"` a `SET: "npc_hlidac.color = #00ff00"` — dynamická změna názvu a barvy objektu za běhu hry.
 * **Odemčení a přepnutí postavy:**
   * `SET: "player_zlodej = enabled"` (nebo `player_zlodej.state = enabled`, `disabled`, `unknown`) — při odemčení jiné postavy začne tlačítko aktivní postavy v menu **jemně pulzovat**, dokud ho hráč neotevře.
   * `SET: "PLAYER_ACTIVE = player_krysar"` — okamžité předání řízení jiné postavě přímo ze skriptu (např. v rozhovoru).
-  * `SET: "player_vezen.inventory = \"v_kapse\", \"opasek\", \"batoh\""` — změna inventářů postavy za běhu hry.
+  * `SET: "player_vezen.inventory = v_kapse, opasek, batoh"` — změna inventářů postavy za běhu hry.
 * **Kapacita a stav inventáře (protržení a spravení batohu):**
   * `SET: "batoh.size = 0"` — zmenší kapacitu na `0` (všechny přebytečné věci **automaticky vypadnou na zem** do aktuální místnosti; při odečítání `-=` se hodnota nikdy nedostane pod `0`).
   * `SET: "batoh.size = infinite"` — nastaví neomezenou kapacitu.
-  * `SET: "batoh.name = \"Děravý batoh\""`, `SET: "batoh.empty = \"...\""`, `SET: "batoh.full = \"...\""` — dynamická změna názvu a hlášek kontejneru.
+  * `SET: "batoh.name = Děravý batoh"`, `SET: "batoh.empty = ..."`, `SET: "batoh.full = ..."` — dynamická změna názvu a hlášek kontejneru.
 * **Akční tlačítka v menu (`[ACTIONS]`):**
-  * `SET: "LOOK.ink = \"#ff5555\""`, `SET: "USE.style = \"inverse bold\""`, `SET: "GO.text = \"Běž\""` — dynamická změna barvy, stylu nebo textu slovesa za běhu hry.
+  * `SET: "LOOK.ink = #ff5555"`, `SET: "USE.style = inverse bold"`, `SET: "GO.text = Běž"` — dynamická změna barvy, stylu nebo textu slovesa za běhu hry.
 
 > **Důležité pravidlo pro názvy proměnných:** Tečka (`.`) je v TAGE vyhrazená **pouze** pro vlastnosti objektů a akcí (`room`, `name`, `color`, `state`, `inventory`, `size`, `empty`, `full`, `ink`, `style`, `text`). Pro vlastní herní proměnné a statistiky (např. zdraví, síla, reputace) používejte vždy **podtržítko** (např. `player_hero_hp = 100`), aby bezchybně fungovaly matematické výpočty (`+=`, `clamp(...)`) i podmínky `IF:`.
 
@@ -635,17 +635,17 @@ Pokud inventáři nastavíte kapacitu (`size`), engine hlídá počet uloženýc
 	# 1. Protržení batohu (věci uvnitř okamžitě vypadnou do aktuální místnosti):
 	Použij ostrou sekyru na batoh
 		SET: "batoh.size = 0"
-		SET: "batoh.name = \"Děravý batoh\""
-		SET: "batoh.empty = \"Batoh je rozseknutý a prázdný.\""
-		SET: "batoh.full = \"Dírou v batohu by to okamžitě propadlo na zem.\""
+		SET: "batoh.name = Děravý batoh"
+		SET: "batoh.empty = Batoh je rozseknutý a prázdný."
+		SET: "batoh.full = Dírou v batohu by to okamžitě propadlo na zem."
 		"Ostrá sekyra udělala do batohu obří díru a všechno se vysypalo na zem!"
 
 	# 2. Zašití batohu jehlou a nití:
 	Použij jehlu na batoh
 		SET: "batoh.size = 10"
-		SET: "batoh.name = \"Kožený batoh\""
-		SET: "batoh.empty = \"Batoh zeje prázdnotou.\""
-		SET: "batoh.full = \"Batoh je plný k prasknutí.\""
+		SET: "batoh.name = Kožený batoh"
+		SET: "batoh.empty = Batoh zeje prázdnotou."
+		SET: "batoh.full = Batoh je plný k prasknutí."
 		"Zručně jsi zašil díru v batohu."
 
 	# 3. Kouzelné zvětšení na neomezenou kapacitu:
@@ -702,8 +702,8 @@ V **TAGE** můžete předměty přesouvat hromadně dvěma způsoby:
 1. **Předání celého kontejneru i s obsahem (přiřazení inventáře jiné postavě):**
    ```text
    Dej batoh Zlodějce
-   	SET: "player_vezen.inventory = \"v_kapse\""
-   	SET: "player_zlodej.inventory = \"batoh\""
+   	SET: "player_vezen.inventory = v_kapse"
+   	SET: "player_zlodej.inventory = batoh"
    	"Předal jsi kožený batoh i se vším, co v něm bylo, Zlodějce."
    ```
 
@@ -987,7 +987,7 @@ Engine obsahuje nativní simulaci dezorientace (např. po vypití alkoholu, zás
 Vypij korbel piva
 	SET: "drunk_steps = 5"
 	SET: "drunk_chance = 75"
-	SET: "drunk_mode = \"random\""
+	SET: "drunk_mode = random"
 	"Vypil jsi silné trpasličí pivo až do dna. Svět kolem tebe se začal lehce houpat!"
 ```
 
