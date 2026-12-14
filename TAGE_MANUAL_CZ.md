@@ -360,8 +360,8 @@ Engine používá **dvě nezávislé přechodové vrstvy** — jednu pro samotn�
 * **Parametr `full`:** Zatmí/rozsvítí **celé okno i s menu** (bez `full` se zatmí pouze plocha textu příběhu).
 * **Parametr `async`:** Spustí přechod na pozadí **souběžně s psacím strojem** (skript na konec animace nečeká), takže se text vynořuje přímo během psaní.
 
-### Písma a správa slotů (`FONT_SLOT_1..9`, `FONT:`, `MENU_FONT`)
-**TAGE** umožňuje registrovat až **9 písem** (`FONT_SLOT_1` až `FONT_SLOT_9`) v sekci `[SETTINGS]` a pak je kdykoliv během příběhu i v cutscénách přepínat jedním číslem.
+### Písma a správa slotů (`FONT_SLOT_1..X`, `FONT:`, `MENU_FONT`)
+**TAGE** umožňuje registrovat **neomezený počet písem** (`FONT_SLOT_1` až `FONT_SLOT_X`) v sekci `[SETTINGS]` a pak je kdykoliv během příběhu i v cutscénách přepínat jedním číslem.
 
 #### Registrace písem v `[SETTINGS]`
 Do slotu můžete zapsat buď **relativní cestu k souboru písma** (`.ttf` nebo `.otf` ve složce hry), nebo **systémové písmo operačního systému s předponou `sys:`** (např. `sys:Georgia`, `sys:Consolas`, `sys:Monospace`, `sys:Arial`). Na konec řetězce můžete volitelně připsat mezeru a **výchozí velikost v pixelech**:
@@ -521,7 +521,7 @@ Přehraje jednorázový zvukový efekt souběžně s hudbou na pozadí, aniž by
 | **`MENU_HOVER_INK`** | Barva zvýraznění tlačítka po najetí myší. | `"#ffff00"` |
 | **`MENU_HOVER`** | Barva zvýraznění tlačítka při najetí myší: `"<#hex|player> [complementary|analogous]"` (přepíše `MENU_HOVER_INK`). | *(bere `MENU_HOVER_INK`)* |
 | **`CMD_INK_OVERRIDE`** | `"on #hex"` / `"off"` — Přebije vícebarevný skládaný příkaz jednou barvou. | `"off"` |
-| **`FONT_SLOT_1..9`** | Registrace písma do slotu `1` až `9`: `"cesta/pismo.ttf [velikost]"`. | *(systémové písmo)* |
+| **`FONT_SLOT_1..X`** | Registrace písma do slotu `1` až `X`: `"cesta/pismo.ttf [velikost]"`. | *(systémové písmo)* |
 | **`FONT`** | Aktivní slot písma pro text příběhu (`1` až `9`). | `"1"` |
 | **`MENU_FONT`** | Aktivní slot písma pro spodní LucasArts menu (`1` až `9`). | `"1"` |
 | **`MENU_FONT_SIZE`** | Velikost písma tlačítek v menu v pixelech (`10` až `32`). | `"16"` |
