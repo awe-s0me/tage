@@ -1206,5 +1206,5 @@ Tento vzor ukazuje kompletní minihru, ve které dvě postavy spolupracují na �
 ```
 
 ---
-**TAGE — Text Adventure Game Engine (v1.0)**  
+**TAGE — Text Adventure Game Engine (v1.0.1)**  
 Autor: **awe-s0me** | Web & Releases: [https://github.com/awe-s0me/tage](https://github.com/awe-s0me/tage) | Issues: [https://github.com/awe-s0me/tage/issues](https://github.com/awe-s0me/tage/issues)
