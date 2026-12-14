@@ -356,8 +356,8 @@ The engine provides **two independent transition overlays** — one for the stor
 * **`full` parameter:** Fades **the entire window including the menu** (without `full`, only the story console fades).
 * **`async` parameter:** Runs the fade in the background **concurrently with the typewriter** (the script does not wait for the fade to finish), allowing text to emerge as it types.
 
-### Fonts and Font Slot Management (`FONT_SLOT_1..9`, `FONT:`, `MENU_FONT`)
-**TAGE** lets you register up to **9 fonts** (`FONT_SLOT_1` through `FONT_SLOT_9`) in `[SETTINGS]` and switch between them anywhere in your story or cutscenes using a single slot number.
+### Fonts and Font Slot Management (`FONT_SLOT_1..X`, `FONT:`, `MENU_FONT`)
+**TAGE** lets you register an **unlimited number of fonts** (`FONT_SLOT_1` through `FONT_SLOT_X`) in `[SETTINGS]` and switch between them anywhere in your story or cutscenes using a single slot number.
 
 #### Registering Fonts in `[SETTINGS]`
 Assign either a **relative path to a font file** (`.ttf` or `.otf` inside your game folder) or an **OS system font prefixed with `sys:`** (e.g., `sys:Georgia`, `sys:Consolas`, `sys:Monospace`, `sys:Arial`). You may optionally append a space and a **default pixel size**:
@@ -515,7 +515,7 @@ Plays a one-shot sound effect concurrently with background music without interru
 | **`MENU_HOVER_INK`** | Button highlight color on mouse hover. | `"#ffff00"` |
 | **`MENU_HOVER`** | Button highlight color on mouse hover: `"<#hex|player> [complementary|analogous]"` (overrides `MENU_HOVER_INK`). | *(uses `MENU_HOVER_INK`)* |
 | **`CMD_INK_OVERRIDE`** | `"on #hex"` / `"off"` — Overrides multi-colored command lines with one color. | `"off"` |
-| **`FONT_SLOT_1..9`** | Registers a font into slot `1`–`9`: `"path/font.ttf [size]"`. | *(system font)* |
+| **`FONT_SLOT_1..X`** | Registers a font into slot `1`–`X`: `"path/font.ttf [size]"`. | *(system font)* |
 | **`FONT`** | Active font slot for story text (`1` to `9`). | `"1"` |
 | **`MENU_FONT`** | Active font slot for the bottom LucasArts menu (`1` to `9`). | `"1"` |
 | **`MENU_FONT_SIZE`** | Menu button font size in pixels (`10` to `32`). | `"16"` |
