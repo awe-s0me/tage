@@ -22,7 +22,7 @@
 
 ### 🚀 Quick Start (Windows x64)
 
-1. Download **`TAGE_v1.0.1_Win64.zip`** from **[Releases](https://github.com)**.
+1. Download **`TAGE_v1.0.1_Win64.zip`** from **[Releases](https://github.com/awe-s0me/tage/releases)**.
 2. Extract the archive into any folder.
 3. Run **`TAGE.exe`**.
 
@@ -100,7 +100,7 @@ Copyright © 2026 **awe-s0me**
 
 ### 🚀 Rychlý start (Windows x64)
 
-1. Stáhněte archiv **`TAGE_v1.0.1_Win64.zip`** ze sekce **[Releases](https://github.com)**.
+1. Stáhněte archiv **`TAGE_v1.0.1_Win64.zip`** ze sekce **[Releases](https://github.com/awe-s0me/tage/releases)**.
 2. Rozbalte archiv do libovolné složky.
 3. Spusťte **`TAGE.exe`**.
 
