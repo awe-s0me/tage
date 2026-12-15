@@ -22,13 +22,13 @@
 
 ### 🚀 Quick Start (Windows x64)
 
-1. Download **`TAGE_v1.0.1_Win64.zip`** from **[Releases](https://github.com/awe-s0me/tage/releases)**.
+1. Download **`TAGE_v1.0.2_Win64.zip`** from **[Releases](https://github.com/awe-s0me/tage/releases)**.
 2. Extract the archive into any folder.
 3. Run **`TAGE.exe`**.
 
 #### Distribution Folder Structure
 ```text
-TAGE_v1.0.1/
+TAGE_v1.0.2/
 ├── TAGE.exe             # Main executable (engine + built-in editor)
 ├── TAGE_MANUAL_EN.md    # Complete English authoring manual and syntax reference
 ├── TAGE_MANUAL_CZ.md    # Complete Czech authoring manual and syntax reference
@@ -100,13 +100,13 @@ Copyright © 2026 **awe-s0me**
 
 ### 🚀 Rychlý start (Windows x64)
 
-1. Stáhněte archiv **`TAGE_v1.0.1_Win64.zip`** ze sekce **[Releases](https://github.com/awe-s0me/tage/releases)**.
+1. Stáhněte archiv **`TAGE_v1.0.2_Win64.zip`** ze sekce **[Releases](https://github.com/awe-s0me/tage/releases)**.
 2. Rozbalte archiv do libovolné složky.
 3. Spusťte **`TAGE.exe`**.
 
 #### Struktura distribuční složky
 ```text
-TAGE_v1.0.1/
+TAGE_v1.0.2/
 ├── TAGE.exe             # Hlavní program (engine + integrovaný editor)
 ├── TAGE_MANUAL_EN.md    # Kompletní anglická dokumentace a referenční příručka
 ├── TAGE_MANUAL_CZ.md    # Kompletní česká dokumentace a referenční příručka
