@@ -1,6 +1,6 @@
 > **[🇬🇧 English Manual](TAGE_MANUAL_EN.md)** | **[🇨🇿 Český manuál](TAGE_MANUAL_CZ.md)** | **[⬅️ Back to README](README.md)**
 
-# TAGE ENGINE — UŽIVATELSKÝ A AUTORSKÝ MANUÁL (v1.0)
+# TAGE ENGINE — UŽIVATELSKÝ A AUTORSKÝ MANUÁL (v1.0.2)
 **Text Adventure Game Engine (LucasArts Edition)**
 
 ---
@@ -1206,5 +1206,5 @@ Tento vzor ukazuje kompletní minihru, ve které dvě postavy spolupracují na �
 ```
 
 ---
-**TAGE — Text Adventure Game Engine (v1.0.1)**  
+**TAGE — Text Adventure Game Engine (v1.0.2)**  
 Autor: **awe-s0me** | Web & Releases: [https://github.com/awe-s0me/tage](https://github.com/awe-s0me/tage) | Issues: [https://github.com/awe-s0me/tage/issues](https://github.com/awe-s0me/tage/issues)
