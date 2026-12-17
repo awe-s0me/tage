@@ -834,8 +834,8 @@ Pro knižní vzhled úvodních odstavců kapitol nebo místností nabízí **TAG
 		"Další odstavec už běží normálním písmem bez iniciály."
 ```
 
-### Use Case 8: Jak správně skládat podmínky (`IF:` / `ELSE:` / `ENDIF`)
-V příkazu `IF: "..."` můžete řetězit podmínky pomocí operátorů `AND` nebo `OR` (v jednom řádku používejte vždy buď jen `AND`, nebo jen `OR`; kombinaci obojího řešte vnořeným `IF:`):
+### Use Case 8: Jak správně skládat podmínky (`IF:` / `ELIF:` / `ELSE:` / `ENDIF`)
+V příkazech `IF: "..."` a `ELIF: "..."` můžete řetězit kontroly pomocí operátorů `AND` nebo `OR` (v jednom řádku používejte vždy buď jen `AND`, nebo jen `OR`; kombinaci obojího řešte vnořeným `IF:`):
 
 * **Porovnávání:** `==` (rovná se), `!=` (nerovná se), `<`, `>`, `<=`, `>=`
 * **Logické spojky:** `AND` (a zároveň), `OR` (nebo)
@@ -858,16 +858,14 @@ IF: "gold_counter >= 10 AND hlidac_podplacen == false AND player_vezen == hlidan
 IF: "player_zlodej.state == enabled AND paklic == batoh"
 	"Zlodějka je připravená a má u sebe paklíč."
 
-# 4. Vícestupňové rozhodování (řetězení IF / ELSE / ENDIF):
+# 4. Vícestupňové rozhodování pomocí IF / ELIF / ELSE / ENDIF:
 Prozkoumej truhlu
 	IF: "truhla_otevrena == true"
 		"Truhla už je dokořán."
+	ELIF: "zlaty_klic == kapsy"
+		"Truhla je zamčená, ale v kapse máš správný klíč!"
 	ELSE:
-		IF: "zlaty_klic == kapsy"
-			"Truhla je zamčená, ale v kapse máš správný klíč!"
-		ELSE:
-			"Truhla je zamčená a nemáš klíč."
-		ENDIF
+		"Truhla je zamčená a nemáš klíč."
 	ENDIF
 ```
 
