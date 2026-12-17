@@ -171,7 +171,8 @@ Příkaz `SET:` vyhodnocuje výrazy pomocí vestavěného enginu Godotu, takže 
 
 **Praktické příklady v herním skriptu:**
 ```text
-# Vyléčení lektvarem, ale maximálně do 100 životů:
+# Vyléčení lektvarem, ale maximálně do 100 životů (proměnnou nejprve založíme):
+SET: "hp = 60"
 SET: "hp = clamp(hp + randi_range(15, 30), 0, 100)"
 
 # Výpočet slevy u obchodníka (zaokrouhleno dolů):
@@ -452,39 +453,36 @@ Příkaz **`ROLL: <rychlost_px_s> [šířka_px|šířka%]`** nechá text plynule
 ### Hudba a zvukové efekty (`PLAY_MUSIC`, `STOP_MUSIC`, `PLAY_SOUND`)
 **TAGE** podporuje přehrávání hudby na pozadí i jednorázových zvukových efektů (formáty `.ogg`, `.mp3`, `.wav`). Všechny cesty se zadávají **relativně ke složce hry** (bez `res://`).
 
-#### `PLAY_MUSIC: "<cesta>" [volitelné parametry]`
-Spustí hudební podkres na pozadí. Volitelné parametry se píší za cestu oddělené mezerou:
-* **`<sekundy>`** — délka plynulého náběhu (*fade-in*) v sekundách (např. `2.0` = skladba se plynule zesílí během 2 sekund; bez uvedení začne okamžitě).
-* **`loop` / `noloop`** — určí, zda se má skladba opakovat dokola (`loop` je výchozí), nebo přehrát jen jednou (`noloop`).
-* **`vol=<číslo>`** (nebo `-10dB` / `80%`) — úprava hlasitosti skladby (např. `vol=-6` ztlumí hudbu o 6 dB).
+#### `PLAY_MUSIC: "<cesta>" [hlasitost 0-100] [once]`
+Spustí hudební podkres na pozadí (s automatickým 1,5s plynulým prolínáním *crossfade*). Volitelné parametry se píší za cestu oddělené mezerou:
+* **`<0-100>`** — hlasitost skladby v procentech (výchozí `100`).
+* **`once`** (nebo `noloop`) — přehraje skladbu pouze jednou (bez uvedení se opakuje ve smyčce).
 
-#### `STOP_MUSIC: [volitelné parametry]`
-Zastaví aktuálně hrající hudbu na pozadí:
-* **`<sekundy>`** — délka plynulého ztišení (*fade-out*) v sekundách (např. `STOP_MUSIC: 1.5`). Bez parametru se hudba vypne okamžitě.
-* **`async`** — skript nečeká na úplné doznění fade-outu a okamžitě pokračuje dalšími příkazy (např. výpisem textu místnosti).
+#### `STOP_MUSIC: [sekundy]`
+Zastaví aktuálně hrající hudbu na pozadí s plynulým ztišením (*fade-out* běží automaticky na pozadí a nebrzdí text):
+* **`<sekundy>`** — délka ztišení v sekundách (výchozí `1.5`, hodnota `0` vypne hudbu okamžitě).
 
-#### `PLAY_SOUND: "<cesta>" [volitelné parametry]`
+#### `PLAY_SOUND: "<cesta>" [hlasitost 0-100]`
 Přehraje jednorázový zvukový efekt souběžně s hudbou na pozadí, aniž by ji přerušil:
-* **`vol=<číslo>`** — úprava hlasitosti efektu (např. `vol=-3`).
-* **`wait`** — pozastaví běh skriptu, dokud zvukový efekt nedohraje (ve výchozím stavu hraje zvuk asynchronně na pozadí a text se vypisuje ihned).
+* **`<0-100>`** — hlasitost efektu v procentech (výchozí `100`).
 
 ```text
 [ROOM: tajemny_les]
 	TITLE: "Temný hvozd"
 	[DESCRIPTION]
-		# Spustí lesní atmosféru s 2s náběhem, ve smyčce a mírně ztlumenou:
-		PLAY_MUSIC: "sounds/lesni_vitr.ogg" 2.0 loop vol=-4
+		# Spustí lesní atmosféru ve smyčce na 80 % hlasitosti:
+		PLAY_MUSIC: "sounds/lesni_vitr.ogg" 80
 		"Vstoupil jsi pod klenbu starých dubů. V korunách stromů hučí vítr."
 
 	[COMMANDS]
 		Použij ostrou sekyru na strom
-			# Jednorázový zvuk úderu sekyry (hudba lesa hraje dál):
-			PLAY_SOUND: "sounds/sekyra_uder.wav"
+			# Jednorázový zvuk úderu sekyry na 90 % hlasitosti (hudba lesa hraje dál):
+			PLAY_SOUND: "sounds/sekyra_uder.wav" 90
 			"Zasekl jsi sekyru hluboko do kůry!"
 
 		Jdi do jeskyně
 			# Plynulé ztišení venkovní hudby během přechodu do podzemí:
-			STOP_MUSIC: 1.5 async
+			STOP_MUSIC: 1.5
 			GOTO: "hluboka_jeskyne"
 ```
 
@@ -564,7 +562,7 @@ Přehraje jednorázový zvukový efekt souběžně s hudbou na pozadí, aniž by
 * **`GOTO: "id_mistnosti"`** — Přemístí aktivní postavu do cílové místnosti (včetně teleportace na souřadnice `"x_y_z"`) a okamžitě vypíše její popis (funguje jak v reakcích pod `[COMMANDS]`, tak na konci úvodních sekvencí uvnitř `[DESCRIPTION]`, např. pro automatický přechod ze `start_room` do první herní lokace).
 * **`MOVE: "<směr>"`** — Relativní pohyb o 1 pole na souřadnicové síti `x_y_z`. Podporuje 8 rovinných směrů (`north`/`n`, `northeast`/`ne`, `east`/`e`, `southeast`/`se`, `south`/`s`, `southwest`/`sw`, `west`/`w`, `northwest`/`nw`) a vertikální pohyb (`up`/`u`, `down`/`d`). Pokud není aktivní `DEFAULT_GRID`, engine automaticky zkontroluje existenci cílové místnosti a nepustí hráče mimo mapu.
 * **`SET: "vyraz"`** — Nastaví proměnnou (`SET: "klic_nalezen = true"`), přesune předmět (`SET: "stary_klic = v_kapse"` nebo `SET: "stary_klic.room = hidden"`), upraví vlastnosti objektů, postav, inventářů a akcí (`batoh.size = 0`, `LOOK.ink = "#ff0000"`, `PLAYER_ACTIVE = player_krysar`) nebo provede výpočet (`+=`, `-=`, `*=`, `/=`, `randi_range(1, 6)`).
-* **`IF: "podminka"` / `ELIF: "podminka"` / `ELSE:` / `ENDIF`** — Odsazené větvení děje ukončené klíčovým slovem `ENDIF` (`==`, `!=`, `<`, `>`, `<=`, `>=`, `AND`, `OR`, `NOT`, kulaté závorky).
+* **`IF: "podminka"` / `ELIF: "podminka"` / `ELSE:` / `ENDIF`** — Odsazené větvení děje ukončené klíčovým slovem `ENDIF` (`==`, `!=`, `<`, `>`, `<=`, `>=`, `AND` nebo `OR` v jednom výrazu; složitější kombinace skládejte vnořenými bloky `IF:` / `ENDIF`).
   * **Vestavěné stavové proměnné v podmínkách:** Kromě vlastních proměnných můžete v podmínkách přímo testovat také `CURRENT_ROOM` (ID aktuální místnosti), `CURRENT_PLAYER` (ID aktivní postavy), `step_counter`, `gold_counter` a `pos_x`, `pos_y`, `pos_z`, `play_time`, `idle_time_elapsed` a `room_time_elapsed`.
 * **`WAIT: <sekundy> [skip]`** — Pozastaví běh skriptu. Hodnota **`WAIT: 0`** čeká na kliknutí myší nebo mezerník (`Space`); přídavek `skip` umožní přeskočení časované pauzy.
 * **`CLS`** — Vymaže dosavadní text z konzole příběhu (v bloku `SUBS:` skryje aktuální titulek).
@@ -683,14 +681,15 @@ V **TAGE** můžete kombinovat dva styly hraní za více postav:
 	player_krysar = "Krysí duch"
 		room = "startovni_cela"
 		color = "#a6e22e"
-		state = "unknown"
+		state = "enabled"
 
 [COMMANDS]
 	# Odemčení zamčené postavy na dálku:
 	Prozkoumej mříže
-		IF: "player_zlodej == disabled"
+		IF: "player_zlodej.state == disabled"
 			SET: "player_zlodej = enabled"
 			"Skrz mříže zahlédneš v chodbě Zlodějku — nyní se na ni můžeš přepnout!"
+		ENDIF
 
 	# Okamžité předání řízení v rozhovoru:
 	Mluv Krysí duch
@@ -835,17 +834,19 @@ Pro knižní vzhled úvodních odstavců kapitol nebo místností nabízí **TAG
 		"Další odstavec už běží normálním písmem bez iniciály."
 ```
 
-### Use Case 8: Jak správně skládat podmínky (`IF:` / `ELSE:`)
-V příkazu `IF: "..."` můžete kombinovat libovolný počet kontrol nad proměnnými, polohou předmětů i stavem postav.
+### Use Case 8: Jak správně skládat podmínky (`IF:` / `ELSE:` / `ENDIF`)
+V příkazu `IF: "..."` můžete řetězit podmínky pomocí operátorů `AND` nebo `OR` (v jednom řádku používejte vždy buď jen `AND`, nebo jen `OR`; kombinaci obojího řešte vnořeným `IF:`):
 
 * **Porovnávání:** `==` (rovná se), `!=` (nerovná se), `<`, `>`, `<=`, `>=`
-* **Logické spojky:** `AND` (a zároveň), `OR` (nebo), `NOT` (negace)
-* **Závorky `(...)`:** Vždy používejte kulaté závorky, pokud v jedné podmínce mícháte `AND` a `OR`!
+* **Logické spojky:** `AND` (a zároveň), `OR` (nebo)
 
 ```text
-# 1. Kontrola, zda má hráč předmět u sebe (v jednom ze svých inventářů) nebo v místnosti:
-IF: "(sekyra == kapsy OR sekyra == batoh) AND brousek == batoh"
-	"Máš sekyru i brousek připravené k nabroušení."
+# 1. Kontrola, zda má hráč předmět u sebe (v jednom ze svých inventářů) a zároveň další věc:
+IF: "sekyra == kapsy OR sekyra == batoh"
+	IF: "brousek == batoh"
+		"Máš sekyru i brousek připravené k nabroušení."
+	ENDIF
+ENDIF
 
 # 2. Kombinace více podmínek (peníze, stav úkolu a poloha postavy):
 IF: "gold_counter >= 10 AND hlidac_podplacen == false AND player_vezen == hlidany_blok"
@@ -853,11 +854,11 @@ IF: "gold_counter >= 10 AND hlidac_podplacen == false AND player_vezen == hlidan
 	SET: "hlidac_podplacen = true"
 	"Podplatil jsi hlídače."
 
-# 3. Kontrola stavu hratelné postavy (enabled / disabled / unknown):
-IF: "player_zlodej == enabled AND paklic == batoh"
+# 3. Kontrola stavu hratelné postavy (vždy přes .state: enabled / disabled / unknown):
+IF: "player_zlodej.state == enabled AND paklic == batoh"
 	"Zlodějka je připravená a má u sebe paklíč."
 
-# 4. Vícestupňové rozhodování (řetězení IF / ELSE):
+# 4. Vícestupňové rozhodování (řetězení IF / ELSE / ENDIF):
 Prozkoumej truhlu
 	IF: "truhla_otevrena == true"
 		"Truhla už je dokořán."
@@ -866,6 +867,8 @@ Prozkoumej truhlu
 			"Truhla je zamčená, ale v kapse máš správný klíč!"
 		ELSE:
 			"Truhla je zamčená a nemáš klíč."
+		ENDIF
+	ENDIF
 ```
 
 ---
@@ -1158,6 +1161,9 @@ Tento vzor ukazuje kompletní minihru, ve které dvě postavy spolupracují na �
 	okno_mrize = "malé okénko"
 		room = "cela_a"
 
+	mrizka_straznice = "mřížka do strážnice"
+		room = "laborator"
+
 	dvere_cely = "dubové dveře"
 		room = "cela_a"
 
@@ -1168,11 +1174,12 @@ Tento vzor ukazuje kompletní minihru, ve které dvě postavy spolupracují na �
 
 	[COMMANDS]
 		Prozkoumej malé okénko
-			IF: "player_alchymistka == disabled"
+			IF: "player_alchymistka.state == disabled"
 				SET: "player_alchymistka = enabled"
 				"Skrz mřížku vidíš ve vedlejší laboratoři Alchymistku! Tlačítko postavy v menu začalo pulzovat — můžeš se na ni přepnout."
 			ELSE:
 				"Vidíš do vedlejší laboratoře."
+			ENDIF
 
 		Použij zlatý klíč na dubové dveře
 			IF: "zlaty_klic == opasek"
@@ -1180,31 +1187,34 @@ Tento vzor ukazuje kompletní minihru, ve které dvě postavy spolupracují na �
 				"Odemkl jsi [dubové dveře] zlatým klíčem!"
 			ELSE:
 				"Nemáš u sebe klíč — ten má zatím Alchymistka ve vedlejší místnosti."
+			ENDIF
 
 		Jdi na východ
 			IF: "dvere_otevreny == true"
 				GOTO: "svoboda"
 			ELSE:
 				"Dubové dveře jsou zamčené."
+			ENDIF
 
 [ROOM: laborator]
 	TITLE: "Starobylá laboratoř"
 	[DESCRIPTION]
-		"Stojíš v laboratoři plné baněk. Na stole leží [zlatý klíč] a ve zdi je mřížka do sousední strážnice."
+		"Stojíš v laboratoři plné baněk. Na stole leží [zlatý klíč] a ve zdi je [mřížka do strážnice]."
 
 	[COMMANDS]
 		Vezmi zlatý klíč
 			SET: "zlaty_klic = brasna"
 			"Vzala jsi [zlatý klíč] do své brašny."
 
-		Použij zlatý klíč na Rytíř
+		Použij zlatý klíč na mřížku do strážnice
 			IF: "zlaty_klic == brasna"
 				SET: "zlaty_klic = opasek"
 				"Prostrčila jsi [zlatý klíč] mřížkou přímo Rytíři do jeho opasku!"
 			ELSE:
 				"Nemáš klíč u sebe."
+			ENDIF
 
-		Mluv s Rytířem
+		Mluv na mřížku do strážnice
 			"„Teď se přepni zpátky na mě, odemknu dveře a jsme venku!“"
 			SET: "PLAYER_ACTIVE = player_rytir"
 
