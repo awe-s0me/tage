@@ -1204,7 +1204,7 @@ Tento vzor ukazuje kompletní minihru, ve které dvě postavy spolupracují na �
 			ELSE:
 				"Nemáš klíč u sebe."
 
-		Mluv Rytíř
+		Mluv s Rytířem
 			"„Teď se přepni zpátky na mě, odemknu dveře a jsme venku!“"
 			SET: "PLAYER_ACTIVE = player_rytir"
 
