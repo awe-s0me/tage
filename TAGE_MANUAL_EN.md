@@ -171,7 +171,8 @@ The `SET:` command evaluates expressions using Godot's built-in expression engin
 
 **Practical script examples:**
 ```text
-# Heal with a potion, capped at 100 HP:
+# Heal with a potion, capped at 100 HP (initialize variable first):
+SET: "hp = 60"
 SET: "hp = clamp(hp + randi_range(15, 30), 0, 100)"
 
 # Calculate merchant discount (rounded down):
@@ -447,39 +448,36 @@ The **`ROLL: <speed_px_s> [width_px|width%]`** command smoothly scrolls text fro
 ### Music and Sound Effects (`PLAY_MUSIC`, `STOP_MUSIC`, `PLAY_SOUND`)
 **TAGE** supports background music playback and one-shot sound effects (`.ogg`, `.mp3`, `.wav`). All paths are specified **relative to the game folder** (never use `res://`).
 
-#### `PLAY_MUSIC: "<path>" [optional parameters]`
-Starts background music. Optional parameters follow the path separated by spaces:
-* **`<seconds>`** — smooth *fade-in* duration in seconds (e.g., `2.0` fades in over 2 seconds; starts immediately if omitted).
-* **`loop` / `noloop`** — specifies whether the track loops continuously (`loop` is default) or plays once (`noloop`).
-* **`vol=<number>`** (or `-10dB` / `80%`) — adjusts track volume (e.g., `vol=-6` attenuates music by 6 dB).
+#### `PLAY_MUSIC: "<path>" [volume 0-100] [once]`
+Starts background music (with an automatic 1.5s crossfade). Optional parameters follow the path separated by spaces:
+* **`<0-100>`** — track volume percentage (default `100`).
+* **`once`** (or `noloop`) — plays the track once instead of looping continuously.
 
-#### `STOP_MUSIC: [optional parameters]`
-Stops currently playing background music:
-* **`<seconds>`** — smooth *fade-out* duration in seconds (e.g., `STOP_MUSIC: 1.5`). Stops immediately if omitted.
-* **`async`** — the script does not wait for the fade-out to finish and immediately executes subsequent commands (such as printing room text).
+#### `STOP_MUSIC: [seconds]`
+Stops currently playing background music with a smooth fade-out (runs asynchronously in the background without blocking text):
+* **`<seconds>`** — fade-out duration in seconds (default `1.5`; `0` stops immediately).
 
-#### `PLAY_SOUND: "<path>" [optional parameters]`
+#### `PLAY_SOUND: "<path>" [volume 0-100]`
 Plays a one-shot sound effect concurrently with background music without interrupting it:
-* **`vol=<number>`** — adjusts effect volume (e.g., `vol=-3`).
-* **`wait`** — pauses script execution until the sound effect finishes playing (by default, sound effects play asynchronously while text prints immediately).
+* **`<0-100>`** — sound effect volume percentage (default `100`).
 
 ```text
 [ROOM: mysterious_forest]
 	TITLE: "Dark Woods"
 	[DESCRIPTION]
-		# Start forest ambience with a 2s fade-in, looped, slightly attenuated:
-		PLAY_MUSIC: "sounds/forest_wind.ogg" 2.0 loop vol=-4
+		# Start forest ambience looped at 80% volume:
+		PLAY_MUSIC: "sounds/forest_wind.ogg" 80
 		"You step beneath the canopy of ancient oaks. Wind rustles through the treetops."
 
 	[COMMANDS]
 		Use sharp axe on tree
-			# One-shot axe chop sound (forest music keeps playing):
-			PLAY_SOUND: "sounds/axe_chop.wav"
+			# One-shot axe chop sound at 90% volume (forest music keeps playing):
+			PLAY_SOUND: "sounds/axe_chop.wav" 90
 			"You bury the axe deep into the bark!"
 
 		Go into cave
 			# Smoothly fade out outdoor music while transitioning underground:
-			STOP_MUSIC: 1.5 async
+			STOP_MUSIC: 1.5
 			GOTO: "deep_cave"
 ```
 ---
@@ -558,7 +556,7 @@ Plays a one-shot sound effect concurrently with background music without interru
 * **`GOTO: "room_id"`** — Moves the active character to the target room (including teleporting to coordinates `"x_y_z"`) and immediately prints its description (works both inside `[COMMANDS]` responses and at the end of intro sequences inside `[DESCRIPTION]`, e.g., transitioning automatically from `start_room` into the first playable location).
 * **`MOVE: "<direction>"`** — Relative 1-step movement on an `x_y_z` coordinate grid. Supports 8 planar directions (`north`/`n`, `northeast`/`ne`, `east`/`e`, `southeast`/`se`, `south`/`s`, `southwest`/`sw`, `west`/`w`, `northwest`/`nw`) and vertical movement (`up`/`u`, `down`/`d`). When `DEFAULT_GRID` is not active, the engine automatically verifies that the target room exists and prevents stepping out of bounds.
 * **`SET: "expression"`** — Sets a variable (`SET: "key_found = true"`), moves an item (`SET: "old_key = pocket"` or `SET: "old_key.room = hidden"`), modifies object, character, container, or action properties (`backpack.size = 0`, `LOOK.ink = "#ff0000"`, `PLAYER_ACTIVE = player_rat`), or evaluates math (`+=`, `-=`, `*=`, `/=`, `randi_range(1, 6)`).
-* **`IF: "condition"` / `ELIF: "condition"` / `ELSE:` / `ENDIF`** — Indented conditional branching closed with `ENDIF` (`==`, `!=`, `<`, `>`, `<=`, `>=`, `AND`, `OR`, `NOT`, parentheses).
+* **`IF: "condition"` / `ELIF: "condition"` / `ELSE:` / `ENDIF`** — Indented conditional branching closed with `ENDIF` (`==`, `!=`, `<`, `>`, `<=`, `>=`, `AND` or `OR` per line; combine mixed logic using nested `IF:` / `ENDIF` blocks).
   * **Built-in State Variables in Conditions:** In addition to custom variables, conditions can directly evaluate `CURRENT_ROOM` (current room ID), `CURRENT_PLAYER` (active character ID), `step_counter`, `gold_counter`, and `pos_x`, `pos_y`, `pos_z`, `play_time`, `idle_time_elapsed`, and `room_time_elapsed`.
 * **`WAIT: <seconds> [skip]`** — Pauses script execution. **`WAIT: 0`** waits for a mouse click or `Space`; adding `skip` allows the player to skip a timed pause.
 * **`CLS`** — Clears existing text from the story console (inside a `SUBS:` block, hides the current subtitle).
@@ -677,14 +675,15 @@ In **TAGE**, you can combine two multi-character playstyles:
 	player_rat = "Rat Spirit"
 		room = "starting_cell"
 		color = "#a6e22e"
-		state = "unknown"
+		state = "enabled"
 
 [COMMANDS]
 	# Unlocking a locked character from afar:
 	Examine bars
-		IF: "player_thief == disabled"
+		IF: "player_thief.state == disabled"
 			SET: "player_thief = enabled"
 			"Through the bars you spot the Thief in the corridor — you can now switch to her!"
+		ENDIF
 
 	# Immediate control handoff during conversation:
 	Talk Rat Spirit
@@ -836,17 +835,19 @@ For a classic book-style presentation on chapter or room introductions, **TAGE**
 
 ---
 
-### Use Case 8: Building Conditions Properly (`IF:` / `ELSE:`)
-Inside `IF: "..."`, you can combine any number of checks across variables, item locations, and character states.
+### Use Case 8: Building Conditions Properly (`IF:` / `ELIF:` / `ELSE:` / `ENDIF`)
+Inside `IF: "..."` and `ELIF: "..."`, you can chain checks using `AND` or `OR` (use either `AND` or `OR` on a single line; combine both via nested `IF:` blocks):
 
 * **Comparisons:** `==` (equals), `!=` (not equals), `<`, `>`, `<=`, `>=`
-* **Logical operators:** `AND`, `OR`, `NOT`
-* **Parentheses `(...)`:** Always group expressions with parentheses whenever mixing `AND` and `OR` in the same condition!
+* **Logical operators:** `AND`, `OR`
 
 ```text
-# 1. Check whether the player holds an item (in any assigned container) or it is in the room:
-IF: "(axe == pockets OR axe == backpack) AND whetstone == backpack"
-	"You have both the axe and the whetstone ready for sharpening."
+# 1. Check whether the player holds an item (in any assigned container) and another item:
+IF: "axe == pockets OR axe == backpack"
+	IF: "whetstone == backpack"
+		"You have both the axe and the whetstone ready for sharpening."
+	ENDIF
+ENDIF
 
 # 2. Combine multiple conditions (currency, quest state, and character location):
 IF: "gold_counter >= 10 AND guard_bribed == false AND player_prisoner == guarded_block"
@@ -854,19 +855,19 @@ IF: "gold_counter >= 10 AND guard_bribed == false AND player_prisoner == guarded
 	SET: "guard_bribed = true"
 	"You bribe the guard."
 
-# 3. Check playable character state (enabled / disabled / unknown):
-IF: "player_thief == enabled AND lockpick == backpack"
+# 3. Check playable character state (always via .state: enabled / disabled / unknown):
+IF: "player_thief.state == enabled AND lockpick == backpack"
 	"The Thief is ready and carrying the lockpick."
 
-# 4. Multi-stage branching (nested IF / ELSE):
+# 4. Multi-stage branching using IF / ELIF / ELSE / ENDIF:
 Examine chest
 	IF: "chest_open == true"
 		"The chest is already wide open."
+	ELIF: "golden_key == pockets"
+		"The chest is locked, but you have the right key in your pocket!"
 	ELSE:
-		IF: "golden_key == pockets"
-			"The chest is locked, but you have the right key in your pocket!"
-		ELSE:
-			"The chest is locked and you don't have the key."
+		"The chest is locked and you don't have the key."
+	ENDIF
 ```
 
 ---
@@ -1158,6 +1159,9 @@ This template demonstrates a complete mini-game in which two characters cooperat
 	barred_window = "small barred window"
 		room = "cell_a"
 
+	guardhouse_grate = "guardhouse grate"
+		room = "laboratory"
+
 	cell_door = "oak door"
 		room = "cell_a"
 
@@ -1168,11 +1172,12 @@ This template demonstrates a complete mini-game in which two characters cooperat
 
 	[COMMANDS]
 		Examine small barred window
-			IF: "player_alchemist == disabled"
+			IF: "player_alchemist.state == disabled"
 				SET: "player_alchemist = enabled"
 				"Through the grate you spot the Alchemist in the next laboratory! The character button in the menu is now pulsing — you can switch to her."
 			ELSE:
 				"You look into the adjacent laboratory."
+			ENDIF
 
 		Use golden key on oak door
 			IF: "golden_key == belt"
@@ -1180,31 +1185,34 @@ This template demonstrates a complete mini-game in which two characters cooperat
 				"You unlock the [oak door] with the golden key!"
 			ELSE:
 				"You don't have the key — the Alchemist still has it in the next room."
+			ENDIF
 
 		Go east
 			IF: "door_unlocked == true"
 				GOTO: "freedom"
 			ELSE:
 				"The oak door is locked."
+			ENDIF
 
 [ROOM: laboratory]
 	TITLE: "Ancient Laboratory"
 	[DESCRIPTION]
-		"You stand in a laboratory cluttered with flasks. Resting on the table is a [golden key], and set into the wall is a grate overlooking the neighboring guardhouse."
+		"You stand in a laboratory cluttered with flasks. Resting on the table is a [golden key], and set into the wall is a [guardhouse grate] overlooking the neighboring guardhouse."
 
 	[COMMANDS]
 		Take golden key
 			SET: "golden_key = satchel"
 			"You take the [golden key] and place it in your satchel."
 
-		Use golden key on the Knight
+		Use golden key on guardhouse grate
 			IF: "golden_key == satchel"
 				SET: "golden_key = belt"
 				"You slip the [golden key] through the grate directly onto the Knight's belt!"
 			ELSE:
 				"You don't have the key with you."
+			ENDIF
 
-		Talk to Knight
+		Talk to guardhouse grate
 			"\"Now switch back to me — I'll unlock the door and we're out of here!\""
 			SET: "PLAYER_ACTIVE = player_knight"
 
