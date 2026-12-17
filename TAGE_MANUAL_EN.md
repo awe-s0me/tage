@@ -686,7 +686,7 @@ In **TAGE**, you can combine two multi-character playstyles:
 		ENDIF
 
 	# Immediate control handoff during conversation:
-	Talk Rat Spirit
+	Talk to Rat Spirit
 		"\"Squeak! I'll slip through the crack under the door and unlock it from the other side.\""
 		SET: "PLAYER_ACTIVE = player_rat"
 ```
@@ -856,15 +856,15 @@ IF: "gold_counter >= 10 AND guard_bribed == false AND player_prisoner == guarded
 	"You bribe the guard."
 
 # 3. Check playable character state (always via .state: enabled / disabled / unknown):
-IF: "player_thief.state == enabled AND lockpick == backpack"
-	"The Thief is ready and carrying the lockpick."
+IF: "player_thief.state == enabled AND NOT guard_awake"
+	"The Thief is ready and the guard is asleep."
 
 # 4. Multi-stage branching using IF / ELIF / ELSE / ENDIF:
 Examine chest
 	IF: "chest_open == true"
 		"The chest is already wide open."
-	ELIF: "golden_key == pockets"
-		"The chest is locked, but you have the right key in your pocket!"
+	ELIF: "golden_key == pockets OR lockpick == pockets"
+		"The chest is locked, but you have a tool to open it!"
 	ELSE:
 		"The chest is locked and you don't have the key."
 	ENDIF
@@ -1212,7 +1212,7 @@ This template demonstrates a complete mini-game in which two characters cooperat
 				"You don't have the key with you."
 			ENDIF
 
-		Talk to guardhouse grate
+		Talk into guardhouse grate
 			"\"Now switch back to me — I'll unlock the door and we're out of here!\""
 			SET: "PLAYER_ACTIVE = player_knight"
 
