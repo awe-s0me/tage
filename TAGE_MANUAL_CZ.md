@@ -687,12 +687,12 @@ V **TAGE** můžete kombinovat dva styly hraní za více postav:
 	# Odemčení zamčené postavy na dálku:
 	Prozkoumej mříže
 		IF: "player_zlodej.state == disabled"
-			SET: "player_zlodej = enabled"
+			SET: "player_zlodej.state = enabled"
 			"Skrz mříže zahlédneš v chodbě Zlodějku — nyní se na ni můžeš přepnout!"
 		ENDIF
 
-	# Okamžité předání řízení v rozhovoru:
-	Mluv Krysí duch
+	# Okamžité předání řízení v rozhovoru (engine automaticky rozpozná vyskloňované jméno):
+	Mluv s Krysím duchem
 		"„Písk! Protáhnu se škvírou pod dveřmi a otevřu ti z druhé strany.“"
 		SET: "PLAYER_ACTIVE = player_krysar"
 ```
@@ -855,15 +855,15 @@ IF: "gold_counter >= 10 AND hlidac_podplacen == false AND player_vezen == hlidan
 	"Podplatil jsi hlídače."
 
 # 3. Kontrola stavu hratelné postavy (vždy přes .state: enabled / disabled / unknown):
-IF: "player_zlodej.state == enabled AND paklic == batoh"
-	"Zlodějka je připravená a má u sebe paklíč."
+IF: "player_zlodej.state == enabled AND NOT strazny_vzhuru"
+	"Zlodějka je připravená a strážný spí."
 
 # 4. Vícestupňové rozhodování pomocí IF / ELIF / ELSE / ENDIF:
 Prozkoumej truhlu
 	IF: "truhla_otevrena == true"
 		"Truhla už je dokořán."
-	ELIF: "zlaty_klic == kapsy"
-		"Truhla je zamčená, ale v kapse máš správný klíč!"
+	ELIF: "zlaty_klic == kapsy OR paklic == kapsy"
+		"Truhla je zamčená, ale máš u sebe nástroj k jejímu otevření!"
 	ELSE:
 		"Truhla je zamčená a nemáš klíč."
 	ENDIF
@@ -1212,7 +1212,7 @@ Tento vzor ukazuje kompletní minihru, ve které dvě postavy spolupracují na �
 				"Nemáš klíč u sebe."
 			ENDIF
 
-		Mluv na mřížku do strážnice
+		Mluv do mřížky do strážnice
 			"„Teď se přepni zpátky na mě, odemknu dveře a jsme venku!“"
 			SET: "PLAYER_ACTIVE = player_rytir"
 
