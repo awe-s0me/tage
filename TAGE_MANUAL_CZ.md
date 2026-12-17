@@ -1,6 +1,6 @@
 > **[🇬🇧 English Manual](TAGE_MANUAL_EN.md)** | **[🇨🇿 Český manuál](TAGE_MANUAL_CZ.md)** | **[⬅️ Back to README](README.md)**
 
-# TAGE ENGINE — UŽIVATELSKÝ A AUTORSKÝ MANUÁL (v1.0.2)
+# TAGE ENGINE — UŽIVATELSKÝ A AUTORSKÝ MANUÁL (v1.1.0)
 **Text Adventure Game Engine (LucasArts Edition)**
 
 ---
@@ -534,6 +534,9 @@ Přehraje jednorázový zvukový efekt souběžně s hudbou na pozadí, aniž by
 | **`TEXT_MSG_LOADED`** | Hláška po načtení hry (podporuje značku `{slot}`). | `"Game loaded successfully. [{slot}]"` |
 | **`TEXT_MSG_QUICKSAVED`** | Hláška po rychlém uložení `F5` (podporuje značku `{slot}`). | `"Quick save completed: [{slot}]"` |
 | **`TEXT_MSG_QUICKLOADED`** | Hláška po rychlém načtení `F6` (podporuje značku `{slot}`). | `"Quick load completed: [{slot}]"` |
+| **`CLS_AFTER_GOTO_MOVE`** | `"on"` / `"off"` — Automaticky vymaže konzoli příběhu (`CLS`) při přechodu přes `GOTO` nebo `MOVE`. | `"off"` |
+| **`TEXT_MSG_DIZZY`** | Hláška zobrazená při zakopnutí / ztrátě směru během aktivní dezorientace (`dizzy_steps > 0`). | `""` *(tichý efekt)* |
+| **`TEXT_MSG_DIZZY_END`** | Hláška zobrazená v okamžiku, kdy dezorientace vyprší (`dizzy_steps` klesne na `0`). | `""` *(tichý konec)* |
 | **`TEXT_FULL_INVENTORY`** | Výchozí hláška při pokusu vložit předmět do plného inventáře. | `"Your inventory is full."` |
 | **`PLAYER_ACTIVE`** | ID výchozí aktivní postavy ze sekce `[OBJECTS]` (např. `"player_vezen"`). | *(první `player_*`)* |
 | **`IDLE_TIME`** | Čas nečinnosti v sekundách, po kterém se spustí událost `ON_IDLE` (`0` = vypnuto). | `"0"` |
@@ -558,7 +561,8 @@ Přehraje jednorázový zvukový efekt souběžně s hudbou na pozadí, aniž by
 
 ### Dějové a řídicí příkazy (`[DESCRIPTION]`, `[COMMANDS]`, `[ALL]`, `[CUTSCENE]`)
 
-* **`GOTO: "id_mistnosti"`** — Přemístí aktivní postavu do cílové místnosti a okamžitě vypíše její popis (funguje jak v reakcích pod `[COMMANDS]`, tak na konci úvodních sekvencí uvnitř `[DESCRIPTION]`, např. pro automatický přechod ze `start_room` do první herní lokace).
+* **`GOTO: "id_mistnosti"`** — Přemístí aktivní postavu do cílové místnosti (včetně teleportace na souřadnice `"x_y_z"`) a okamžitě vypíše její popis (funguje jak v reakcích pod `[COMMANDS]`, tak na konci úvodních sekvencí uvnitř `[DESCRIPTION]`, např. pro automatický přechod ze `start_room` do první herní lokace).
+* **`MOVE: "<směr>"`** — Relativní pohyb o 1 pole na souřadnicové síti `x_y_z`. Podporuje 8 rovinných směrů (`north`/`n`, `northeast`/`ne`, `east`/`e`, `southeast`/`se`, `south`/`s`, `southwest`/`sw`, `west`/`w`, `northwest`/`nw`) a vertikální pohyb (`up`/`u`, `down`/`d`). Pokud není aktivní `DEFAULT_GRID`, engine automaticky zkontroluje existenci cílové místnosti a nepustí hráče mimo mapu.
 * **`SET: "vyraz"`** — Nastaví proměnnou (`SET: "klic_nalezen = true"`), přesune předmět (`SET: "stary_klic = v_kapse"` nebo `SET: "stary_klic.room = hidden"`), upraví vlastnosti objektů, postav, inventářů a akcí (`batoh.size = 0`, `LOOK.ink = "#ff0000"`, `PLAYER_ACTIVE = player_krysar`) nebo provede výpočet (`+=`, `-=`, `*=`, `/=`, `randi_range(1, 6)`).
 * **`IF: "podminka"` / `ELIF: "podminka"` / `ELSE:` / `ENDIF`** — Odsazené větvení děje ukončené klíčovým slovem `ENDIF` (`==`, `!=`, `<`, `>`, `<=`, `>=`, `AND`, `OR`, `NOT`, kulaté závorky).
   * **Vestavěné stavové proměnné v podmínkách:** Kromě vlastních proměnných můžete v podmínkách přímo testovat také `CURRENT_ROOM` (ID aktuální místnosti), `CURRENT_PLAYER` (ID aktivní postavy), `step_counter`, `gold_counter` a `pos_x`, `pos_y`, `pos_z`, `play_time`, `idle_time_elapsed` a `room_time_elapsed`.
@@ -942,23 +946,26 @@ Engine hlídá dva nezávislé časovače v sekundách:
 
 ---
 
-## KAPITOLA 10: Pokročilé mechaniky (Gridové mapy a Režim opilosti)
+## KAPITOLA 10: Pokročilé mechaniky (Gridové mapy a Režim dezorientace)
 
 Kromě klasických propojených místností nabízí **TAGE** dva vestavěné systémy pro bludiště, rozlehlé světy a stavové efekty postavy.
 
-### 3D Gridové mapy (`DEFAULT_GRID`)
-Pokud tvoříte les, poušť, podzemní bludiště nebo vícepatrovou budovu, nemusíte psát desítky samostatných místností. Stačí v `[SETTINGS]` zapnout **`DEFAULT_GRID`** a vytvořit jedinou šablonovou místnost `[ROOM: default_grid]`.
+### 3D Gridové mapy (`DEFAULT_GRID` a relativní pohyb `MOVE:`)
+Pokud tvoříte les, poušť, podzemní bludiště nebo vícepatrovou budovu, můžete místnosti propojovat pomocí souřadnicových ID **`x_y_z`** (např. `"0_0_0"`, `"1_0_0"`, `"-1_2_0"`) a příkazu **`MOVE:`**.
 
-* **Aktivace v `[SETTINGS]`:**
-  ```text
-  DEFAULT_GRID: "0 0 0"
-  ```
-  *(Nastaví výchozí souřadnice `pos_x = 0`, `pos_y = 0`, `pos_z = 0`.)*
+* **Dva způsoby použití:**
+  1. **Pevně definované místnosti `[ROOM: x_y_z]`:** Definujete jen existující místnosti mapy (např. `0_0_0` až `1_1_0`). Engine před každým krokem `MOVE:` automaticky ověří, zda cílová místnost existuje — hráč tak nikdy nemůže vykročit mimo mapu.
+  2. **Nekonečná šablona `DEFAULT_GRID`:** Pokud v `[SETTINGS]` zapnete `DEFAULT_GRID: "0 0 0"` a vytvoříte šablonovou místnost `[ROOM: default_grid]`, můžete se volně pohybovat po celém prostoru bez psaní jednotlivých místností (hranice si pak hlídáte podmínkami `IF:`).
 
-* **Použití v `[ROOM: default_grid]`:**
-  * Engine automaticky sleduje systémové proměnné **`pos_x`**, **`pos_y`** a **`pos_z`** a podle směru pohybu (`sever`, `jih`, `východ`, `západ`, `nahoru`, `dolů`) je sám přepočítává.
+* **Podporované směry v `MOVE:` (posun o 1 pole):**
+  * **Hlavní světové strany:** `"north"` (`"n"`), `"south"` (`"s"`), `"east"` (`"e"`), `"west"` (`"w"`)
+  * **Úhlopříčné směry:** `"northeast"` (`"ne"`), `"northwest"` (`"nw"`), `"southeast"` (`"se"`), `"southwest"` (`"sw"`)
+  * **Vertikální pohyb (osa Z):** `"up"` (`"u"`), `"down"` (`"d"`)
+  * *(Poznámka: Pro skoky o více polí nebo teleportaci použijte příkaz `GOTO: "2_0_0"`.)*
+
+* **Použití souřadnic v podmínkách a textu:**
+  * Engine automaticky udržuje systémové proměnné **`pos_x`**, **`pos_y`** a **`pos_z`**.
   * Předměty můžete v `[OBJECTS]` umístit přímo na konkrétní souřadnici, např. `room = "2_-1_0"` (X=2, Y=-1, Z=0).
-  * V `[DESCRIPTION]` nebo `[COMMANDS]` můžete reagovat na konkrétní místa pomocí podmínek:
     ```text
     [ROOM: default_grid]
     	TITLE: "Temný hvozd"
@@ -966,28 +973,30 @@ Pokud tvoříte les, poušť, podzemní bludiště nebo vícepatrovou budovu, ne
     		IF: "pos_x == 2 AND pos_y == -1"
     			"Stojíš u staré kamenné studny uprostřed lesa."
     		ELSE:
-    			"Všude kolem tebe jsou jen husté stromy (souřadnice [pos_x], [pos_y])."
+    			"Všude kolem tebe jsou jen husté stromy (souřadnice [[pos_x], [pos_y]])."
     ```
-  * *Tip:* Kdykoliv můžete z gridové mapy vstoupit do klasické pojmenované místnosti (např. `GOTO: "chata_v_lese"`) a naopak.
 
 ---
 
-### Vestavěný režim opilosti / závratě (`drunk_mode`)
-Engine obsahuje nativní simulaci dezorientace (např. po vypití alkoholu, zásahu omračujícím kouzlem nebo otravě).
+### Vestavěný režim dezorientace / závratě (`dizzy_mode`)
+Engine obsahuje nativní simulaci ztráty orientace (např. po vypití alkoholu, zásahu omračujícím kouzlem, otravě, úžehu nebo v husté mlze).
 
 * **Systémové proměnné:**
-  * **`drunk_steps`** — počet zbývajících tahů/kroků, po které efekt trvá (při každém kroku se automaticky snižuje o `1`).
-  * **`drunk_chance`** — procentuální šance (`0` až `100`), že postava při pokusu o chůzi zabloudí jiným směrem.
-  * **`drunk_mode`** — typ efektu (`"random"` = náhodný směr, `"reverse"` = opačný směr).
-* **Lokalizační klíč v `[SETTINGS]`:**
+  * **`dizzy_steps`** — počet zbývajících tahů/kroků, po které efekt trvá (při každém kroku `MOVE:` se automaticky snižuje o `1`).
+  * **`dizzy_chance`** — procentuální šance (`0` až `100`), že postava při pokusu o chůzi zabloudí jiným směrem.
+  * **`dizzy_mode`** — typ efektu (`"random"` = náhodný směr, `"reverse"` = opačný směr).
+* **Lokalizační klíče v `[SETTINGS]` (lze měnit i za běhu hry přes `SET:`):**
   * `TEXT_MSG_DIZZY: "Zatočila se ti hlava a vrávoravě jsi vykročil úplně jinam..."`
+  * `TEXT_MSG_DIZZY_END: "Hlava se ti konečně projasnila."`
 
 ```text
-# Příklad použití u korbelu piva:
+# Příklad použití u korbelu piva (lze obdobně použít pro mlhu, otravu či úžeh):
 Vypij korbel piva
-	SET: "drunk_steps = 5"
-	SET: "drunk_chance = 75"
-	SET: "drunk_mode = random"
+	SET: "TEXT_MSG_DIZZY = Zatočila se ti hlava a vykročil jsi jinam..."
+	SET: "TEXT_MSG_DIZZY_END = Vystřízlivěl jsi."
+	SET: "dizzy_steps = 5"
+	SET: "dizzy_chance = 75"
+	SET: "dizzy_mode = random"
 	"Vypil jsi silné trpasličí pivo až do dna. Svět kolem tebe se začal lehce houpat!"
 ```
 
@@ -1206,5 +1215,5 @@ Tento vzor ukazuje kompletní minihru, ve které dvě postavy spolupracují na �
 ```
 
 ---
-**TAGE — Text Adventure Game Engine (v1.0.2)**  
+**TAGE — Text Adventure Game Engine (v1.1.0)**  
 Autor: **awe-s0me** | Web & Releases: [https://github.com/awe-s0me/tage](https://github.com/awe-s0me/tage) | Issues: [https://github.com/awe-s0me/tage/issues](https://github.com/awe-s0me/tage/issues)
