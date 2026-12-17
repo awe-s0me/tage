@@ -13,7 +13,7 @@
 ### ✨ Key Features
 
 * **100% Portable (No Installation):** The entire engine is packed into a single `TAGE.exe` file. All settings (`tage.cfg`) and save files (`saves/`) are stored directly inside the program folder.
-* **Built-in Script Editor (`Ctrl + F12`):** Write and edit game scripts (`.tagesrc`) live while the game is running, featuring a collapsible **Sections Outline (`☰`)**, live **Objects & Variables Panel (`{x}`)** (left-click to jump, right-click to insert), translucent **nested block highlighting**, hover color previews, **Word Wrap (`↩`)** with visual wrap indicators, live cursor position (`Line / Col`), syntax highlighting, context-aware code completion (`Ctrl + Space`), smart auto-formatting (`Ctrl + Shift + F`, supporting `ENDIF`, `ENDROLL`, and `"""` paragraph wrapping), and an integrated reference manual.
+* **Built-in Script Editor (`Ctrl + F12`):** Write and edit game scripts (`.tagesrc`) live while the game is running, featuring a collapsible **Sections Outline (`☰`)**, live **Objects & Variables Panel (`{x}`)** (left-click to jump, right-click to insert), translucent **nested block highlighting**, hover color previews, **Word Wrap (`↩`)** with visual wrap indicators, live cursor position (`Line / Col`), syntax highlighting, context-aware code completion (`Ctrl + Space`), smart auto-formatting (`Ctrl + Shift + F`, supporting `ENDIF`, `ENDROLL`, and `"""` paragraph wrapping), real-time script validation, and an integrated reference manual.
 * **Live Inspector (`Ctrl + F11`):** Real-time inspection and editing of game variables, room states, objects, and inventory during testing.
 * **Flexible Layouts & Display Modes:** Supports pure text mode (`txt`), side-by-side and top artwork (`side_r`, `side_l`, `top`), full-background visuals (`bg`, `full`), and dynamic `DISPLAY_MODE` switching (`normal`, `monochrome`, and blue-tinted `night` mode) at runtime.
 * **Visual Graph Export (`🗺 yEd`):** Export your entire script with one click into two `.graphml` diagrams for **yEd / yEd Live** — a complete logic & variable dependency graph (`*_logic_map.graphml`) and a clean world geography map (`*_world_map.graphml`).
@@ -22,13 +22,13 @@
 
 ### 🚀 Quick Start (Windows x64)
 
-1. Download **`TAGE_v1.0.2_Win64.zip`** from **[Releases](https://github.com/awe-s0me/tage/releases)**.
+1. Download **`TAGE_v1.1.0_Win64.zip`** from **[Releases](https://github.com/awe-s0me/tage/releases)**.
 2. Extract the archive into any folder.
 3. Run **`TAGE.exe`**.
 
 #### Distribution Folder Structure
 ```text
-TAGE_v1.0.2/
+TAGE_v1.1.0/
 ├── TAGE.exe             # Main executable (engine + built-in editor)
 ├── TAGE_MANUAL_EN.md    # Complete English authoring manual and syntax reference
 ├── TAGE_MANUAL_CZ.md    # Complete Czech authoring manual and syntax reference
@@ -91,7 +91,7 @@ Copyright © 2026 **awe-s0me**
 ### ✨ Hlavní funkce
 
 * **100% Portable (bez instalace):** Celý engine je zabalený v jediném souboru `TAGE.exe`. Veškerá konfigurace (`tage.cfg`) i uložené pozice (`saves/`) se ukládají přímo do složky programu.
-* **Integrovaný Script Editor (`Ctrl + F12`):** Psaní a úprava herních skriptů (`.tagesrc`) přímo za běhu hry, včetně sbalitelné **Osnovy sekcí (`☰`)**, živého **panelu Objektů a Proměnných (`{x}`)** (levý klik skočí na řádek, pravý klik vloží do kódu), průsvitného **barevného zvýraznění vnořených bloků**, náhledu barev po najetí myší, **zalamování řádků (`↩`)** s vizuálním označením zlomů, ukazatele pozice kurzoru (`Line / Col`), zvýrazňování syntaxe, kontextového našeptávače (`Ctrl + Space`), chytrého formátování (`Ctrl + Shift + F`, s podporou `ENDIF`, `ENDROLL` a zalamování odstavců v `"""`) a vestavěné referenční příručky.
+* **Integrovaný Script Editor (`Ctrl + F12`):** Psaní a úprava herních skriptů (`.tagesrc`) přímo za běhu hry, včetně sbalitelné **Osnovy sekcí (`☰`)**, živého **panelu Objektů a Proměnných (`{x}`)** (levý klik skočí na řádek, pravý klik vloží do kódu), průsvitného **barevného zvýraznění vnořených bloků**, náhledu barev po najetí myší, **zalamování řádků (`↩`)** s vizuálním označením zlomů, ukazatele pozice kurzoru (`Line / Col`), zvýrazňování syntaxe, kontextového našeptávače (`Ctrl + Space`), chytrého formátování (`Ctrl + Shift + F`, s podporou `ENDIF`, `ENDROLL` a zalamování odstavců v `"""`), živé kontroly chyb a vestavěné referenční příručky.
 * **Live Inspector (`Ctrl + F11`):** Živý náhled a úprava herních proměnných, stavů místností, předmětů a inventáře při testování.
 * **Flexibilní rozvržení a režimy zobrazení:** Podpora čistě textového režimu (`txt`), zobrazení obrázků vedle textu či nahoře (`side_r`, `side_l`, `top`), celoplošného pozadí (`bg`, `full`) i přepínání celého enginu mezi plnými barvami (`normal`), stupni šedi (`monochrome`) a tmavým nočním režimem (`night`).
 * **Export grafů hry (`🗺 yEd`):** Jedním kliknutím vygeneruje dva `.graphml` diagramy pro **yEd / yEd Live** — kompletní logickou mapu příkazů, podmínek `IF` a vazeb `SET` (`*_logic_map.graphml`) i čistou geografickou mapu místností a cest (`*_world_map.graphml`).
@@ -100,13 +100,13 @@ Copyright © 2026 **awe-s0me**
 
 ### 🚀 Rychlý start (Windows x64)
 
-1. Stáhněte archiv **`TAGE_v1.0.2_Win64.zip`** ze sekce **[Releases](https://github.com/awe-s0me/tage/releases)**.
+1. Stáhněte archiv **`TAGE_v1.1.0_Win64.zip`** ze sekce **[Releases](https://github.com/awe-s0me/tage/releases)**.
 2. Rozbalte archiv do libovolné složky.
 3. Spusťte **`TAGE.exe`**.
 
 #### Struktura distribuční složky
 ```text
-TAGE_v1.0.2/
+TAGE_v1.1.0/
 ├── TAGE.exe             # Hlavní program (engine + integrovaný editor)
 ├── TAGE_MANUAL_EN.md    # Kompletní anglická dokumentace a referenční příručka
 ├── TAGE_MANUAL_CZ.md    # Kompletní česká dokumentace a referenční příručka
