@@ -1,6 +1,6 @@
 > **[🇬🇧 English Manual](TAGE_MANUAL_EN.md)** | **[🇨🇿 Český manuál](TAGE_MANUAL_CZ.md)** | **[⬅️ Back to README](README.md)**
 
-# TAGE ENGINE — USER & AUTHORING MANUAL (v1.0.2)
+# TAGE ENGINE — USER & AUTHORING MANUAL (v1.1.0)
 **Text Adventure Game Engine (LucasArts Edition)**
 
 ---
@@ -528,6 +528,9 @@ Plays a one-shot sound effect concurrently with background music without interru
 | **`TEXT_MSG_LOADED`** | Load confirmation message (supports `{slot}` placeholder). | `"Game loaded successfully. [{slot}]"` |
 | **`TEXT_MSG_QUICKSAVED`** | Quick save (`F5`) message (supports `{slot}` placeholder). | `"Quick save completed: [{slot}]"` |
 | **`TEXT_MSG_QUICKLOADED`** | Quick load (`F6`) message (supports `{slot}` placeholder). | `"Quick load completed: [{slot}]"` |
+| **`CLS_AFTER_GOTO_MOVE`** | `"on"` / `"off"` — Automatically clears the story console (`CLS`) upon `GOTO` or `MOVE`. | `"off"` |
+| **`TEXT_MSG_DIZZY`** | Message displayed when stumbling off-course during active disorientation (`dizzy_steps > 0`). | `""` *(silent stumble)* |
+| **`TEXT_MSG_DIZZY_END`** | Message displayed the moment disorientation wears off (`dizzy_steps` reaches `0`). | `""` *(silent recovery)* |
 | **`TEXT_FULL_INVENTORY`** | Default message when attempting to add an item to a full container. | `"Your inventory is full."` |
 | **`PLAYER_ACTIVE`** | ID of the default active character from `[OBJECTS]` (e.g., `"player_prisoner"`). | *(first `player_*`)* |
 | **`IDLE_TIME`** | Inactivity time in seconds before `ON_IDLE` triggers (`0` = disabled). | `"0"` |
@@ -552,7 +555,8 @@ Plays a one-shot sound effect concurrently with background music without interru
 
 ### Flow and Control Commands (`[DESCRIPTION]`, `[COMMANDS]`, `[ALL]`, `[CUTSCENE]`)
 
-* **`GOTO: "room_id"`** — Moves the active character to the target room and immediately prints its description (works both inside `[COMMANDS]` responses and at the end of intro sequences inside `[DESCRIPTION]`, e.g., transitioning automatically from `start_room` into the first playable location).
+* **`GOTO: "room_id"`** — Moves the active character to the target room (including teleporting to coordinates `"x_y_z"`) and immediately prints its description (works both inside `[COMMANDS]` responses and at the end of intro sequences inside `[DESCRIPTION]`, e.g., transitioning automatically from `start_room` into the first playable location).
+* **`MOVE: "<direction>"`** — Relative 1-step movement on an `x_y_z` coordinate grid. Supports 8 planar directions (`north`/`n`, `northeast`/`ne`, `east`/`e`, `southeast`/`se`, `south`/`s`, `southwest`/`sw`, `west`/`w`, `northwest`/`nw`) and vertical movement (`up`/`u`, `down`/`d`). When `DEFAULT_GRID` is not active, the engine automatically verifies that the target room exists and prevents stepping out of bounds.
 * **`SET: "expression"`** — Sets a variable (`SET: "key_found = true"`), moves an item (`SET: "old_key = pocket"` or `SET: "old_key.room = hidden"`), modifies object, character, container, or action properties (`backpack.size = 0`, `LOOK.ink = "#ff0000"`, `PLAYER_ACTIVE = player_rat`), or evaluates math (`+=`, `-=`, `*=`, `/=`, `randi_range(1, 6)`).
 * **`IF: "condition"` / `ELIF: "condition"` / `ELSE:` / `ENDIF`** — Indented conditional branching closed with `ENDIF` (`==`, `!=`, `<`, `>`, `<=`, `>=`, `AND`, `OR`, `NOT`, parentheses).
   * **Built-in State Variables in Conditions:** In addition to custom variables, conditions can directly evaluate `CURRENT_ROOM` (current room ID), `CURRENT_PLAYER` (active character ID), `step_counter`, `gold_counter`, and `pos_x`, `pos_y`, `pos_z`, `play_time`, `idle_time_elapsed`, and `room_time_elapsed`.
@@ -942,23 +946,26 @@ The engine tracks two independent timers in seconds:
 
 ---
 
-## CHAPTER 10: Advanced Mechanics (3D Grid Maps and Drunk Mode)
+## CHAPTER 10: Advanced Mechanics (3D Grid Maps and Disorientation Mode)
 
 Alongside classic interconnected rooms, **TAGE** includes two built-in systems for mazes, open terrains, and character status effects.
 
-### 3D Grid Maps (`DEFAULT_GRID`)
-When building a forest, desert, underground maze, or multi-story building, you do not need to write dozens of separate room blocks. Simply enable **`DEFAULT_GRID`** in `[SETTINGS]` and create a single template room `[ROOM: default_grid]`.
+### 3D Grid Maps (`DEFAULT_GRID` and Relative `MOVE:`)
+When building a forest, desert, underground maze, or multi-story building, you can connect rooms using coordinate IDs **`x_y_z`** (e.g., `"0_0_0"`, `"1_0_0"`, `"-1_2_0"`) and the **`MOVE:`** command.
 
-* **Activation in `[SETTINGS]`:**
-  ```text
-  DEFAULT_GRID: "0 0 0"
-  ```
-  *(Sets starting coordinates `pos_x = 0`, `pos_y = 0`, `pos_z = 0`.)*
+* **Two ways to build grid maps:**
+  1. **Explicitly defined rooms `[ROOM: x_y_z]`:** Define only the rooms that exist on your map (e.g., `0_0_0` through `1_1_0`). Before every `MOVE:` step, the engine automatically verifies that the target coordinate room exists — preventing players from ever stepping out of bounds.
+  2. **Infinite template `DEFAULT_GRID`:** If you enable `DEFAULT_GRID: "0 0 0"` in `[SETTINGS]` and define `[ROOM: default_grid]`, the player can move freely across open coordinates without writing individual rooms (you can enforce boundaries via `IF:` conditions).
 
-* **Usage in `[ROOM: default_grid]`:**
-  * The engine automatically tracks system variables **`pos_x`**, **`pos_y`**, and **`pos_z`** and updates them as the player moves (`north`, `south`, `east`, `west`, `up`, `down`).
+* **Supported `MOVE:` directions (1-step movement):**
+  * **Cardinal directions:** `"north"` (`"n"`), `"south"` (`"s"`), `"east"` (`"e"`), `"west"` (`"w"`)
+  * **Diagonal directions:** `"northeast"` (`"ne"`), `"northwest"` (`"nw"`), `"southeast"` (`"se"`), `"southwest"` (`"sw"`)
+  * **Vertical movement (Z-axis):** `"up"` (`"u"`), `"down"` (`"d"`)
+  * *(Note: For multi-tile jumps or teleportation, use `GOTO: "2_0_0"`.)*
+
+* **Using coordinates in conditions and text:**
+  * The engine automatically maintains system variables **`pos_x`**, **`pos_y`**, and **`pos_z`**.
   * Items in `[OBJECTS]` can be placed directly at specific coordinates, e.g., `room = "2_-1_0"` (X=2, Y=-1, Z=0).
-  * Inside `[DESCRIPTION]` or `[COMMANDS]`, you can trigger events at specific locations using conditions:
     ```text
     [ROOM: default_grid]
     	TITLE: "Dark Woods"
@@ -966,28 +973,30 @@ When building a forest, desert, underground maze, or multi-story building, you d
     		IF: "pos_x == 2 AND pos_y == -1"
     			"You stand beside an old stone well deep in the forest."
     		ELSE:
-    			"Dense trees surround you on all sides (coordinates [pos_x], [pos_y])."
+    			"Dense trees surround you on all sides (coordinates [[pos_x], [pos_y]])."
     ```
-  * *Tip:* You can transition seamlessly between a grid map and standard named rooms at any time (e.g., `GOTO: "forest_cabin"`) and back again.
 
 ---
 
-### Built-in Drunk / Dizzy Mode (`drunk_mode`)
-The engine includes native disorientation simulation (for alcohol, stunning spells, or poison effects).
+### Built-in Disorientation / Dizzy Mode (`dizzy_mode`)
+The engine includes native disorientation simulation (for alcohol, stunning spells, poison, heatstroke, or dense fog).
 
 * **System variables:**
-  * **`drunk_steps`** — remaining turns/steps the effect lasts (automatically decrements by `1` on each move).
-  * **`drunk_chance`** — percentage chance (`0` to `100`) that the character stumbles in an unintended direction when attempting to move.
-  * **`drunk_mode`** — effect behavior (`"random"` = random direction, `"reverse"` = opposite direction).
-* **Localization key in `[SETTINGS]`:**
+  * **`dizzy_steps`** — remaining turns/steps the effect lasts (automatically decrements by `1` on each `MOVE:`).
+  * **`dizzy_chance`** — percentage chance (`0` to `100`) that the character stumbles in an unintended direction when attempting to move.
+  * **`dizzy_mode`** — effect behavior (`"random"` = random direction, `"reverse"` = opposite direction).
+* **Localization keys in `[SETTINGS]` (can also be updated at runtime via `SET:`):**
   * `TEXT_MSG_DIZZY: "Your head spins and you stagger off in a completely different direction..."`
+  * `TEXT_MSG_DIZZY_END: "Your head finally clears."`
 
 ```text
-# Example usage on a mug of ale:
+# Example usage on a mug of ale (can similarly represent fog, poison, or heatstroke):
 Drink mug of ale
-	SET: "drunk_steps = 5"
-	SET: "drunk_chance = 75"
-	SET: "drunk_mode = random"
+	SET: "TEXT_MSG_DIZZY = Your head spins and you stagger off in another direction..."
+	SET: "TEXT_MSG_DIZZY_END = You have sobered up."
+	SET: "dizzy_steps = 5"
+	SET: "dizzy_chance = 75"
+	SET: "dizzy_mode = random"
 	"You drain the mug of strong dwarven ale to the last drop. The world begins to sway!"
 ```
 
@@ -1188,14 +1197,14 @@ This template demonstrates a complete mini-game in which two characters cooperat
 			SET: "golden_key = satchel"
 			"You take the [golden key] and place it in your satchel."
 
-		Use golden key on Knight
+		Use golden key on the Knight
 			IF: "golden_key == satchel"
 				SET: "golden_key = belt"
 				"You slip the [golden key] through the grate directly onto the Knight's belt!"
 			ELSE:
 				"You don't have the key with you."
 
-		Talk Knight
+		Talk to Knight
 			"\"Now switch back to me — I'll unlock the door and we're out of here!\""
 			SET: "PLAYER_ACTIVE = player_knight"
 
@@ -1206,5 +1215,5 @@ This template demonstrates a complete mini-game in which two characters cooperat
 ```
 
 ---
-**TAGE — Text Adventure Game Engine (v1.0.2)**  
+**TAGE — Text Adventure Game Engine (v1.1.0)**  
 Author: **awe-s0me** | Web & Releases: [https://github.com/awe-s0me/tage](https://github.com/awe-s0me/tage) | Issues: [https://github.com/awe-s0me/tage/issues](https://github.com/awe-s0me/tage/issues)
