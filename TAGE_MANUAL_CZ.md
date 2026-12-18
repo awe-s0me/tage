@@ -1173,7 +1173,7 @@ Tento vzor ukazuje kompletní minihru, ve které dvě postavy spolupracují na �
 	[COMMANDS]
 		Prozkoumej malé okénko
 			IF: "player_alchymistka.state == disabled"
-				SET: "player_alchymistka = enabled"
+				SET: "player_alchymistka.state = enabled"
 				"Skrz mřížku vidíš ve vedlejší laboratoři Alchymistku! Tlačítko postavy v menu začalo pulzovat — můžeš se na ni přepnout."
 			ELSE:
 				"Vidíš do vedlejší laboratoře."
