@@ -53,7 +53,8 @@ Struktura a vnořování příkazů v **TAGE** se řídí **relativním odsazen�
 
 ## KAPITOLA 2: Stavba herního skriptu (`.tagesrc`)
 
-Herní skript se čte shora dolů a je rozdělen do přehledných **sekcí** uzavřených v hranatých závorkách `[NAZEV_SEKCE]`. Odsazení řádků pomocí **tabulátorů (`Tab`)** určuje, co patří pod jaký příkaz nebo podmínku. Komentáře začínají znakem `#` nebo `//`.
+Herní skript se čte shora dolů a je rozdělen do přehledných sekcí uzavřených v hranatých závorkách `[NAZEV_SEKCE]`. Odsazení řádků pomocí tabulátorů (`Tab`) určuje, co patří pod jaký příkaz nebo podmínku.
+Komentáře začínají znakem `#` nebo `//` a lze je psát na samostatný řádek i na konec řádku za příkaz (mimo bloky víceřádkového textu `"""`).
 
 ### Přehled všech sekcí v souboru:
 
