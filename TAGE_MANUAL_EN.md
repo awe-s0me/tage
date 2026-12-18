@@ -681,7 +681,7 @@ In **TAGE**, you can combine two multi-character playstyles:
 	# Unlocking a locked character from afar:
 	Examine bars
 		IF: "player_thief.state == disabled"
-			SET: "player_thief = enabled"
+			SET: "player_thief.state = enabled"
 			"Through the bars you spot the Thief in the corridor — you can now switch to her!"
 		ENDIF
 
@@ -1173,7 +1173,7 @@ This template demonstrates a complete mini-game in which two characters cooperat
 	[COMMANDS]
 		Examine small barred window
 			IF: "player_alchemist.state == disabled"
-				SET: "player_alchemist = enabled"
+				SET: "player_alchemist.state = enabled"
 				"Through the grate you spot the Alchemist in the next laboratory! The character button in the menu is now pulsing — you can switch to her."
 			ELSE:
 				"You look into the adjacent laboratory."
