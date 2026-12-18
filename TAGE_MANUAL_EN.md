@@ -53,7 +53,8 @@ Command structure and nesting in **TAGE** are governed by **relative indentation
 
 ## CHAPTER 2: Structure of a Game Script (`.tagesrc`)
 
-A game script is read from top to bottom and divided into clear **sections** enclosed in square brackets `[SECTION_NAME]`. Line indentation using **tabs (`Tab`)** determines which commands or conditions belong together. Comments start with `#` or `//`.
+A game script is read from top to bottom and divided into clear sections enclosed in square brackets `[SECTION_NAME]`. Line indentation using tabs (`Tab`) determines which commands or conditions belong together.
+Comments start with `#` or `//` and can be placed either on their own line or inline at the end of a command line (outside `"""` multi-line text blocks).
 
 ### Overview of All Sections in a Script:
 
