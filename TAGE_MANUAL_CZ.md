@@ -1,6 +1,6 @@
 > **[🇬🇧 English Manual](TAGE_MANUAL_EN.md)** | **[🇨🇿 Český manuál](TAGE_MANUAL_CZ.md)** | **[⬅️ Back to README](README.md)**
 
-# TAGE ENGINE — UŽIVATELSKÝ A AUTORSKÝ MANUÁL (v1.1.0)
+# TAGE ENGINE — UŽIVATELSKÝ A AUTORSKÝ MANUÁL (v1.2.0)
 **Text Adventure Game Engine (LucasArts Edition)**
 
 ---
@@ -146,7 +146,7 @@ Engine při spuštění nové hry automaticky udržuje několik užitečných sy
 * **`step_counter`** — počítadlo kroků nebo tahů hráče (výchozí `0`).
 * **`gold_counter`** — počítadlo peněz, zlaťáků nebo skóre (výchozí `0`).
 * **`CURRENT_ROOM`** (nebo `AKTUALNI_MISTNOST`) — automaticky uchovává ID aktuální místnosti, ve které se hráč právě nachází (např. `"nadvori_hradu"`). Určeno ke čtení v podmínkách `IF:` / `ELIF:`.
-* **`CURRENT_PLAYER`** (nebo `AKTUALNI_POSTAVA`) — automaticky uchovává ID aktuálně ovládané hratelné postavy (např. `"player_hrdina"`). Určeno ke čtení v podmínkách `IF:` / `ELIF:`.
+* **`CURRENT_PLAYER`** (nebo `AKTUALNI_POSTAVA` / `PLAYER_ACTIVE`) — automaticky uchovává ID aktuálně ovládané hratelné postavy (např. `"player_hrdina"`). Určeno ke čtení v podmínkách `IF:` / `ELIF:`.
 * **`play_time`** — celkový odehraný čas aktuální hry v celých sekundách (automaticky se zastaví v hlavním menu nebo během pauzy a ukládá se do pozice `.tagesav`).
 * **`idle_time_elapsed`** — aktuální doba nečinnosti hráče v celých sekundách (vynuluje se při každém kliknutí myší nebo stisku klávesy).
 * **`room_time_elapsed`** — počet celých sekund strávených v aktuální místnosti od posledního vstupu.
@@ -188,8 +188,8 @@ SET: "hod_kostkou = randi_range(1, 6)"
 Kdykoliv v běžném textu příběhu (v uvozovkách `"..."`) uzavřete slovo do **hranatých závorek `[...]`**, engine provede jednu ze dvou věcí:
 * **Jde-li o objekt ze sekce `[OBJECTS]`** (můžete napsat ID `[sekyratupa]`, 1. pád `[tupá sekyra]` i libovolně vyskloňovaný tvar `[tupou sekyru]`, `[hlídače]` — engine spáruje první 3 znaky bez diakritiky):
   * Engine závorky odstraní a **automaticky název obarví barvou předmětu (`MENU_ITEMS_INK`), NPC (`MENU_NPC_INK`) nebo aktivní/jiné postavy**!
-* **Jde-li o proměnnou v paměti RAM** (např. `[gold_counter]` nebo `[hod_kostkou]`):
-  * Engine závorky nahradí **aktuální hodnotou** této proměnné (např. `"Máš u sebe [gold_counter] zlaťáků."` se vypíše jako *„Máš u sebe 10 zlaťáků.“*).
+* **Jde-li o proměnnou v paměti RAM nebo vlastnost objektu** (např. `[gold_counter]`, `[player_duch.state]` nebo `[batoh.size]`):
+  * Engine závorky nahradí **aktuální hodnotou** této proměnné či vlastnosti (např. `"Máš u sebe [gold_counter] zlaťáků."` se vypíše jako *„Máš u sebe 10 zlaťáků.“*).
 * **Zvýrazňování východů a směrů v textu (`{...}`):**
   * Kdykoliv v textu uzavřete směr nebo název cesty do **složených závorek `{...}`** (např. `"Na {sever} vede úzká stezka"` nebo `"až k {severní věži}"`), engine závorky odstraní a text obarví barvou **`MENU_EXITS_INK`** (stejnou barvou, jakou mají východy v menu po kliknutí na sloveso pohybu).
   * Globální přepínače **`HIGHLIGHT_ITEMS`** a **`HIGHLIGHT_EXITS`** (`"on"` / `"off"`) umožňují zvýrazňování v textu kdykoliv vypnout, a aktivní **`DISPLAY_MODE`** (`"monochrome"` nebo `"night"`) se automaticky propíše do barev textu, menu i obrázků.
@@ -272,8 +272,7 @@ Pokud hráč klikne na sloveso chůze (např. **Jdi**), prostřední panel před
   * **Rozbalený inventář:** `▾ V kapse (1/2)` s odsazeným seznamem uložených předmětů (nový předmět pulzuje 5 sekund) nebo hláškou prázdného kontejneru.
   * **Nově objevené předměty v místnosti (`Poblíž:`):** Pokud při akci hráče (`[COMMANDS]` / `[ALL]`) nebo časovači (`ON_TIMER` / `ON_IDLE`) přibude v aktuální místnosti nový předmět či postava (např. po rozbití objektu nebo vysypání z batohu), jeho název v levém sloupci rovněž ztuční a **5 sekund pulzuje**, aby jej hráč nepřehlédl (při běžném příchodu do místnosti přes `GOTO` nepulzuje).
   * Pokud postava nemá přidělený žádný `inventory`, celá sekce `Inventář:` se u ní skryje.
-* **Přepínání postav (`PLAYER: ""`):** Pokud je v `[ACTIONS]` definováno `PLAYER: ""`, zobrazuje se v mřížce sloves jméno a barva aktivní postavy. Po kliknutí nabídne v pravém sloupci ostatní známé postavy (`enabled` i zašedlé `disabled`, skryté `unknown` se nezobrazují). Při odemčení nové postavy za běhu hry začne tlačítko aktivní postavy pulzovat, dokud ho hráč neotevře.
-
+* **Přepínání postav (`PLAYER: ""`) a barva příkazů:** Pokud je v `[ACTIONS]` definováno `PLAYER: ""`, zobrazuje se v mřížce sloves jméno a barva aktivní postavy. Po kliknutí nabídne v pravém sloupci ostatní známé postavy (`enabled` i zašedlé `disabled`, zatímco postavy se stavem `unknown` v přepínači nejsou, ale v seznamu `Poblíž:` v místnosti zůstávají viditelné). Při přepnutí postavy engine automaticky vypíše hlášku `TEXT_MSG_PLAYER_SWITCH` (výchozí `"Playing as {player}"`) v barvě nové postavy; stejnou barvu přebírá i skládaný a odeslaný příkaz (pokud není přebita barvou `ink` konkrétní akce).
 ---
 
 ## KAPITOLA 5: Psací stroj, iniciály, grafika a přechody (`FADE_IN` / `FADE_OUT`)
@@ -536,6 +535,7 @@ Přehraje jednorázový zvukový efekt souběžně s hudbou na pozadí, aniž by
 | **`CLS_AFTER_GOTO_MOVE`** | `"on"` / `"off"` — Automaticky vymaže konzoli příběhu (`CLS`) při přechodu přes `GOTO` nebo `MOVE`. | `"off"` |
 | **`TEXT_MSG_DIZZY`** | Hláška zobrazená při zakopnutí / ztrátě směru během aktivní dezorientace (`dizzy_steps > 0`). | `""` *(tichý efekt)* |
 | **`TEXT_MSG_DIZZY_END`** | Hláška zobrazená v okamžiku, kdy dezorientace vyprší (`dizzy_steps` klesne na `0`). | `""` *(tichý konec)* |
+| **`TEXT_MSG_PLAYER_SWITCH`** | Hláška vypsaná s promptem `TEXT_DEFAULT_PROMPT` v barvě nové postavy při jejím přepnutí (podporuje značku `{player}`, `""` = vypnuto). | `"Playing as {player}"` |
 | **`TEXT_FULL_INVENTORY`** | Výchozí hláška při pokusu vložit předmět do plného inventáře. | `"Your inventory is full."` |
 | **`PLAYER_ACTIVE`** | ID výchozí aktivní postavy ze sekce `[OBJECTS]` (např. `"player_vezen"`). | *(první `player_*`)* |
 | **`IDLE_TIME`** | Čas nečinnosti v sekundách, po kterém se spustí událost `ON_IDLE` (`0` = vypnuto). | `"0"` |
@@ -563,7 +563,7 @@ Přehraje jednorázový zvukový efekt souběžně s hudbou na pozadí, aniž by
 * **`GOTO: "id_mistnosti"`** — Přemístí aktivní postavu do cílové místnosti (včetně teleportace na souřadnice `"x_y_z"`) a okamžitě vypíše její popis (funguje jak v reakcích pod `[COMMANDS]`, tak na konci úvodních sekvencí uvnitř `[DESCRIPTION]`, např. pro automatický přechod ze `start_room` do první herní lokace).
 * **`MOVE: "<směr>"`** — Relativní pohyb o 1 pole na souřadnicové síti `x_y_z`. Podporuje 8 rovinných směrů (`north`/`n`, `northeast`/`ne`, `east`/`e`, `southeast`/`se`, `south`/`s`, `southwest`/`sw`, `west`/`w`, `northwest`/`nw`) a vertikální pohyb (`up`/`u`, `down`/`d`). Pokud není aktivní `DEFAULT_GRID`, engine automaticky zkontroluje existenci cílové místnosti a nepustí hráče mimo mapu.
 * **`SET: "vyraz"`** — Nastaví proměnnou (`SET: "klic_nalezen = true"`), přesune předmět (`SET: "stary_klic = v_kapse"` nebo `SET: "stary_klic.room = hidden"`), upraví vlastnosti objektů, postav, inventářů a akcí (`batoh.size = 0`, `LOOK.ink = "#ff0000"`, `PLAYER_ACTIVE = player_krysar`) nebo provede výpočet (`+=`, `-=`, `*=`, `/=`, `randi_range(1, 6)`).
-* **`IF: "podminka"` / `ELIF: "podminka"` / `ELSE:` / `ENDIF`** — Odsazené větvení děje ukončené klíčovým slovem `ENDIF` (`==`, `!=`, `<`, `>`, `<=`, `>=`, `AND` nebo `OR` v jednom výrazu; složitější kombinace skládejte vnořenými bloky `IF:` / `ENDIF`).
+* **`IF: "podminka"` / `ELIF: "podminka"` / `ELSE:` / `ENDIF`** — Odsazené větvení děje ukončené klíčovým slovem `ENDIF` (`==`, `!=`, `<`, `>`, `<=`, `>=`, kombinace `AND`, `OR`, `NOT` i kulaté závorky `(...)` v jednom řádku).
   * **Vestavěné stavové proměnné v podmínkách:** Kromě vlastních proměnných můžete v podmínkách přímo testovat také `CURRENT_ROOM` (ID aktuální místnosti), `CURRENT_PLAYER` (ID aktivní postavy), `step_counter`, `gold_counter` a `pos_x`, `pos_y`, `pos_z`, `play_time`, `idle_time_elapsed` a `room_time_elapsed`.
 * **`WAIT: <sekundy> [skip]`** — Pozastaví běh skriptu. Hodnota **`WAIT: 0`** čeká na kliknutí myší nebo mezerník (`Space`); přídavek `skip` umožní přeskočení časované pauzy.
 * **`CLS`** — Vymaže dosavadní text z konzole příběhu (v bloku `SUBS:` skryje aktuální titulek).
@@ -678,11 +678,11 @@ V **TAGE** můžete kombinovat dva styly hraní za více postav:
 		state = "disabled"
 		inventory = "batoh"
 
-	# Postava bez inventáře (sekce Inventář: se u ní vůbec nezobrazí):
+	# Postava bez inventáře se stavem unknown (v menu PLAYER: je skrytá, ale v místnosti Poblíž: ji lze oslovit):
 	player_krysar = "Krysí duch"
 		room = "startovni_cela"
 		color = "#a6e22e"
-		state = "enabled"
+		state = "unknown"
 
 [COMMANDS]
 	# Odemčení zamčené postavy na dálku:
@@ -1224,5 +1224,5 @@ Tento vzor ukazuje kompletní minihru, ve které dvě postavy spolupracují na �
 ```
 
 ---
-**TAGE — Text Adventure Game Engine (v1.1.0)**  
+**TAGE — Text Adventure Game Engine (v1.2.0)**  
 Autor: **awe-s0me** | Web & Releases: [https://github.com/awe-s0me/tage](https://github.com/awe-s0me/tage) | Issues: [https://github.com/awe-s0me/tage/issues](https://github.com/awe-s0me/tage/issues)
