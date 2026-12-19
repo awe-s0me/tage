@@ -1,6 +1,6 @@
 > **[🇬🇧 English Manual](TAGE_MANUAL_EN.md)** | **[🇨🇿 Český manuál](TAGE_MANUAL_CZ.md)** | **[⬅️ Back to README](README.md)**
 
-# TAGE ENGINE — USER & AUTHORING MANUAL (v1.1.0)
+# TAGE ENGINE — USER & AUTHORING MANUAL (v1.2.0)
 **Text Adventure Game Engine (LucasArts Edition)**
 
 ---
@@ -146,7 +146,7 @@ When starting a new game, the engine automatically maintains several handy syste
 * **`step_counter`** — player step or turn counter (default `0`).
 * **`gold_counter`** — currency, gold coins, or score counter (default `0`).
 * **`CURRENT_ROOM`** — automatically holds the ID of the room the player is currently in (e.g., `"castle_courtyard"`). Intended for read-only checks inside `IF:` / `ELIF:` conditions.
-* **`CURRENT_PLAYER`** — automatically holds the ID of the currently controlled playable character (e.g., `"player_hero"`). Intended for read-only checks inside `IF:` / `ELIF:` conditions.
+* **`CURRENT_PLAYER`** (or `PLAYER_ACTIVE`) — automatically holds the ID of the currently controlled playable character (e.g., `"player_hero"`). Intended for read-only checks inside `IF:` / `ELIF:` conditions.
 * **`play_time`** — total elapsed gameplay time in whole seconds (automatically pauses in menus/dialogs and is preserved in `.tagesav` save files).
 * **`idle_time_elapsed`** — current player inactivity duration in whole seconds (resets on any mouse click or key press).
 * **`room_time_elapsed`** — whole seconds spent in the current room since entering it.
@@ -187,8 +187,8 @@ SET: "dice_roll = randi_range(1, 6)"
 Whenever you enclose a word in **square brackets `[...]`** inside story text (`"..."`), the engine performs one of two actions:
 * **If it matches an object in `[OBJECTS]`** (you can write its ID `[bluntaxe]`, base name `[blunt axe]`, or plural/variant forms like `[guards]` — the engine matches the first 3 characters of each word):
   * The engine removes the brackets and **automatically colors the name using the item color (`MENU_ITEMS_INK`), NPC color (`MENU_NPC_INK`), or character color**!
-* **If it matches a variable in RAM** (e.g., `[gold_counter]` or `[dice_roll]`):
-  * The engine replaces the brackets with the **current value** of that variable (e.g., `"You carry [gold_counter] gold coins."` renders as *"You carry 10 gold coins."*).
+* **If it matches a variable in RAM or an object property** (e.g., `[gold_counter]`, `[player_rat.state]`, or `[backpack.size]`):
+  * The engine replaces the brackets with the **current value** of that variable or property (e.g., `"You carry [gold_counter] gold coins."` renders as *"You carry 10 gold coins."*).
 * **Highlighting Exits and Directions in Text (`{...}`):**
   * Whenever you enclose a direction or exit phrase in **curly braces `{...}`** inside story text (e.g., `"A narrow trail leads {north}"` or `"toward the {North Tower}"`), the engine strips the braces and colors the phrase using **`MENU_EXITS_INK`** (matching the exit buttons shown when clicking a movement verb).
   * Global toggles **`HIGHLIGHT_ITEMS`** and **`HIGHLIGHT_EXITS`** (`"on"` / `"off"`) allow you to turn text coloring on or off at any time, and any active **`DISPLAY_MODE`** (`"monochrome"` or `"night"`) automatically adapts all story text, menus, and artwork.
@@ -269,7 +269,7 @@ When the player clicks a movement verb (such as **Go**), the middle item panel a
   * **Expanded inventory:** `▾ Pocket (1/2)` showing an indented list of stored items (newly added items pulse for 5 seconds) or the empty message.
   * **Newly revealed items in the room (`Nearby:`):** Whenever an action (`[COMMANDS]` / `[ALL]`) or timer (`ON_TIMER` / `ON_IDLE`) spawns or drops a new item or character into the current room, its entry in the left column turns bold and **pulses for 5 seconds** so the player never misses it (entering a room via `GOTO` does not trigger pulsing).
   * If a character has no `inventory` assigned, the entire `Inventory:` section is hidden for that character.
-* **Character switcher (`PLAYER: ""`):** When `PLAYER: ""` is defined in `[ACTIONS]`, the active character's name and color appear in the verb grid. Clicking it lists all other known characters (`enabled` as well as grayed-out `disabled`; `unknown` characters remain hidden). When a new character is unlocked mid-game, the active character button pulses until opened.
+* **Character switcher (`PLAYER: ""`) and command coloring:** When `PLAYER: ""` is defined in `[ACTIONS]`, the active character's name and color appear in the verb grid. Clicking it lists all other known characters (`enabled` as well as grayed-out `disabled`; `unknown` characters stay hidden from the switcher while remaining visible in the room's `Nearby:` list). Upon switching characters, the engine automatically prints `TEXT_MSG_PLAYER_SWITCH` (default `"Playing as {player}"`) in the new character's color; composed and submitted commands inherit the active character's color as well (unless overridden by a verb's `ink` property).
 ---
 
 ## CHAPTER 5: Typewriter, Drop Caps, Graphics, and Transitions (`FADE_IN` / `FADE_OUT`)
@@ -530,6 +530,7 @@ Plays a one-shot sound effect concurrently with background music without interru
 | **`CLS_AFTER_GOTO_MOVE`** | `"on"` / `"off"` — Automatically clears the story console (`CLS`) upon `GOTO` or `MOVE`. | `"off"` |
 | **`TEXT_MSG_DIZZY`** | Message displayed when stumbling off-course during active disorientation (`dizzy_steps > 0`). | `""` *(silent stumble)* |
 | **`TEXT_MSG_DIZZY_END`** | Message displayed the moment disorientation wears off (`dizzy_steps` reaches `0`). | `""` *(silent recovery)* |
+| **`TEXT_MSG_PLAYER_SWITCH`** | Message printed with `TEXT_DEFAULT_PROMPT` in the new character's color when switching characters (supports `{player}`, `""` = disabled). | `"Playing as {player}"` |
 | **`TEXT_FULL_INVENTORY`** | Default message when attempting to add an item to a full container. | `"Your inventory is full."` |
 | **`PLAYER_ACTIVE`** | ID of the default active character from `[OBJECTS]` (e.g., `"player_prisoner"`). | *(first `player_*`)* |
 | **`IDLE_TIME`** | Inactivity time in seconds before `ON_IDLE` triggers (`0` = disabled). | `"0"` |
@@ -557,7 +558,7 @@ Plays a one-shot sound effect concurrently with background music without interru
 * **`GOTO: "room_id"`** — Moves the active character to the target room (including teleporting to coordinates `"x_y_z"`) and immediately prints its description (works both inside `[COMMANDS]` responses and at the end of intro sequences inside `[DESCRIPTION]`, e.g., transitioning automatically from `start_room` into the first playable location).
 * **`MOVE: "<direction>"`** — Relative 1-step movement on an `x_y_z` coordinate grid. Supports 8 planar directions (`north`/`n`, `northeast`/`ne`, `east`/`e`, `southeast`/`se`, `south`/`s`, `southwest`/`sw`, `west`/`w`, `northwest`/`nw`) and vertical movement (`up`/`u`, `down`/`d`). When `DEFAULT_GRID` is not active, the engine automatically verifies that the target room exists and prevents stepping out of bounds.
 * **`SET: "expression"`** — Sets a variable (`SET: "key_found = true"`), moves an item (`SET: "old_key = pocket"` or `SET: "old_key.room = hidden"`), modifies object, character, container, or action properties (`backpack.size = 0`, `LOOK.ink = "#ff0000"`, `PLAYER_ACTIVE = player_rat`), or evaluates math (`+=`, `-=`, `*=`, `/=`, `randi_range(1, 6)`).
-* **`IF: "condition"` / `ELIF: "condition"` / `ELSE:` / `ENDIF`** — Indented conditional branching closed with `ENDIF` (`==`, `!=`, `<`, `>`, `<=`, `>=`, `AND` or `OR` per line; combine mixed logic using nested `IF:` / `ENDIF` blocks).
+* **`IF: "condition"` / `ELIF: "condition"` / `ELSE:` / `ENDIF`** — Indented conditional branching closed with `ENDIF` (`==`, `!=`, `<`, `>`, `<=`, `>=`, combined `AND`, `OR`, `NOT`, and parentheses `(...)` on a single line).
   * **Built-in State Variables in Conditions:** In addition to custom variables, conditions can directly evaluate `CURRENT_ROOM` (current room ID), `CURRENT_PLAYER` (active character ID), `step_counter`, `gold_counter`, and `pos_x`, `pos_y`, `pos_z`, `play_time`, `idle_time_elapsed`, and `room_time_elapsed`.
 * **`WAIT: <seconds> [skip]`** — Pauses script execution. **`WAIT: 0`** waits for a mouse click or `Space`; adding `skip` allows the player to skip a timed pause.
 * **`CLS`** — Clears existing text from the story console (inside a `SUBS:` block, hides the current subtitle).
@@ -672,11 +673,11 @@ In **TAGE**, you can combine two multi-character playstyles:
 		state = "disabled"
 		inventory = "backpack"
 
-	# Character with no inventory (the Inventory: section is hidden for them):
+	# Character with no inventory and state = unknown (hidden in PLAYER: switcher, but visible in room Nearby: list):
 	player_rat = "Rat Spirit"
 		room = "starting_cell"
 		color = "#a6e22e"
-		state = "enabled"
+		state = "unknown"
 
 [COMMANDS]
 	# Unlocking a locked character from afar:
@@ -1224,5 +1225,5 @@ This template demonstrates a complete mini-game in which two characters cooperat
 ```
 
 ---
-**TAGE — Text Adventure Game Engine (v1.1.0)**  
+**TAGE — Text Adventure Game Engine (v1.2.0)**  
 Author: **awe-s0me** | Web & Releases: [https://github.com/awe-s0me/tage](https://github.com/awe-s0me/tage) | Issues: [https://github.com/awe-s0me/tage/issues](https://github.com/awe-s0me/tage/issues)
